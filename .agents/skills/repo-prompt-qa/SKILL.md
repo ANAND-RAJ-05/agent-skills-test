@@ -1,4 +1,3 @@
-
 ---
 name: repo-prompt-qa
 description: Audits and generates lean agent prompts, portable SKILL.md specs, and grounded multi-file repo coding workflows with evaluator-isolated QA, Git worktree isolation, and 390px mobile-compact formatting. Use when the user invokes repo-prompt-qa, pastes a draft coding prompt or template to audit or deduplicate, requests a portable SKILL.md package or Promptfoo eval config, or runs a verified repo build, fix, or QA workflow with stacked mobile cards. Do not trigger for general Mobile Gemini Playbook queries (use prompt-generator).
