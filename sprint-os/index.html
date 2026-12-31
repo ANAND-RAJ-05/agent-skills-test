@@ -4010,6 +4010,843 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
+
+    /* ======================================================================
+       PDF REVISION STUDIO, READER & HINGLISH AI HELPER
+       ====================================================================== */
+    .rev-studio-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(59, 130, 246, 0.24), transparent 55%),
+        radial-gradient(circle at 12% 95%, rgba(139, 92, 246, 0.20), transparent 58%),
+        var(--glass-bg);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 14px;
+    }
+    .rev-studio-banner > div {
+      flex: 1;
+      min-width: 0;
+    }
+    #openPdfStudioBannerBtn,
+    #openPdfUploadBtn {
+      width: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rev-banner-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin: 0 0 3px;
+    }
+    .rev-banner-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .rev-banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93C5FD;
+      border: 1px solid rgba(96, 165, 250, 0.30);
+    }
+    [data-theme="ice"] .rev-banner-pill {
+      color: #1D4ED8;
+      background: rgba(59, 130, 246, 0.12);
+    }
+    .rev-focus-trigger-wrap {
+      display: flex;
+      justify-content: center;
+      margin: -6px 0 12px;
+    }
+    .rev-focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-1);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      touch-action: manipulation;
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .rev-focus-pill:active { transform: scale(0.96); }
+    .rev-ch-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .rev-ch-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-ch-time.has-time { color: var(--accent-1); }
+    .rev-ch-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-main);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      touch-action: manipulation;
+    }
+    .rev-ch-btn:active { transform: scale(0.96); }
+
+    /* Studio Library Sheet */
+    .rev-studio-dialog {
+      max-width: 960px;
+      width: min(96vw, 960px);
+    }
+    .rev-studio-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .rev-quota-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      color: #C4B5FD;
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      font-variant-numeric: tabular-nums;
+    }
+    [data-theme="ice"] .rev-quota-pill { color: #5B21B6; }
+    .rev-filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+    .rev-pdf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    @media (min-width: 720px) {
+      .rev-pdf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .rev-pdf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .rev-pdf-card {
+      border-radius: 18px;
+      padding: 13px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .rev-pdf-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rev-pdf-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-break: break-word;
+      margin: 0;
+    }
+    .rev-pdf-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .rev-badge.shared { background: rgba(59, 130, 246, 0.16); color: #93C5FD; border-color: rgba(96, 165, 250, 0.34); }
+    .rev-badge.partner { background: rgba(139, 92, 246, 0.18); color: #DDD6FE; border-color: rgba(167, 139, 250, 0.34); }
+    .rev-badge.offline { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.30); }
+    .rev-badge.drive { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(251, 191, 36, 0.32); }
+    [data-theme="ice"] .rev-badge.shared { color: #1D4ED8; }
+    [data-theme="ice"] .rev-badge.partner { color: #5B21B6; }
+    [data-theme="ice"] .rev-badge.offline { color: #047857; }
+    [data-theme="ice"] .rev-badge.drive { color: #92400E; }
+    .rev-pdf-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .rev-pdf-stat-box {
+      border-radius: 10px;
+      padding: 6px 7px;
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-theme="ice"] .rev-pdf-stat-box { background: rgba(226, 232, 240, 0.65); }
+    .rev-pdf-stat-box strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-main);
+    }
+    .rev-pdf-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: auto;
+    }
+    .rev-pdf-actions .primary-btn {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+      min-height: 36px;
+      font-size: 12.5px;
+      padding: 0 12px;
+    }
+    .rev-pdf-actions .ghost-btn {
+      min-height: 36px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+    .rev-empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      border-radius: 18px;
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      grid-column: 1 / -1;
+    }
+    .rev-progress-wrap {
+      margin-top: 8px;
+    }
+    .rev-progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+    .rev-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+      transition: width 0.2s ease;
+    }
+    .rev-progress-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .rev-warn-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-size: 12px;
+      color: #FDE68A;
+      margin-top: 8px;
+    }
+    [data-theme="ice"] .rev-warn-box { color: #78350F; }
+
+    /* Fullscreen PDF Reader Overlay */
+    .rev-reader {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-base);
+      color: var(--text-main);
+    }
+    .rev-reader.open { display: flex; }
+    .rev-reader-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+      background: var(--glass-drawer);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 5;
+    }
+    .rev-rh-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .rev-rh-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .rev-rh-chap {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 112px;
+    }
+    .rev-rh-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+    .rev-rh-timer.is-paused { color: #FCD34D; }
+    .rev-rh-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .rev-rh-btn {
+      min-height: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .rev-rh-btn.primary {
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      border-color: transparent;
+      color: #fff;
+    }
+    .rev-rh-btn.ai-on {
+      background: linear-gradient(135deg, #8B5CF6, #EF4444);
+      border-color: transparent;
+      color: #fff;
+    }
+    .rev-rh-btn.draw-on {
+      background: linear-gradient(135deg, #EF4444, #F59E0B);
+      border-color: transparent;
+      color: #fff;
+    }
+    @media (max-width: 430px) {
+      .rev-reader-header { padding-left: 7px; padding-right: 7px; gap: 4px; }
+      .rev-rh-chap { max-width: 78px; }
+      .rev-rh-timer { font-size: 11.5px; }
+      .rev-rh-actions { gap: 4px; }
+      .rev-rh-btn { min-height: 32px; padding: 0 7px; font-size: 10.5px; }
+    }
+    .rev-studio-dialog.is-drag-over .sheet-inner {
+      outline: 2px dashed rgba(96, 165, 250, 0.9);
+      outline-offset: -6px;
+      background: rgba(30, 58, 138, 0.16);
+    }
+    .rev-drop-hint {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    @media (min-width: 1024px) {
+      .rev-drop-hint { display: block; }
+    }
+    .rev-draw-toolbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.35);
+      z-index: 6;
+    }
+    [data-theme="ice"] .rev-draw-toolbar {
+      background: rgba(241, 245, 249, 0.96);
+    }
+    .rev-tool-btn {
+      min-height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      touch-action: manipulation;
+    }
+    [data-theme="ice"] .rev-tool-btn { background: rgba(15, 23, 42, 0.06); }
+    .rev-tool-btn.active {
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+    }
+    .rev-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .rev-reader-body {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .rev-canvas-pane {
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .rev-canvas-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 10px 18px;
+      background: rgba(5, 8, 15, 0.55);
+    }
+    [data-theme="ice"] .rev-canvas-scroll { background: rgba(203, 213, 225, 0.55); }
+    .rev-canvas-frame {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      flex-shrink: 0;
+      border-radius: 6px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+      background: #FFFFFF;
+    }
+    #pdfReaderCanvas {
+      display: block;
+      background: #FFFFFF;
+      border-radius: 6px;
+      max-width: none;
+    }
+    #pdfAnnotCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      pointer-events: none;
+      touch-action: auto;
+    }
+    #pdfAnnotCanvas.is-drawing {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .rev-reader-status {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .rev-reader-footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+      background: var(--glass-drawer);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .rev-nav-grp {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .rev-pg-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 50px;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .rev-ctrl-btn {
+      min-width: 32px;
+      min-height: 32px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .rev-ctrl-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .rev-ctrl-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #93C5FD;
+    }
+    [data-theme="ice"] .rev-ctrl-btn.active { color: #1D4ED8; }
+
+    /* Desktop-only Shortcuts ? hover tooltip */
+    .rev-shortcut-wrap {
+      display: none;
+      position: relative;
+      flex-shrink: 0;
+    }
+    @media (min-width: 1024px) {
+      .rev-shortcut-wrap { display: inline-flex; }
+    }
+    .rev-shortcut-tip {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 228px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(10, 15, 28, 0.97);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      font-size: 11px;
+      line-height: 1.55;
+      color: #E2E8F0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 30;
+    }
+    .rev-shortcut-wrap:hover .rev-shortcut-tip,
+    .rev-shortcut-wrap:focus-within .rev-shortcut-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .rev-shortcut-tip kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #93C5FD;
+    }
+
+    /* In-Reader Hinglish AI Helper: bottom-sheet mobile, side panel desktop */
+    .rev-ai-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 55%;
+      max-height: 560px;
+      display: none;
+      flex-direction: column;
+      background: rgba(10, 15, 28, 0.96);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border-top: 1px solid rgba(139, 92, 246, 0.52);
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -16px 42px rgba(0, 0, 0, 0.62);
+      z-index: 15;
+      overflow: hidden;
+    }
+    [data-theme="ice"] .rev-ai-panel {
+      background: rgba(248, 250, 252, 0.97);
+    }
+    .rev-ai-panel.open { display: flex; }
+    @media (min-width: 1024px) {
+      .rev-reader-body { flex-direction: row; }
+      .rev-ai-panel {
+        position: static;
+        width: 390px;
+        flex-shrink: 0;
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        border-top: none;
+        border-left: 1px solid rgba(139, 92, 246, 0.40);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28);
+      }
+      .rev-rh-chap { max-width: 240px; }
+    }
+    .rev-ai-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .rev-ai-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rev-ai-head-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .rev-ai-setup-banner {
+      flex-shrink: 0;
+      margin: 8px 10px 0;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-main);
+    }
+    /* Explicit [hidden] override so display:flex rules never pin banners visible */
+    .rev-ai-setup-banner[hidden],
+    .rev-ai-mic-btn[hidden],
+    .rev-ai-chip[hidden],
+    .rev-draw-toolbar[hidden],
+    .rev-reader-status[hidden] {
+      display: none !important;
+    }
+    .rev-ai-ctx-row {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .rev-ai-ctx-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .rev-ai-messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rev-ai-msg {
+      padding: 9px 11px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      max-width: 94%;
+      word-break: break-word;
+    }
+    .rev-ai-msg.assistant {
+      align-self: flex-start;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      color: var(--text-main);
+    }
+    .rev-ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      color: var(--text-main);
+    }
+    .rev-ai-msg.error {
+      align-self: flex-start;
+      background: rgba(239, 68, 68, 0.13);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      color: #FCA5A5;
+    }
+    .rev-speak-btn {
+      margin-top: 6px;
+      min-height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      touch-action: manipulation;
+    }
+    .rev-speak-btn.is-playing {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.5);
+      color: #93C5FD;
+    }
+    @keyframes revSpin {
+      to { transform: rotate(360deg); }
+    }
+    .rev-mini-spin {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(148, 163, 184, 0.35);
+      border-top-color: #93C5FD;
+      animation: revSpin 0.7s linear infinite;
+      display: inline-block;
+    }
+    .rev-ai-chips {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 10px 4px;
+    }
+    .rev-ai-chip {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.30);
+      color: var(--text-main);
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .rev-ai-chip.is-mark-chip {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #FCA5A5;
+    }
+    [data-theme="ice"] .rev-ai-chip.is-mark-chip { color: #B91C1C; }
+    .rev-ai-composer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-subtle);
+    }
+    .rev-ai-input {
+      flex: 1;
+      min-height: 38px;
+      max-height: 84px;
+      resize: none;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    [data-theme="ice"] .rev-ai-input { background: rgba(255, 255, 255, 0.85); }
+    .rev-ai-mic-btn, .rev-ai-send-btn {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid var(--border-subtle);
+      background: var(--glass-bg);
+      color: var(--text-main);
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    .rev-ai-mic-btn.is-listening {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #FCA5A5;
+    }
+    .rev-ai-send-btn {
+      padding: 0 12px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      border-color: transparent;
+      color: #fff;
+    }
+    .rev-ai-send-btn:disabled { opacity: 0.45; }
   </style>
 </head>
 <body>
@@ -4252,6 +5089,13 @@
             </div>
           </div>
 
+          <div class="rev-focus-trigger-wrap">
+            <button type="button" class="rev-focus-pill" id="focusOpenPdfStudioBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+              <span>PDF Revision Studio</span>
+            </button>
+          </div>
+
           <div class="focus-actions-row">
             <button type="button" class="primary-btn" id="focusToggleBtn">Start Session</button>
             <button type="button" class="ghost-btn" id="focusResetBtn">Reset</button>
@@ -4403,6 +5247,20 @@
            TAB 4: CHAPTERS — 20 Kept Chapters + Fixed Projected Score Meter
            ==================================================================== -->
       <section id="tab-chapters" class="tab-panel" aria-label="Chapters Tracker">
+        <div class="rev-studio-banner" id="chaptersPdfBanner">
+          <div style="min-width:0;">
+            <h2 class="rev-banner-title">PDF Revision Studio</h2>
+            <div class="rev-banner-sub">
+              <span id="chBannerPdfCount">0 sheets saved</span>
+              <span class="rev-banner-pill" id="chBannerSharedPill">0 / 10 Shared</span>
+              <span class="rev-banner-pill" style="background:rgba(16,185,129,0.14);color:#6EE7B7;border-color:rgba(52,211,153,0.28);">Offline Ready</span>
+            </div>
+          </div>
+          <button type="button" class="primary-btn" id="openPdfStudioBannerBtn" style="min-height:40px;padding:0 14px;font-size:12.5px;flex-shrink:0;">
+            Open Studio
+          </button>
+        </div>
+
         <div class="glass-card">
           <div class="card-head">
             <h2 class="card-title">Projected Score Meter</h2>
@@ -4753,6 +5611,30 @@
             <button type="button" class="seg-btn" data-quality="high">High</button>
             <button type="button" class="seg-btn" data-quality="ultra">Ultra 3D</button>
           </div>
+        </div>
+      </div>
+
+      <!-- AI HELPER KEY (Saved on Device Only — Never Synced) -->
+      <div class="glass-card" id="aiHelperKeyCard">
+        <div class="setting-row-top" style="margin-bottom:6px;">
+          <div class="card-kicker" style="margin:0;">AI Helper Key</div>
+          <span class="card-stat" id="aiKeyStatusLabel">Checking…</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;line-height:1.45;">
+          Optional personal key saved only on this device for the in-reader Hinglish doubt helper. Never shared or synced.
+        </p>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input class="field-input" id="aiHelperKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your AI Helper Key…" style="flex:1;min-width:0;">
+          <button type="button" class="ghost-btn accent" id="saveAiKeyBtn" style="min-height:40px;padding:0 12px;">Save</button>
+          <button type="button" class="ghost-btn danger" id="clearAiKeyBtn" style="min-height:40px;padding:0 10px;">Clear</button>
+        </div>
+        <div class="setting-row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <div class="setting-name" style="margin-bottom:7px;">Assistant Voice</div>
+          <div class="seg-bar seg-2" id="assistantVoiceBar" role="group" aria-label="Select Assistant Voice">
+            <button type="button" class="seg-btn active" data-voice-mode="neural">Natural Male</button>
+            <button type="button" class="seg-btn" data-voice-mode="device">Instant Male</button>
+          </div>
+          <div class="setting-desc" style="margin-top:5px;">Natural Male uses cloud voice with device male fallback if offline.</div>
         </div>
       </div>
 
@@ -5161,6 +6043,239 @@
       </div>
     </div>
   </dialog>
+
+  <!-- PDF REVISION STUDIO LIBRARY SHEET -->
+  <dialog id="pdfStudioDialog" class="glass-dialog rev-studio-dialog" closedby="any" aria-labelledby="pdfStudioHeading">
+    <div class="sheet-inner">
+      <div class="sheet-topbar">
+        <button type="button" class="icon-btn is-active" id="closePdfStudioBtn" aria-label="Close PDF Revision Studio">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <h1 class="sheet-heading" id="pdfStudioHeading">PDF Revision Studio</h1>
+        <button type="button" class="primary-btn" id="openPdfUploadBtn" style="min-height:36px;padding:0 12px;font-size:12px;">+ Upload</button>
+      </div>
+
+      <div class="rev-studio-top-meta">
+        <div style="font-size:12px;color:var(--text-muted);" id="pdfStudioChapterNote">All chapters • Saved on Device &amp; Duo Sync</div>
+        <span class="rev-quota-pill" id="pdfSharedQuotaPill">0 / 10 shared sheets</span>
+      </div>
+
+      <div class="rev-drop-hint" id="pdfDropHint">Drag &amp; drop a .pdf file anywhere on this window, or click + Upload</div>
+
+      <div class="rev-filter-row" id="pdfStudioFilterBar" role="group" aria-label="Filter revision PDFs">
+        <button type="button" class="filter-pill active" data-pdf-filter="all">All</button>
+        <button type="button" class="filter-pill" data-pdf-filter="shared">Shared with Partner</button>
+        <button type="button" class="filter-pill" data-pdf-filter="private">Private</button>
+        <button type="button" class="filter-pill" data-pdf-filter="chapter" id="pdfChapterFilterChip" hidden>This Chapter</button>
+      </div>
+
+      <div class="rev-progress-wrap" id="pdfTransferProgress" hidden>
+        <div class="rev-progress-track"><div class="rev-progress-fill" id="pdfTransferFill"></div></div>
+        <div class="rev-progress-label" id="pdfTransferLabel">Preparing sheet…</div>
+      </div>
+
+      <div class="rev-pdf-grid" id="pdfStudioGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- UPLOAD REVISION PDF DIALOG -->
+  <dialog id="pdfUploadDialog" class="glass-dialog" closedby="any" aria-labelledby="pdfUploadHeading">
+    <div class="sheet-inner">
+      <div class="sheet-topbar">
+        <button type="button" class="icon-btn" id="closePdfUploadBtn" aria-label="Cancel upload">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+        <h1 class="sheet-heading" id="pdfUploadHeading">Add Revision PDF</h1>
+        <span style="width:38px;"></span>
+      </div>
+
+      <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label" for="pdfFileInput">Choose PDF File (Private up to 40 MB • Shared up to 4 MB)</label>
+          <input class="field-input" id="pdfFileInput" type="file" accept="application/pdf,.pdf" style="padding:10px;">
+          <div id="pdfFileMetaNote" style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">No file selected yet.</div>
+        </div>
+
+        <div>
+          <label class="field-label" for="pdfTitleInput">Sheet Title</label>
+          <input class="field-input" id="pdfTitleInput" type="text" maxlength="100" placeholder="e.g. Electrostatics Short Notes">
+        </div>
+
+        <div>
+          <label class="field-label" for="pdfChapterSelect">Chapter Tag</label>
+          <select class="field-input" id="pdfChapterSelect"></select>
+        </div>
+
+        <label class="switch-label" for="pdfShareToggle" style="padding-top:4px;">
+          <div>
+            <div class="setting-name">Share with Partner</div>
+            <div class="setting-desc" id="pdfShareDesc">Duo Sync for sheets up to 4 MB (max 10 shared)</div>
+          </div>
+          <input class="switch-input" id="pdfShareToggle" type="checkbox">
+        </label>
+
+        <div class="rev-warn-box" id="pdfLargeWarnBox" hidden>
+          This file is over 4 MB, so the full sheet stays <strong>Saved on Device</strong> privately. Add an optional shared drive link below to share it with your partner.
+          <div style="margin-top:8px;">
+            <label class="field-label" for="pdfDriveLinkInput">Optional Shared Drive Link (https://…)</label>
+            <input class="field-input" id="pdfDriveLinkInput" type="url" maxlength="400" placeholder="https://drive.google.com/…">
+          </div>
+        </div>
+
+        <div class="rev-progress-wrap" id="pdfUploadProgress" hidden>
+          <div class="rev-progress-track"><div class="rev-progress-fill" id="pdfUploadFill"></div></div>
+          <div class="rev-progress-label" id="pdfUploadLabel">Uploading…</div>
+        </div>
+
+        <button type="button" class="primary-btn" id="confirmPdfUploadBtn" style="width:100%;">Save PDF Sheet</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- LOG REVISION TIME / EXIT UNSAVED DIALOG -->
+  <dialog id="pdfLogDialog" class="glass-dialog" closedby="any" aria-labelledby="pdfLogHeading">
+    <div class="sheet-inner">
+      <div class="sheet-topbar">
+        <button type="button" class="icon-btn" id="cancelPdfLogBtn" aria-label="Keep reading">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+        <h1 class="sheet-heading" id="pdfLogHeading">Log Revision Time</h1>
+        <span style="width:38px;"></span>
+      </div>
+      <div class="glass-card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="text-align:center;">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);" id="pdfLogChapterName">Chapter</div>
+          <div style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent-1);margin:4px 0;" id="pdfLogDeltaReadout">00:00:00</div>
+          <div style="font-size:11.5px;color:var(--text-muted);" id="pdfLogCarryNote">Adds exact time to your chapter log without double-counting.</div>
+        </div>
+
+        <label class="switch-label" for="pdfLogAddTodayToggle">
+          <div>
+            <div class="setting-name">Add to Today's Logged Hours</div>
+            <div class="setting-desc" id="pdfLogTodayDesc">Syncs exact 0.1h increments to your live IST study day</div>
+          </div>
+          <input class="switch-input" id="pdfLogAddTodayToggle" type="checkbox" checked>
+        </label>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="primary-btn" id="confirmPdfLogBtn" style="width:100%;">Log Time</button>
+          <button type="button" class="ghost-btn danger" id="discardPdfExitBtn" hidden style="width:100%;">Discard Unsaved &amp; Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FULLSCREEN PDF READER + DRIFT-PROOF TIMER + HINGLISH AI HELPER -->
+  <div id="pdfReaderView" class="rev-reader" role="region" aria-label="PDF Revision Reader">
+    <header class="rev-reader-header">
+      <div class="rev-rh-left">
+        <button type="button" class="icon-btn" id="pdfReaderBackBtn" aria-label="Close reader" style="width:32px;height:32px;flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <div class="rev-rh-info">
+          <span class="rev-rh-chap" id="pdfReaderChapTag">General</span>
+          <span class="rev-rh-timer" id="pdfReaderTimer">00:00:00</span>
+        </div>
+      </div>
+      <div class="rev-rh-actions">
+        <button type="button" class="rev-rh-btn" id="pdfTimerToggleBtn" aria-label="Pause or resume revision timer">Pause</button>
+        <button type="button" class="rev-rh-btn primary" id="pdfLogTimeBtn">Log</button>
+        <button type="button" class="rev-rh-btn" id="pdfDrawToggleBtn" aria-label="Toggle Draw Mode" aria-pressed="false" title="Draw (d)">✏️ Draw</button>
+        <button type="button" class="rev-rh-btn" id="pdfAiToggleBtn" aria-expanded="false" aria-controls="pdfAiPanel">AI Helper</button>
+        <div class="rev-shortcut-wrap">
+          <button type="button" class="rev-rh-btn" id="pdfShortcutsHintBtn" aria-label="Keyboard Shortcuts" style="min-width:30px;padding:0 8px;">?</button>
+          <div class="rev-shortcut-tip" role="tooltip">
+            <div style="font-weight:800;margin-bottom:4px;color:#fff;">Shortcuts</div>
+            <div><kbd>←</kbd> <kbd>→</kbd> Prev / Next page</div>
+            <div><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> Zoom / Fit Width</div>
+            <div><kbd>Space</kbd> Pause / Resume timer</div>
+            <div><kbd>D</kbd> Draw · <kbd>R</kbd> Rotate · <kbd>F</kbd> Fullscreen</div>
+            <div><kbd>Ctrl+Z</kbd> Undo mark (Draw ON)</div>
+            <div><kbd>Esc</kbd> Close Draw / Fullscreen</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="rev-draw-toolbar" id="pdfDrawToolbar" role="toolbar" aria-label="Drawing tools" hidden>
+      <button type="button" class="rev-tool-btn active" data-draw-tool="pen-red" aria-pressed="true"><span class="rev-swatch" style="background:#EF4444;"></span>Red Pen</button>
+      <button type="button" class="rev-tool-btn" data-draw-tool="hl-yellow" aria-pressed="false"><span class="rev-swatch" style="background:#FACC15;"></span>Highlighter</button>
+      <button type="button" class="rev-tool-btn" data-draw-tool="pen-cyan" aria-pressed="false"><span class="rev-swatch" style="background:#06B6D4;"></span>Cyan Pen</button>
+      <button type="button" class="rev-tool-btn" id="pdfAnnotUndoBtn">Undo</button>
+      <button type="button" class="rev-tool-btn" id="pdfAnnotClearBtn" style="color:#FCA5A5;">Clear</button>
+    </div>
+
+    <div class="rev-reader-body">
+      <div class="rev-canvas-pane">
+        <div class="rev-canvas-scroll" id="pdfCanvasScroll">
+          <div class="rev-reader-status" id="pdfReaderStatus" hidden>Loading sheet…</div>
+          <div class="rev-canvas-frame" id="pdfCanvasFrame">
+            <canvas id="pdfReaderCanvas" aria-label="HD View PDF page"></canvas>
+            <canvas id="pdfAnnotCanvas" aria-label="Drawing overlay"></canvas>
+          </div>
+        </div>
+        <footer class="rev-reader-footer">
+          <div class="rev-nav-grp">
+            <button type="button" class="rev-ctrl-btn" id="pdfPrevPageBtn" aria-label="Previous page">Prev</button>
+            <span class="rev-pg-pill" id="pdfPageIndicator">1 / 1</span>
+            <button type="button" class="rev-ctrl-btn" id="pdfNextPageBtn" aria-label="Next page">Next</button>
+            <button type="button" class="rev-ctrl-btn" id="pdfRotateBtn" aria-label="Rotate 90 degrees" title="Rotate (r)">↻</button>
+            <button type="button" class="rev-ctrl-btn" id="pdfFullscreenBtn" aria-label="Fullscreen or Tilt" title="Fullscreen (f)">⛶</button>
+          </div>
+          <div class="rev-nav-grp">
+            <button type="button" class="rev-ctrl-btn" id="pdfZoomOutBtn" aria-label="Zoom out">−</button>
+            <button type="button" class="rev-ctrl-btn active" id="pdfZoomFitBtn" aria-label="Fit Width">Fit W</button>
+            <button type="button" class="rev-ctrl-btn" id="pdfZoomFitPageBtn" aria-label="Fit Page">Fit P</button>
+            <button type="button" class="rev-ctrl-btn" id="pdfZoomInBtn" aria-label="Zoom in">+</button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- In-Reader Hinglish AI Doubt Helper (Bottom-Sheet Mobile / Side Panel Desktop) -->
+      <aside id="pdfAiPanel" class="rev-ai-panel" aria-label="Hinglish AI Doubt Helper">
+        <div class="rev-ai-head">
+          <div class="rev-ai-title">
+            <span style="color:#A78BFA;">✦</span>
+            <span>Hinglish AI Helper</span>
+          </div>
+          <div class="rev-ai-head-btns">
+            <button type="button" class="rev-ctrl-btn" id="pdfAiClearBtn" style="min-height:28px;font-size:10.5px;padding:0 8px;">Clear Chat</button>
+            <button type="button" class="rev-ctrl-btn" id="pdfAiCloseBtn" aria-label="Close AI Helper" style="min-width:28px;min-height:28px;padding:0;">×</button>
+          </div>
+        </div>
+
+        <div class="rev-ai-setup-banner" id="pdfAiSetupBanner" hidden>
+          <span>Add an <strong>AI Helper Key</strong> in Settings to ask page doubts.</span>
+          <button type="button" class="rev-rh-btn primary" id="pdfAiOpenSettingsBtn" style="min-height:28px;padding:0 9px;font-size:10.5px;">Settings</button>
+        </div>
+
+        <div class="rev-ai-ctx-row">
+          <label for="pdfAiContextToggle">
+            <input type="checkbox" id="pdfAiContextToggle" checked>
+            <span>Use my Sprint OS data</span>
+          </label>
+          <span id="pdfAiPageBadge">HD View · Page 1</span>
+        </div>
+
+        <div class="rev-ai-messages" id="pdfAiMessages"></div>
+
+        <div class="rev-ai-chips" id="pdfAiQuickChips">
+          <button type="button" class="rev-ai-chip is-mark-chip" id="pdfAiMarkChip" data-ai-chip="Mera mark kiya samjhao" hidden>Mera mark kiya samjhao</button>
+          <button type="button" class="rev-ai-chip" data-ai-chip="Is page ko simple samjhao">Is page ko simple samjhao</button>
+          <button type="button" class="rev-ai-chip" data-ai-chip="Line # explain karo">Line # explain karo</button>
+          <button type="button" class="rev-ai-chip" data-ai-chip="JEE trap kya hai?">JEE trap kya hai?</button>
+        </div>
+
+        <div class="rev-ai-composer">
+          <button type="button" class="rev-ai-mic-btn" id="pdfAiMicBtn" aria-label="Speak doubt" title="Speak doubt (en-IN)" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          </button>
+          <textarea id="pdfAiInput" class="rev-ai-input" rows="1" maxlength="1200" placeholder="Kaunsi line ya formula samjhna hai?"></textarea>
+          <button type="button" class="rev-ai-send-btn" id="pdfAiSendBtn">Send</button>
+        </div>
+      </aside>
+    </div>
+  </div>
 
   <!-- DUO LIVE PROFILE & BLIND CBT SCOREBOARD SHEET -->
   <dialog id="profileDialog" class="glass-dialog settings-sheet" closedby="any" aria-labelledby="profileHeading">
@@ -7260,6 +8375,12 @@
                 '<button type="button" class="ghost-btn accent" data-add-trap="' + ch.id + '">+ Trap</button>' +
               "</div>" +
               (traps ? '<div class="trap-tags">' + traps + "</div>" : "") +
+              '<div class="rev-ch-foot">' +
+                '<span class="rev-ch-time' + (getChapterRevisedMs(ch.id) > 0 ? " has-time" : "") + '">' +
+                  (getChapterRevisedMs(ch.id) > 0 ? ("Revised: " + formatRevDurShort(getChapterRevisedMs(ch.id))) : "No revision logged yet") +
+                "</span>" +
+                '<button type="button" class="rev-ch-btn" data-rev-ch="' + ch.id + '">Revise PDF</button>' +
+              "</div>" +
             "</article>"
           );
         }).join("");
@@ -10027,6 +11148,13 @@
           renderChaptersTab();
         });
         on("chaptersList", "click", function (e) {
+          var rb = e.target.closest("[data-rev-ch]");
+          if (rb) {
+            var rCid = rb.getAttribute("data-rev-ch");
+            if (typeof openPdfStudio === "function") openPdfStudio(rCid);
+            feedback("tap");
+            return;
+          }
           var sb = e.target.closest("[data-ch-step]");
           if (sb) {
             var cid = sb.getAttribute("data-ch-step"), key = sb.getAttribute("data-step-key");
@@ -10991,10 +12119,2098 @@
           onChange: function (cs) {
             renderDuoProfile(cs);
             renderCbtLibrary();
+            if (typeof onPdfCloudStateChange === "function") onPdfCloudStateChange(cs);
           },
           onSharedCbts: function (friendList) {
             mergeIncomingSharedCbts(friendList);
+          },
+          onSharedPdfs: function (sharedList) {
+            if (typeof onIncomingSharedPdfs === "function") onIncomingSharedPdfs(sharedList);
           }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         14. PDF REVISION STUDIO, DRIFT-PROOF TIMER & HINGLISH AI HELPER
+         ---------------------------------------------------------------------- */
+      var PDF_IDB_NAME = "sprint_os_pdfs_v1";
+      var PDF_IDB_STORE = "blobs";
+      var PDF_AI_KEY_STORAGE = "sprint_os_ai_key_local";
+      var PDF_MAX_PRIVATE_BYTES = 41943040; // 40 MB
+      var PDF_MAX_SHARED_BYTES_UI = 4194304; // 4 MB
+      var PDF_MAX_SHARED_COUNT_UI = 10;
+      var AI_GREETING = "Batao kya doubt hai? Kaunsi line, formula, ya concept simple mein samjhau?";
+
+      var pdfIdbPromise = null;
+      var pdfJsLib = null;
+      var pdfCachedKeys = new Set();
+      var pdfSharedDocs = [];
+      var pdfCurrentUid = "local";
+      var pdfRevStore = null;
+      var pdfStudioFilter = "all";
+      var pdfStudioTargetCh = "";
+      var pdfPendingFileBuf = null;
+      var pdfPendingFileMeta = null;
+
+      var activePdfDoc = null;
+      var activePdfEntry = null;
+      var activePdfPageNum = 1;
+      var activePdfTotalPages = 1;
+      var activePdfZoomMode = "fit-width";
+      var activePdfZoomScale = 1.0;
+      var activePdfRotation = 0;
+      var activePdfDrawOn = false;
+      var activePdfDrawTool = "pen-red";
+      var activeStrokeDraft = null;
+      var activePointerId = null;
+      var activePdfRenderTask = null;
+      var activePdfPageTextCache = {};
+      var activePdfTickId = null;
+      var activePdfLogExitMode = false;
+      var pdfServerKeyConfigured = null;
+      var pdfAiBusy = false;
+      var pdfSpeechRec = null;
+      var pdfSpeakingBtn = null;
+      var pdfActiveAudio = null;
+      var pdfTtsAudioCache = new Map();
+      var pdfResizeTimer = null;
+
+      var PDF_VOICE_MODE_STORAGE = "sprint_os_assistant_voice_mode";
+      var PDF_DRAW_TOOLS = {
+        "pen-red":   { tool: "pen", color: "#EF4444", width: 0.0048, alpha: 0.95 },
+        "hl-yellow": { tool: "hl",  color: "#FACC15", width: 0.026,  alpha: 0.36 },
+        "pen-cyan":  { tool: "pen", color: "#06B6D4", width: 0.0048, alpha: 0.95 }
+      };
+
+      function getPdfProfileUid() {
+        var cs = window.SprintCloud ? window.SprintCloud.getState() : null;
+        return (cs && cs.user && cs.user.uid) ? String(cs.user.uid) : "local";
+      }
+
+      function getPdfStoreKey(uid) {
+        return "sprint_os_rev_v1_" + (uid || "local");
+      }
+
+      function makeEmptyRevStore() {
+        return {
+          privatePdfs: [],
+          lastPageByPdf: {},
+          chapterRevMs: {},
+          pdfRevMs: {},
+          dayRemainderMs: {},
+          timersByPdf: {},
+          aiChats: {},
+          strokesByPdfPage: {}
+        };
+      }
+
+      function loadRevStoreFor(uid) {
+        var def = makeEmptyRevStore();
+        try {
+          var raw = localStorage.getItem(getPdfStoreKey(uid));
+          if (!raw) return def;
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return def;
+          return {
+            privatePdfs: Array.isArray(p.privatePdfs) ? p.privatePdfs : [],
+            lastPageByPdf: p.lastPageByPdf && typeof p.lastPageByPdf === "object" ? p.lastPageByPdf : {},
+            chapterRevMs: p.chapterRevMs && typeof p.chapterRevMs === "object" ? p.chapterRevMs : {},
+            pdfRevMs: p.pdfRevMs && typeof p.pdfRevMs === "object" ? p.pdfRevMs : {},
+            dayRemainderMs: p.dayRemainderMs && typeof p.dayRemainderMs === "object" ? p.dayRemainderMs : {},
+            timersByPdf: p.timersByPdf && typeof p.timersByPdf === "object" ? p.timersByPdf : {},
+            aiChats: p.aiChats && typeof p.aiChats === "object" ? p.aiChats : {},
+            strokesByPdfPage: p.strokesByPdfPage && typeof p.strokesByPdfPage === "object" ? p.strokesByPdfPage : {}
+          };
+        } catch (e) {
+          return def;
+        }
+      }
+
+      function ensureRevStore() {
+        var uid = getPdfProfileUid();
+        if (!pdfRevStore || pdfCurrentUid !== uid) {
+          pdfCurrentUid = uid;
+          pdfRevStore = loadRevStoreFor(uid);
+        }
+        return pdfRevStore;
+      }
+
+      function saveRevStore() {
+        ensureRevStore();
+        try {
+          localStorage.setItem(getPdfStoreKey(pdfCurrentUid), JSON.stringify(pdfRevStore));
+        } catch (e) {}
+      }
+
+      function getLocalAiKey() {
+        try { return String(localStorage.getItem(PDF_AI_KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+      }
+
+      function setLocalAiKey(val) {
+        try {
+          var clean = String(val || "").trim();
+          if (clean) localStorage.setItem(PDF_AI_KEY_STORAGE, clean);
+          else localStorage.removeItem(PDF_AI_KEY_STORAGE);
+        } catch (e) {}
+      }
+
+      function getAssistantVoiceMode() {
+        try {
+          var v = localStorage.getItem(PDF_VOICE_MODE_STORAGE);
+          return v === "device" ? "device" : "neural";
+        } catch (e) { return "neural"; }
+      }
+
+      function setAssistantVoiceMode(mode) {
+        try {
+          localStorage.setItem(PDF_VOICE_MODE_STORAGE, mode === "device" ? "device" : "neural");
+        } catch (e) {}
+      }
+
+      function getChapterLabelById(id) {
+        if (!id || id === "general") return "General";
+        var ch = CHAPTERS_DATA.find(function (c) { return c.id === id; });
+        return ch ? ch.name : "General";
+      }
+
+      function getChapterRevisedMs(chId) {
+        var st = ensureRevStore();
+        return Math.max(0, Number(st.chapterRevMs[chId]) || 0);
+      }
+
+      function formatRevDurShort(ms) {
+        var totalSec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+        if (totalSec < 60) return totalSec + "s";
+        var h = Math.floor(totalSec / 3600);
+        var m = Math.floor((totalSec % 3600) / 60);
+        if (h > 0) return h + "h " + m + "m";
+        return m + "m";
+      }
+
+      function formatPdfSize(bytes) {
+        var b = Math.max(0, Number(bytes) || 0);
+        if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
+        return Math.max(1, Math.round(b / 1024)) + " KB";
+      }
+
+      function hasPdfHeaderBytes(buf) {
+        if (!buf) return false;
+        var u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+        return u8.length >= 5 && u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46 && u8[4] === 0x2d;
+      }
+
+      async function hashBufHex(buf) {
+        if (window.SprintCloud && typeof window.SprintCloud.computeSha256Hex === "function") {
+          return window.SprintCloud.computeSha256Hex(buf);
+        }
+        if (window.crypto && window.crypto.subtle) {
+          var dig = await window.crypto.subtle.digest("SHA-256", buf);
+          var arr = new Uint8Array(dig);
+          var hex = "";
+          for (var i = 0; i < arr.length; i++) hex += arr[i].toString(16).padStart(2, "0");
+          return hex;
+        }
+        var u = new Uint8Array(buf);
+        var h = 2166136261;
+        for (var j = 0; j < u.length; j++) { h ^= u[j]; h = Math.imul(h, 16777619); }
+        return (h >>> 0).toString(16).padStart(8, "0") + u.length.toString(16).padStart(8, "0");
+      }
+
+      function makeLocalPdfId() {
+        return "loc-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function openPdfStorageDb() {
+        if (pdfIdbPromise) return pdfIdbPromise;
+        pdfIdbPromise = new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error("Device storage unavailable")); return; }
+          var req = window.indexedDB.open(PDF_IDB_NAME, 1);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains(PDF_IDB_STORE)) db.createObjectStore(PDF_IDB_STORE);
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error || new Error("Storage error")); };
+        });
+        return pdfIdbPromise;
+      }
+
+      async function savePdfBlobLocal(key, arrayBuffer) {
+        var db = await openPdfStorageDb();
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(PDF_IDB_STORE, "readwrite");
+          tx.objectStore(PDF_IDB_STORE).put(arrayBuffer, key);
+          tx.oncomplete = function () { pdfCachedKeys.add(key); resolve(true); };
+          tx.onerror = function () { reject(tx.error || new Error("Save failed")); };
+        });
+      }
+
+      async function getPdfBlobLocal(key) {
+        var db = await openPdfStorageDb();
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(PDF_IDB_STORE, "readonly");
+          var req = tx.objectStore(PDF_IDB_STORE).get(key);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { reject(req.error || new Error("Read failed")); };
+        });
+      }
+
+      async function deletePdfBlobLocal(key) {
+        try {
+          var db = await openPdfStorageDb();
+          await new Promise(function (resolve) {
+            var tx = db.transaction(PDF_IDB_STORE, "readwrite");
+            tx.objectStore(PDF_IDB_STORE).delete(key);
+            tx.oncomplete = function () { pdfCachedKeys.delete(key); resolve(true); };
+            tx.onerror = function () { resolve(false); };
+          });
+        } catch (e) {}
+      }
+
+      async function warmPdfCachedKeys() {
+        try {
+          var db = await openPdfStorageDb();
+          var keys = await new Promise(function (resolve) {
+            var tx = db.transaction(PDF_IDB_STORE, "readonly");
+            var req = tx.objectStore(PDF_IDB_STORE).getAllKeys();
+            req.onsuccess = function () { resolve(Array.isArray(req.result) ? req.result : []); };
+            req.onerror = function () { resolve([]); };
+          });
+          pdfCachedKeys = new Set(keys.map(String));
+          refreshPdfStudioBanner();
+          var dlg = document.getElementById("pdfStudioDialog");
+          if (dlg && dlg.open) renderPdfStudioGrid();
+        } catch (e) {}
+      }
+
+      async function ensurePdfEngine() {
+        if (pdfJsLib) return pdfJsLib;
+        var mod = await import("./vendor/pdf.min.mjs");
+        if (mod && mod.GlobalWorkerOptions) {
+          mod.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
+        }
+        pdfJsLib = mod;
+        return mod;
+      }
+
+      function populatePdfChapterSelect(selectedId) {
+        var sel = document.getElementById("pdfChapterSelect");
+        if (!sel) return;
+        sel.innerHTML = '<option value="general">General / Formula Sheet</option>' + CHAPTERS_DATA.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + "</option>";
+        }).join("");
+        sel.value = selectedId && (selectedId === "general" || CHAPTERS_DATA.some(function (c) { return c.id === selectedId; }))
+          ? selectedId
+          : "general";
+      }
+
+      function getAllStudioEntries() {
+        var st = ensureRevStore();
+        var cs = window.SprintCloud ? window.SprintCloud.getState() : null;
+        var myUid = (cs && cs.user) ? cs.user.uid : "";
+        var members = (cs && cs.room && Array.isArray(cs.room.memberUids)) ? cs.room.memberUids : [];
+        var out = [];
+
+        (pdfSharedDocs || []).forEach(function (d) {
+          if (!d || !d.pdfId) return;
+          var isMine = Boolean(myUid && d.uploadedBy === myUid);
+          var uploaderInRoom = members.includes(d.uploadedBy);
+          var blobKey = "shared:" + d.pdfId + ":" + (d.checksum || "");
+          var isCached = pdfCachedKeys.has(blobKey);
+          out.push({
+            id: d.pdfId,
+            source: "shared",
+            isMine: isMine,
+            canDelete: isMine || !uploaderInRoom,
+            title: String(d.title || "Shared Sheet"),
+            chapter: String(d.chapter || "general"),
+            chapterLabel: String(d.chapterLabel || getChapterLabelById(d.chapter)),
+            sizeBytes: Number(d.sizeBytes) || 0,
+            checksum: String(d.checksum || ""),
+            chunkCount: Number(d.chunkCount) || 0,
+            driveLink: String(d.driveLink || ""),
+            uploadedByName: String(d.uploadedByName || "Partner"),
+            blobKey: blobKey,
+            offlineReady: isCached,
+            createdAtMs: Number(d.createdAtMs) || 0
+          });
+        });
+
+        (st.privatePdfs || []).forEach(function (p) {
+          if (!p || !p.id) return;
+          out.push({
+            id: p.id,
+            source: "private",
+            isMine: true,
+            canDelete: true,
+            title: String(p.title || "Private Sheet"),
+            chapter: String(p.chapter || "general"),
+            chapterLabel: String(p.chapterLabel || getChapterLabelById(p.chapter)),
+            sizeBytes: Number(p.sizeBytes) || 0,
+            checksum: String(p.checksum || ""),
+            chunkCount: 0,
+            driveLink: "",
+            uploadedByName: "You",
+            blobKey: String(p.blobKey || ("local:" + p.id)),
+            offlineReady: true,
+            createdAtMs: Number(p.createdAtMs) || 0
+          });
+        });
+
+        out.sort(function (a, b) { return (b.createdAtMs || 0) - (a.createdAtMs || 0); });
+        return out;
+      }
+
+      function refreshPdfStudioBanner() {
+        var st = ensureRevStore();
+        var total = (st.privatePdfs || []).length + (pdfSharedDocs || []).length;
+        var sharedCnt = (pdfSharedDocs || []).length;
+        var cntEl = document.getElementById("chBannerPdfCount");
+        var pillEl = document.getElementById("chBannerSharedPill");
+        var qEl = document.getElementById("pdfSharedQuotaPill");
+        if (cntEl) cntEl.textContent = total + (total === 1 ? " sheet saved" : " sheets saved");
+        if (pillEl) pillEl.textContent = sharedCnt + " / " + PDF_MAX_SHARED_COUNT_UI + " Shared";
+        if (qEl) qEl.textContent = sharedCnt + " / " + PDF_MAX_SHARED_COUNT_UI + " shared sheets";
+      }
+
+      function renderPdfStudioGrid() {
+        refreshPdfStudioBanner();
+        var grid = document.getElementById("pdfStudioGrid");
+        if (!grid) return;
+        var st = ensureRevStore();
+        var all = getAllStudioEntries();
+        var filtered = all.filter(function (e) {
+          if (pdfStudioFilter === "shared") return e.source === "shared";
+          if (pdfStudioFilter === "private") return e.source === "private";
+          if (pdfStudioFilter === "chapter" && pdfStudioTargetCh) return e.chapter === pdfStudioTargetCh;
+          return true;
+        });
+
+        var chChip = document.getElementById("pdfChapterFilterChip");
+        var note = document.getElementById("pdfStudioChapterNote");
+        if (chChip) {
+          chChip.hidden = !pdfStudioTargetCh;
+          if (pdfStudioTargetCh) chChip.textContent = getChapterLabelById(pdfStudioTargetCh).slice(0, 18);
+        }
+        if (note) {
+          note.textContent = (pdfStudioFilter === "chapter" && pdfStudioTargetCh)
+            ? (getChapterLabelById(pdfStudioTargetCh) + " • Saved on Device & Duo Sync")
+            : "All chapters • Saved on Device & Duo Sync";
+        }
+
+        document.querySelectorAll("#pdfStudioFilterBar .filter-pill").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-pdf-filter") === pdfStudioFilter);
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="rev-empty-state">No PDF sheets here yet. Tap <strong>+ Upload</strong> to add short notes, formula sheets, or PYQ PDFs.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (e) {
+          var myPage = Math.max(1, parseInt(st.lastPageByPdf[e.id], 10) || 1);
+          var myMs = Math.max(0, Number(st.pdfRevMs[e.id]) || 0);
+          var isDriveOnly = e.source === "shared" && e.chunkCount === 0 && Boolean(e.driveLink);
+          var whoBadge = e.isMine
+            ? '<span class="rev-badge">You</span>'
+            : '<span class="rev-badge partner">Partner</span>';
+          var scopeBadge = e.source === "shared"
+            ? '<span class="rev-badge shared">Shared</span>'
+            : '<span class="rev-badge">Private</span>';
+          var cacheBadge = isDriveOnly
+            ? '<span class="rev-badge drive">Drive Link</span>'
+            : (e.offlineReady ? '<span class="rev-badge offline">Offline Ready</span>' : '<span class="rev-badge">Tap to Save</span>');
+          var openLabel = isDriveOnly ? "Open Link" : (e.offlineReady ? "Revise PDF" : "Download & Open");
+
+          return (
+            '<article class="rev-pdf-card">' +
+              '<div class="rev-pdf-head">' +
+                '<div style="min-width:0;">' +
+                  '<h3 class="rev-pdf-title">' + escapeHtml(e.title) + "</h3>" +
+                  '<div style="font-size:11px;color:var(--accent-1);font-weight:700;margin-top:2px;">' + escapeHtml(e.chapterLabel) + "</div>" +
+                "</div>" +
+              "</div>" +
+              '<div class="rev-pdf-badges">' + whoBadge + scopeBadge + cacheBadge + "</div>" +
+              '<div class="rev-pdf-stats">' +
+                '<div class="rev-pdf-stat-box"><span>Size</span><strong>' + escapeHtml(formatPdfSize(e.sizeBytes)) + "</strong></div>" +
+                '<div class="rev-pdf-stat-box"><span>Your Page</span><strong>' + (isDriveOnly ? "Ext." : ("P" + myPage)) + "</strong></div>" +
+                '<div class="rev-pdf-stat-box"><span>Your Time</span><strong>' + escapeHtml(formatRevDurShort(myMs)) + "</strong></div>" +
+              "</div>" +
+              '<div class="rev-pdf-actions">' +
+                (isDriveOnly
+                  ? '<a class="primary-btn" href="' + escapeHtml(e.driveLink) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">' + openLabel + "</a>"
+                  : '<button type="button" class="primary-btn" data-pdf-open="' + escapeHtml(e.id) + '" data-pdf-src="' + e.source + '">' + openLabel + "</button>") +
+                (e.canDelete
+                  ? '<button type="button" class="ghost-btn danger" data-pdf-del="' + escapeHtml(e.id) + '" data-pdf-src="' + e.source + '">Delete</button>'
+                  : "") +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function openPdfStudio(chapterId) {
+        ensureRevStore();
+        pdfStudioTargetCh = chapterId || "";
+        pdfStudioFilter = chapterId ? "chapter" : "all";
+        renderPdfStudioGrid();
+        warmPdfCachedKeys();
+        openDialog("pdfStudioDialog");
+      }
+
+      function updateUploadShareUI() {
+        var cs = window.SprintCloud ? window.SprintCloud.getState() : null;
+        var inRoom = Boolean(cs && cs.user && cs.roomCode);
+        var shareChk = document.getElementById("pdfShareToggle");
+        var desc = document.getElementById("pdfShareDesc");
+        var warn = document.getElementById("pdfLargeWarnBox");
+        var sharedCnt = (pdfSharedDocs || []).length;
+
+        if (shareChk) {
+          shareChk.disabled = !inRoom;
+          if (!inRoom) shareChk.checked = false;
+        }
+        if (desc) {
+          if (!inRoom) desc.textContent = "Join a Duo Room in Profile to share PDFs with your partner.";
+          else if (sharedCnt >= PDF_MAX_SHARED_COUNT_UI) desc.textContent = "Room reached 10 / 10 shared sheets. Delete one to share more.";
+          else desc.textContent = "Duo Sync for sheets up to 4 MB (" + sharedCnt + " / 10 used)";
+        }
+        if (warn) {
+          var isLarge = pdfPendingFileMeta && pdfPendingFileMeta.sizeBytes > PDF_MAX_SHARED_BYTES_UI;
+          warn.hidden = !(isLarge && shareChk && shareChk.checked && inRoom);
+        }
+      }
+
+      function openPdfUploadDialog(prefillBuf, prefillMeta) {
+        var hasPrefill = Boolean(prefillBuf && prefillMeta);
+        pdfPendingFileBuf = hasPrefill ? prefillBuf : null;
+        pdfPendingFileMeta = hasPrefill ? prefillMeta : null;
+        var fi = document.getElementById("pdfFileInput");
+        var ti = document.getElementById("pdfTitleInput");
+        var di = document.getElementById("pdfDriveLinkInput");
+        var mn = document.getElementById("pdfFileMetaNote");
+        var pg = document.getElementById("pdfUploadProgress");
+        var sh = document.getElementById("pdfShareToggle");
+        var cs = window.SprintCloud ? window.SprintCloud.getState() : null;
+        var inRoom = Boolean(cs && cs.user && cs.roomCode);
+        if (fi) fi.value = "";
+        if (ti) ti.value = hasPrefill ? String(prefillMeta.name || "").slice(0, 100) : "";
+        if (di) di.value = "";
+        if (mn) {
+          mn.textContent = hasPrefill
+            ? ("Ready • " + formatPdfSize(prefillBuf.byteLength) + (prefillBuf.byteLength > PDF_MAX_SHARED_BYTES_UI ? " (over 4 MB — saved on device)" : ""))
+            : "No file selected yet.";
+        }
+        if (pg) pg.hidden = true;
+        populatePdfChapterSelect(pdfStudioTargetCh || "general");
+        if (sh) sh.checked = inRoom && (pdfSharedDocs || []).length < PDF_MAX_SHARED_COUNT_UI;
+        updateUploadShareUI();
+        openDialog("pdfUploadDialog");
+      }
+
+      function setProgressBar(wrapId, fillId, lblId, pct, label) {
+        var w = document.getElementById(wrapId);
+        var f = document.getElementById(fillId);
+        var l = document.getElementById(lblId);
+        if (w) w.hidden = false;
+        if (f) f.style.width = Math.max(0, Math.min(100, Math.round(pct))) + "%";
+        if (l) l.textContent = label || "";
+      }
+
+      async function handleConfirmPdfUpload() {
+        if (!pdfPendingFileBuf || !pdfPendingFileMeta) {
+          showToast("Choose a valid PDF file first", "warn");
+          return;
+        }
+        var btn = document.getElementById("confirmPdfUploadBtn");
+        var titleInp = document.getElementById("pdfTitleInput");
+        var chSel = document.getElementById("pdfChapterSelect");
+        var shareChk = document.getElementById("pdfShareToggle");
+        var driveInp = document.getElementById("pdfDriveLinkInput");
+
+        var title = String(titleInp && titleInp.value || pdfPendingFileMeta.name || "Revision Sheet").trim().slice(0, 100);
+        var chapter = String(chSel && chSel.value || "general");
+        var chapterLabel = getChapterLabelById(chapter);
+        var wantShare = Boolean(shareChk && shareChk.checked && !shareChk.disabled);
+        var sizeBytes = pdfPendingFileMeta.sizeBytes;
+        var driveLink = String(driveInp && driveInp.value || "").trim();
+
+        if (sizeBytes > PDF_MAX_PRIVATE_BYTES) {
+          showToast("PDF exceeds 40 MB device limit", "error");
+          return;
+        }
+        if (btn) btn.disabled = true;
+
+        try {
+          var checksum = await hashBufHex(pdfPendingFileBuf);
+          var cs = window.SprintCloud ? window.SprintCloud.getState() : null;
+          var inRoom = Boolean(cs && cs.user && cs.roomCode);
+
+          if (wantShare && inRoom && sizeBytes <= PDF_MAX_SHARED_BYTES_UI) {
+            if ((pdfSharedDocs || []).length >= PDF_MAX_SHARED_COUNT_UI) {
+              showToast("Shared limit reached (10 / 10). Saving privately.", "warn");
+            } else {
+              setProgressBar("pdfUploadProgress", "pdfUploadFill", "pdfUploadLabel", 6, "Preparing Duo Sync…");
+              var res = await window.SprintCloud.uploadSharedPdf(
+                { title: title, chapter: chapter, chapterLabel: chapterLabel, checksum: checksum },
+                pdfPendingFileBuf,
+                function (done, total, msg) {
+                  setProgressBar("pdfUploadProgress", "pdfUploadFill", "pdfUploadLabel", total ? (done / total) * 100 : 10, msg);
+                }
+              );
+              if (res && res.ok) {
+                var cacheKey = "shared:" + res.pdfId + ":" + res.checksum;
+                try { await savePdfBlobLocal(cacheKey, pdfPendingFileBuf); } catch (e) {}
+                closeDialog("pdfUploadDialog");
+                renderPdfStudioGrid();
+                feedback("done");
+                showToast("Shared with partner & saved on device");
+                return;
+              }
+              showToast(res && res.reason === "room_limit" ? "10 / 10 shared limit reached" : "Duo Sync failed — check connection", "error");
+              return;
+            }
+          }
+
+          // Private full blob on device (includes >4 MB sheets)
+          var localId = makeLocalPdfId();
+          var blobKey = "local:" + localId;
+          setProgressBar("pdfUploadProgress", "pdfUploadFill", "pdfUploadLabel", 50, "Saving on device…");
+          await savePdfBlobLocal(blobKey, pdfPendingFileBuf);
+          var st = ensureRevStore();
+          st.privatePdfs.unshift({
+            id: localId,
+            title: title,
+            chapter: chapter,
+            chapterLabel: chapterLabel,
+            sizeBytes: sizeBytes,
+            checksum: checksum,
+            blobKey: blobKey,
+            createdAtMs: Date.now()
+          });
+          saveRevStore();
+
+          // Optional Drive link metadata share for >4 MB files
+          if (wantShare && inRoom && sizeBytes > PDF_MAX_SHARED_BYTES_UI && driveLink) {
+            if (/^https:\/\/[^\s]+$/i.test(driveLink)) {
+              var dlRes = await window.SprintCloud.sharePdfDriveLink({
+                title: title,
+                chapter: chapter,
+                chapterLabel: chapterLabel,
+                sizeBytes: sizeBytes,
+                checksum: checksum,
+                driveLink: driveLink
+              });
+              if (dlRes && dlRes.ok) {
+                showToast("Saved on device + Drive link shared");
+              } else {
+                showToast("Saved on device (Drive link failed)", "warn");
+              }
+            } else {
+              showToast("Saved on device (link must start with https://)", "warn");
+            }
+          } else {
+            showToast(sizeBytes > PDF_MAX_SHARED_BYTES_UI ? "Saved privately on device (>4 MB)" : "Saved privately on device");
+          }
+
+          closeDialog("pdfUploadDialog");
+          renderPdfStudioGrid();
+          feedback("done");
+        } catch (err) {
+          showToast("Could not save PDF on device", "error");
+        } finally {
+          if (btn) btn.disabled = false;
+          var pg = document.getElementById("pdfUploadProgress");
+          if (pg) pg.hidden = true;
+          pdfPendingFileBuf = null;
+          pdfPendingFileMeta = null;
+        }
+      }
+
+      /* --- Drift-Proof Per-PDF Timer --- */
+      function getPdfTimerRec(pdfId, chId) {
+        var st = ensureRevStore();
+        if (!st.timersByPdf[pdfId]) {
+          st.timersByPdf[pdfId] = { chapterId: chId || "general", accumMs: 0, startedAtMs: 0, loggedMs: 0, running: false };
+        }
+        return st.timersByPdf[pdfId];
+      }
+
+      function getCurrentPdfUnsavedMs(pdfId) {
+        var st = ensureRevStore();
+        var t = st.timersByPdf[pdfId];
+        if (!t) return 0;
+        var runDelta = (t.running && t.startedAtMs > 0) ? Math.max(0, Date.now() - t.startedAtMs) : 0;
+        return Math.max(0, (Number(t.accumMs) || 0) + runDelta - (Number(t.loggedMs) || 0));
+      }
+
+      function updatePdfTimerDOM() {
+        if (!activePdfEntry) return;
+        var ms = getCurrentPdfUnsavedMs(activePdfEntry.id);
+        var el = document.getElementById("pdfReaderTimer");
+        var btn = document.getElementById("pdfTimerToggleBtn");
+        var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
+        if (el) {
+          el.textContent = formatHMS(Math.floor(ms / 1000));
+          el.classList.toggle("is-paused", !rec.running);
+        }
+        if (btn) btn.textContent = rec.running ? "Pause" : "Start";
+      }
+
+      function startPdfTimerLoop() {
+        if (activePdfTickId) clearInterval(activePdfTickId);
+        updatePdfTimerDOM();
+        activePdfTickId = setInterval(updatePdfTimerDOM, 1000);
+      }
+
+      function stopPdfTimerLoop() {
+        if (activePdfTickId) { clearInterval(activePdfTickId); activePdfTickId = null; }
+      }
+
+      function startActivePdfTimer() {
+        if (!activePdfEntry) return;
+        var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
+        if (!rec.running) {
+          rec.running = true;
+          rec.startedAtMs = Date.now();
+          saveRevStore();
+        }
+        updatePdfTimerDOM();
+      }
+
+      function pauseActivePdfTimer() {
+        if (!activePdfEntry) return;
+        var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
+        if (rec.running) {
+          rec.accumMs = (Number(rec.accumMs) || 0) + (rec.startedAtMs > 0 ? Math.max(0, Date.now() - rec.startedAtMs) : 0);
+          rec.startedAtMs = 0;
+          rec.running = false;
+          saveRevStore();
+        }
+        updatePdfTimerDOM();
+      }
+
+      function openPdfLogDialog(exitAfter) {
+        if (!activePdfEntry) return;
+        activePdfLogExitMode = Boolean(exitAfter);
+        var ms = getCurrentPdfUnsavedMs(activePdfEntry.id);
+        var st = ensureRevStore();
+        var todayId = getISTStudyDayId();
+        var remMin = Math.floor(((Number(st.dayRemainderMs[todayId]) || 0) + ms) / 60000);
+        var remTenths = Math.floor(((Number(st.dayRemainderMs[todayId]) || 0) + ms) / 360000);
+        var leftMin = Math.max(1, 6 - (remMin % 6));
+
+        var chEl = document.getElementById("pdfLogChapterName");
+        var rdEl = document.getElementById("pdfLogDeltaReadout");
+        var cyEl = document.getElementById("pdfLogCarryNote");
+        var btn = document.getElementById("confirmPdfLogBtn");
+        var disBtn = document.getElementById("discardPdfExitBtn");
+        var addChk = document.getElementById("pdfLogAddTodayToggle");
+        if (chEl) chEl.textContent = activePdfEntry.chapterLabel;
+        if (rdEl) rdEl.textContent = formatHMS(Math.floor(ms / 1000));
+        if (cyEl) {
+          cyEl.textContent = remTenths > 0
+            ? ("Adds +" + (remTenths * 0.1).toFixed(1) + "h to Today's Logged Hours right away (exact math, zero double-count).")
+            : ("Exact time saved to chapter; " + leftMin + "m more unlocks the next +0.1h for Today.");
+        }
+        if (btn) btn.textContent = exitAfter ? "Log Time & Close" : "Log Time";
+        if (disBtn) disBtn.hidden = !exitAfter;
+        if (addChk) addChk.checked = true;
+        openDialog("pdfLogDialog");
+      }
+
+      function commitPdfRevisionLog(addToToday) {
+        if (!activePdfEntry) return 0;
+        var st = ensureRevStore();
+        var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
+        var ms = getCurrentPdfUnsavedMs(activePdfEntry.id);
+        if (ms < 1000) {
+          showToast("No new revision time to log", "warn");
+          return 0;
+        }
+        // Commit exact delta & reset active window cleanly (prevents double-counting)
+        var chId = activePdfEntry.chapter || "general";
+        st.chapterRevMs[chId] = (Number(st.chapterRevMs[chId]) || 0) + ms;
+        st.pdfRevMs[activePdfEntry.id] = (Number(st.pdfRevMs[activePdfEntry.id]) || 0) + ms;
+        rec.accumMs = 0;
+        rec.loggedMs = 0;
+        rec.startedAtMs = rec.running ? Date.now() : 0;
+
+        var addedHrs = 0;
+        if (addToToday) {
+          var todayId = getISTStudyDayId();
+          var pool = (Number(st.dayRemainderMs[todayId]) || 0) + ms;
+          var tenths = Math.floor(pool / 360000);
+          st.dayRemainderMs[todayId] = pool - tenths * 360000;
+          if (tenths > 0) {
+            addedHrs = tenths * 0.1;
+            var cur = getDayLog(todayId);
+            setDayLog(todayId, cur.hours + addedHrs, cur.done);
+          }
+        }
+        saveRevStore();
+        updatePdfTimerDOM();
+        renderChaptersTab();
+        renderAll();
+        refreshPdfStudioBanner();
+        if (document.getElementById("pdfStudioDialog") && document.getElementById("pdfStudioDialog").open) {
+          renderPdfStudioGrid();
+        }
+        feedback("done");
+        showToast(
+          "Logged +" + formatRevDurShort(ms) + " to " + activePdfEntry.chapterLabel.slice(0, 18) +
+          (addToToday ? (addedHrs > 0 ? (" · +" + addedHrs.toFixed(1) + "h Today") : " · queued for Today") : "")
+        );
+        return ms;
+      }
+
+      /* --- PDF Reader Rendering --- */
+      async function renderActivePdfPage() {
+        if (!activePdfDoc || !activePdfEntry) return;
+        var canvas = document.getElementById("pdfReaderCanvas");
+        var scroller = document.getElementById("pdfCanvasScroll");
+        var status = document.getElementById("pdfReaderStatus");
+        var pgEl = document.getElementById("pdfPageIndicator");
+        var prevBtn = document.getElementById("pdfPrevPageBtn");
+        var nextBtn = document.getElementById("pdfNextPageBtn");
+        var aiBadge = document.getElementById("pdfAiPageBadge");
+        var fitWBtn = document.getElementById("pdfZoomFitBtn");
+        var fitPBtn = document.getElementById("pdfZoomFitPageBtn");
+        var annotCanvas = document.getElementById("pdfAnnotCanvas");
+        if (!canvas || !scroller) return;
+
+        if (activePdfRenderTask) {
+          try { activePdfRenderTask.cancel(); } catch (e) {}
+          activePdfRenderTask = null;
+        }
+        if (status) { status.hidden = false; status.textContent = "Rendering page " + activePdfPageNum + "…"; }
+
+        try {
+          var page = await activePdfDoc.getPage(activePdfPageNum);
+          var baseVp = page.getViewport({ scale: 1, rotation: activePdfRotation });
+          var availW = Math.max(240, (scroller.clientWidth || window.innerWidth) - 24);
+          var availH = Math.max(240, (scroller.clientHeight || window.innerHeight * 0.72) - 28);
+          var fitWidthScale = availW / Math.max(1, baseVp.width);
+          var fitPageScale = Math.min(availW / Math.max(1, baseVp.width), availH / Math.max(1, baseVp.height));
+          var scale = fitWidthScale;
+          if (activePdfZoomMode === "fit-page") scale = fitPageScale;
+          else if (activePdfZoomMode === "custom") scale = Math.max(0.4, Math.min(4.0, fitWidthScale * activePdfZoomScale));
+          var vp = page.getViewport({ scale: scale, rotation: activePdfRotation });
+          // Guarantee >= 2x HD backing resolution on both high-DPI phones and 1x laptops
+          var renderScale = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+
+          canvas.width = Math.floor(vp.width * renderScale);
+          canvas.height = Math.floor(vp.height * renderScale);
+          canvas.style.width = Math.floor(vp.width) + "px";
+          canvas.style.height = Math.floor(vp.height) + "px";
+
+          if (annotCanvas) {
+            annotCanvas.width = canvas.width;
+            annotCanvas.height = canvas.height;
+            annotCanvas.style.width = canvas.style.width;
+            annotCanvas.style.height = canvas.style.height;
+          }
+
+          var ctx = canvas.getContext("2d");
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          activePdfRenderTask = page.render({
+            canvasContext: ctx,
+            viewport: vp,
+            transform: [renderScale, 0, 0, renderScale, 0, 0]
+          });
+          await activePdfRenderTask.promise;
+          activePdfRenderTask = null;
+          if (status) status.hidden = true;
+
+          redrawAnnotCanvas();
+          refreshMarkQuickChip();
+
+          // Persist user's own last page strictly locally
+          var st = ensureRevStore();
+          st.lastPageByPdf[activePdfEntry.id] = activePdfPageNum;
+          saveRevStore();
+
+          if (pgEl) pgEl.textContent = activePdfPageNum + " / " + activePdfTotalPages;
+          if (prevBtn) prevBtn.disabled = activePdfPageNum <= 1;
+          if (nextBtn) nextBtn.disabled = activePdfPageNum >= activePdfTotalPages;
+          if (aiBadge) aiBadge.textContent = "HD View · Page " + activePdfPageNum;
+          if (fitWBtn) fitWBtn.classList.toggle("active", activePdfZoomMode === "fit-width");
+          if (fitPBtn) fitPBtn.classList.toggle("active", activePdfZoomMode === "fit-page");
+
+          // Extract text lazily as secondary AI reference
+          if (!activePdfPageTextCache[activePdfPageNum]) {
+            page.getTextContent().then(function (tc) {
+              var txt = (tc && Array.isArray(tc.items))
+                ? tc.items.map(function (it) { return it && it.str ? it.str : ""; }).join(" ").replace(/\s+/g, " ").trim().slice(0, 4000)
+                : "";
+              activePdfPageTextCache[activePdfPageNum] = txt;
+            }).catch(function () {});
+          }
+
+          var aiPanel = document.getElementById("pdfAiPanel");
+          if (aiPanel && aiPanel.classList.contains("open")) renderAiThread();
+        } catch (err) {
+          if (err && err.name === "RenderingCancelledException") return;
+          if (status) { status.hidden = false; status.textContent = "Could not render this page."; }
+        }
+      }
+
+      /* --- Unified Normalized Annotation Overlay (Survives Zoom, Resize & Rotate) --- */
+      function getStrokeKey() {
+        return activePdfEntry ? (activePdfEntry.id + "_p" + activePdfPageNum) : "";
+      }
+
+      function getPageStrokes() {
+        var k = getStrokeKey();
+        if (!k) return [];
+        var st = ensureRevStore();
+        return Array.isArray(st.strokesByPdfPage[k]) ? st.strokesByPdfPage[k] : [];
+      }
+
+      function savePageStrokes(list) {
+        var k = getStrokeKey();
+        if (!k) return;
+        var st = ensureRevStore();
+        if (list && list.length) st.strokesByPdfPage[k] = list.slice(-120);
+        else delete st.strokesByPdfPage[k];
+        saveRevStore();
+        refreshMarkQuickChip();
+      }
+
+      function screenToBaseNorm(sx, sy, rot) {
+        var r = ((rot % 360) + 360) % 360;
+        if (r === 90) return [sy, 1 - sx];
+        if (r === 180) return [1 - sx, 1 - sy];
+        if (r === 270) return [1 - sy, sx];
+        return [sx, sy];
+      }
+
+      function baseNormToScreen(bx, by, rot) {
+        var r = ((rot % 360) + 360) % 360;
+        if (r === 90) return [1 - by, bx];
+        if (r === 180) return [1 - bx, 1 - by];
+        if (r === 270) return [by, 1 - bx];
+        return [bx, by];
+      }
+
+      function drawSingleStroke(ctx, s, w, h, rot) {
+        if (!s || !Array.isArray(s.pts) || !s.pts.length) return;
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = s.color || "#EF4444";
+        ctx.globalAlpha = typeof s.alpha === "number" ? s.alpha : (s.tool === "hl" ? 0.36 : 0.95);
+        ctx.lineWidth = Math.max(2, (Number(s.width) || 0.0048) * Math.min(w, h));
+        ctx.beginPath();
+        for (var i = 0; i < s.pts.length; i++) {
+          var p = baseNormToScreen(s.pts[i][0], s.pts[i][1], rot);
+          var x = p[0] * w;
+          var y = p[1] * h;
+          if (i === 0) {
+            ctx.moveTo(x, y);
+            if (s.pts.length === 1) ctx.lineTo(x + 0.5, y + 0.5);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function redrawAnnotCanvas() {
+        var ac = document.getElementById("pdfAnnotCanvas");
+        if (!ac || !ac.width || !ac.height) return;
+        var ctx = ac.getContext("2d");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, ac.width, ac.height);
+        var list = getPageStrokes();
+        for (var i = 0; i < list.length; i++) {
+          drawSingleStroke(ctx, list[i], ac.width, ac.height, activePdfRotation);
+        }
+        if (activeStrokeDraft) {
+          drawSingleStroke(ctx, activeStrokeDraft, ac.width, ac.height, activePdfRotation);
+        }
+      }
+
+      function refreshMarkQuickChip() {
+        var chip = document.getElementById("pdfAiMarkChip");
+        if (!chip) return;
+        chip.hidden = getPageStrokes().length === 0;
+      }
+
+      function setDrawMode(onFlag) {
+        activePdfDrawOn = Boolean(onFlag);
+        var btn = document.getElementById("pdfDrawToggleBtn");
+        var bar = document.getElementById("pdfDrawToolbar");
+        var ac = document.getElementById("pdfAnnotCanvas");
+        if (btn) {
+          btn.classList.toggle("draw-on", activePdfDrawOn);
+          btn.setAttribute("aria-pressed", String(activePdfDrawOn));
+        }
+        if (bar) bar.hidden = !activePdfDrawOn;
+        if (ac) ac.classList.toggle("is-drawing", activePdfDrawOn);
+        if (!activePdfDrawOn) {
+          activeStrokeDraft = null;
+          activePointerId = null;
+        }
+      }
+
+      function setDrawTool(toolId) {
+        if (!PDF_DRAW_TOOLS[toolId]) return;
+        activePdfDrawTool = toolId;
+        document.querySelectorAll("#pdfDrawToolbar [data-draw-tool]").forEach(function (b) {
+          var isAct = b.getAttribute("data-draw-tool") === toolId;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", String(isAct));
+        });
+      }
+
+      function undoLastStroke() {
+        var list = getPageStrokes().slice();
+        if (!list.length) { showToast("No marks to undo", "warn"); return; }
+        list.pop();
+        savePageStrokes(list);
+        redrawAnnotCanvas();
+        feedback("stepDown");
+      }
+
+      function clearPageStrokes() {
+        var list = getPageStrokes();
+        if (!list.length) return;
+        savePageStrokes([]);
+        redrawAnnotCanvas();
+        feedback("stepDown");
+        showToast("Page marks cleared");
+      }
+
+      function tryOrientationLock(lockLandscape) {
+        try {
+          var isTouchMobile = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth < 1024;
+          if (!isTouchMobile || !window.screen || !window.screen.orientation) return;
+          if (lockLandscape && typeof window.screen.orientation.lock === "function") {
+            var pr = window.screen.orientation.lock("landscape");
+            if (pr && typeof pr.catch === "function") pr.catch(function () {});
+          } else if (!lockLandscape && typeof window.screen.orientation.unlock === "function") {
+            window.screen.orientation.unlock();
+          }
+        } catch (e) {}
+      }
+
+      async function toggleReaderFullscreen() {
+        var reader = document.getElementById("pdfReaderView");
+        if (!reader) return;
+        try {
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            tryOrientationLock(false);
+          } else {
+            if (reader.requestFullscreen) await reader.requestFullscreen();
+            else if (reader.webkitRequestFullscreen) reader.webkitRequestFullscreen();
+            tryOrientationLock(true);
+          }
+        } catch (e) {
+          showToast("Fullscreen unavailable on this browser", "warn");
+        }
+        if (activePdfDoc && activePdfZoomMode !== "custom") {
+          setTimeout(renderActivePdfPage, 160);
+        }
+      }
+
+      async function openPdfInReader(pdfId, source) {
+        var entry = getAllStudioEntries().find(function (e) { return e.id === pdfId && e.source === source; });
+        if (!entry) { showToast("PDF not found", "error"); return; }
+
+        var buf = null;
+        try {
+          buf = await getPdfBlobLocal(entry.blobKey);
+        } catch (e) {}
+
+        if (!buf && entry.source === "shared" && entry.chunkCount > 0) {
+          setProgressBar("pdfTransferProgress", "pdfTransferFill", "pdfTransferLabel", 8, "Downloading shared sheet…");
+          var dl = await window.SprintCloud.downloadSharedPdf(
+            entry.id,
+            entry.chunkCount,
+            entry.checksum,
+            function (done, total, msg) {
+              setProgressBar("pdfTransferProgress", "pdfTransferFill", "pdfTransferLabel", total ? (done / total) * 100 : 12, msg);
+            }
+          );
+          var tp = document.getElementById("pdfTransferProgress");
+          if (tp) tp.hidden = true;
+          if (!dl || !dl.ok) {
+            showToast(dl && dl.reason === "offline" ? "Go online once to save this shared PDF" : "Failed to load shared PDF", "error");
+            return;
+          }
+          buf = dl.buffer;
+          try { await savePdfBlobLocal(entry.blobKey, buf); } catch (e) {}
+          renderPdfStudioGrid();
+        }
+
+        if (!buf) {
+          showToast("File missing on device. Re-upload it.", "error");
+          return;
+        }
+
+        var dlg = document.getElementById("pdfStudioDialog");
+        if (dlg && dlg.open) closeDialog("pdfStudioDialog");
+
+        var reader = document.getElementById("pdfReaderView");
+        var status = document.getElementById("pdfReaderStatus");
+        var chapEl = document.getElementById("pdfReaderChapTag");
+        if (reader) reader.classList.add("open");
+        if (chapEl) chapEl.textContent = entry.chapterLabel;
+        if (status) { status.hidden = false; status.textContent = "Opening sheet…"; }
+
+        activePdfEntry = entry;
+        activePdfPageTextCache = {};
+        activePdfZoomMode = "fit-width";
+        activePdfZoomScale = 1.0;
+        activePdfRotation = 0;
+        setDrawMode(false);
+
+        // Auto-start drift-proof timer
+        startActivePdfTimer();
+        startPdfTimerLoop();
+
+        try {
+          var lib = await ensurePdfEngine();
+          var loadingTask = lib.getDocument({ data: new Uint8Array(buf.slice(0)) });
+          activePdfDoc = await loadingTask.promise;
+          activePdfTotalPages = Math.max(1, activePdfDoc.numPages || 1);
+          var st = ensureRevStore();
+          var savedPg = Math.max(1, Math.min(activePdfTotalPages, parseInt(st.lastPageByPdf[entry.id], 10) || 1));
+          activePdfPageNum = savedPg;
+          await renderActivePdfPage();
+        } catch (err) {
+          if (status) { status.hidden = false; status.textContent = "Unable to open this PDF file."; }
+          showToast("Could not decode PDF", "error");
+        }
+      }
+
+      function stopAllAssistantSpeech() {
+        if (pdfActiveAudio) {
+          try { pdfActiveAudio.pause(); pdfActiveAudio.currentTime = 0; } catch (e) {}
+          pdfActiveAudio = null;
+        }
+        if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        if (pdfSpeakingBtn) {
+          pdfSpeakingBtn.disabled = false;
+          pdfSpeakingBtn.classList.remove("is-playing");
+          pdfSpeakingBtn.innerHTML = "🔊 Speak";
+          pdfSpeakingBtn = null;
+        }
+      }
+
+      function closePdfReaderImmediate() {
+        pauseActivePdfTimer();
+        stopPdfTimerLoop();
+        stopAllAssistantSpeech();
+        setDrawMode(false);
+        try {
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            if (document.exitFullscreen) document.exitFullscreen();
+            tryOrientationLock(false);
+          }
+        } catch (e) {}
+        if (activePdfRenderTask) { try { activePdfRenderTask.cancel(); } catch (e) {} activePdfRenderTask = null; }
+        if (activePdfDoc) { try { activePdfDoc.destroy(); } catch (e) {} activePdfDoc = null; }
+        if (pdfSpeechRec) { try { pdfSpeechRec.stop(); } catch (e) {} }
+        var aiPanel = document.getElementById("pdfAiPanel");
+        var aiBtn = document.getElementById("pdfAiToggleBtn");
+        if (aiPanel) aiPanel.classList.remove("open");
+        if (aiBtn) { aiBtn.classList.remove("ai-on"); aiBtn.setAttribute("aria-expanded", "false"); }
+        var reader = document.getElementById("pdfReaderView");
+        if (reader) reader.classList.remove("open");
+        activePdfEntry = null;
+        renderChaptersTab();
+        refreshPdfStudioBanner();
+      }
+
+      function requestClosePdfReader() {
+        if (!activePdfEntry) { closePdfReaderImmediate(); return; }
+        var unsaved = getCurrentPdfUnsavedMs(activePdfEntry.id);
+        if (unsaved >= 5000) {
+          openPdfLogDialog(true);
+        } else {
+          closePdfReaderImmediate();
+        }
+      }
+
+      /* --- In-Reader Hinglish AI Helper & Plain Unicode Math Sanitizer --- */
+      function getAiThreadKey() {
+        return activePdfEntry ? (activePdfEntry.id + "_p" + activePdfPageNum) : "";
+      }
+
+      function getAiThread() {
+        var k = getAiThreadKey();
+        if (!k) return [];
+        var st = ensureRevStore();
+        return Array.isArray(st.aiChats[k]) ? st.aiChats[k] : [];
+      }
+
+      function saveAiThread(msgs) {
+        var k = getAiThreadKey();
+        if (!k) return;
+        var st = ensureRevStore();
+        st.aiChats[k] = (msgs || []).slice(-8); // max 4 back-and-forth turns
+        var keys = Object.keys(st.aiChats);
+        if (keys.length > 25) {
+          keys.slice(0, keys.length - 25).forEach(function (oldK) { delete st.aiChats[oldK]; });
+        }
+        saveRevStore();
+      }
+
+      function sanitizeMathPlainText(raw) {
+        var s = String(raw || "");
+        s = s.replace(/\$\$/g, "").replace(/\$/g, "");
+        s = s.replace(/\\\[|\\\]|\\\(|\\\)/g, "");
+        s = s.replace(/\\d?t?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "$1 / $2");
+        s = s.replace(/\\d?t?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "$1 / $2");
+        s = s.replace(/\\sqrt\s*\{([^{}]+)\}/g, "√($1)");
+        s = s.replace(/\\(?:text|mathrm|mathbf|mathit|vec|hat|bar|overline)\s*\{([^{}]+)\}/g, "$1");
+        var map = {
+          lambda: "λ", phi: "φ", varphi: "φ", theta: "θ", pi: "π", mu: "μ",
+          omega: "ω", Omega: "Ω", alpha: "α", beta: "β", gamma: "γ",
+          delta: "δ", Delta: "Δ", epsilon: "ε", varepsilon: "ε", sigma: "σ",
+          tau: "τ", rho: "ρ", nu: "ν", eta: "η",
+          ge: "≥", geq: "≥", le: "≤", leq: "≤", ne: "≠", neq: "≠",
+          approx: "≈", times: "×", cdot: "·", div: "÷", pm: "±",
+          infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒",
+          circ: "°", degree: "°", propto: "∝", sum: "Σ", int: "∫",
+          left: "", right: ""
+        };
+        s = s.replace(/\\([a-zA-Z]+)/g, function (_, cmd) {
+          return Object.prototype.hasOwnProperty.call(map, cmd) ? map[cmd] : cmd;
+        });
+        var supMap = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺", "-": "⁻" };
+        var subMap = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉", "+": "₊", "-": "₋" };
+        s = s.replace(/\^\{([0-9+-]+)\}/g, function (_, g) { return g.split("").map(function (c) { return supMap[c] || c; }).join(""); });
+        s = s.replace(/\^([0-9])/g, function (_, c) { return supMap[c] || c; });
+        s = s.replace(/_\{([0-9+-]+)\}/g, function (_, g) { return g.split("").map(function (c) { return subMap[c] || c; }).join(""); });
+        s = s.replace(/_([0-9])(?![a-zA-Z0-9])/g, function (_, c) { return subMap[c] || c; });
+        return s.replace(/[{}]/g, "");
+      }
+
+      function cleanTextForDeviceSpeech(raw) {
+        var s = sanitizeMathPlainText(raw);
+        s = s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1");
+        s = s.replace(/[`#_>|]+/g, " ");
+        s = s.replace(/≥/g, " greater than or equal to ")
+          .replace(/≤/g, " less than or equal to ")
+          .replace(/≠/g, " not equal to ")
+          .replace(/≈/g, " approximately ")
+          .replace(/×/g, " times ")
+          .replace(/÷/g, " divided by ")
+          .replace(/±/g, " plus or minus ")
+          .replace(/→|⇒/g, " gives ")
+          .replace(/λ/g, " lambda ")
+          .replace(/[φϕ]/g, " phi ")
+          .replace(/θ/g, " theta ")
+          .replace(/π/g, " pi ")
+          .replace(/Δ|δ/g, " delta ")
+          .replace(/[εϵ]/g, " epsilon ")
+          .replace(/μ/g, " mu ")
+          .replace(/ω/g, " omega ")
+          .replace(/Ω/g, " ohm ")
+          .replace(/τ/g, " tau ")
+          .replace(/√/g, " root ")
+          .replace(/²/g, " squared ")
+          .replace(/³/g, " cubed ")
+          .replace(/(\S)\s*\/\s*(\S)/g, "$1 divided by $2");
+        return s.replace(/\s+/g, " ").trim().slice(0, 1000);
+      }
+
+      function pickStrictMaleVoice() {
+        if (!window.speechSynthesis || typeof window.speechSynthesis.getVoices !== "function") return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var excludeRe = /\b(female|samantha|lekha|veena|zira|karen|moira|tessa|victoria|kate|serena|susan|hazel|heera|kalpana|priya|aditi|aria|jenny|ava|emma|allison|google us english)\b/i;
+        var preferred = ["rishi", "google uk english male", "microsoft ravi", "microsoft david", "microsoft mark", "daniel", "alex"];
+        var eligible = voices.filter(function (v) {
+          var n = String(v && v.name || "");
+          return n && !excludeRe.test(n);
+        });
+        for (var p = 0; p < preferred.length; p++) {
+          var needle = preferred[p];
+          var hit = eligible.find(function (v) { return String(v.name || "").toLowerCase().indexOf(needle) !== -1; });
+          if (hit) return hit;
+        }
+        var taggedMale = eligible.find(function (v) { return /\bmale\b/i.test(String(v.name || "")); });
+        return taggedMale || null;
+      }
+
+      function speakWithDeviceMale(text, sb) {
+        if (!window.speechSynthesis) {
+          showToast("Voice playback unavailable on this device", "warn");
+          return;
+        }
+        stopAllAssistantSpeech();
+        var spoken = cleanTextForDeviceSpeech(text);
+        if (!spoken) return;
+        var u = new SpeechSynthesisUtterance(spoken);
+        var mv = pickStrictMaleVoice();
+        if (mv) { u.voice = mv; u.lang = mv.lang || "en-IN"; }
+        else u.lang = "en-IN";
+        u.rate = 0.98;
+        u.pitch = 0.9;
+        u.onend = function () { if (pdfSpeakingBtn === sb) { sb.classList.remove("is-playing"); sb.innerHTML = "🔊 Speak"; pdfSpeakingBtn = null; } };
+        u.onerror = function () { if (pdfSpeakingBtn === sb) { sb.classList.remove("is-playing"); sb.innerHTML = "🔊 Speak"; pdfSpeakingBtn = null; } };
+        pdfSpeakingBtn = sb;
+        sb.classList.add("is-playing");
+        sb.innerHTML = "⏹ Stop";
+        window.speechSynthesis.speak(u);
+      }
+
+      async function playAssistantVoice(idx, sb) {
+        var msgs = getAiThread();
+        var m = msgs[idx];
+        if (!m || !m.text) return;
+
+        if (pdfSpeakingBtn === sb) {
+          stopAllAssistantSpeech();
+          return;
+        }
+        stopAllAssistantSpeech();
+
+        var mode = getAssistantVoiceMode();
+        if (mode === "device") {
+          speakWithDeviceMale(m.text, sb);
+          return;
+        }
+
+        var cacheKey = getAiThreadKey() + "|" + idx + "|" + String(m.text).slice(0, 80);
+        if (pdfTtsAudioCache.has(cacheKey)) {
+          var cachedUrl = pdfTtsAudioCache.get(cacheKey);
+          var cAudio = new Audio(cachedUrl);
+          pdfActiveAudio = cAudio;
+          pdfSpeakingBtn = sb;
+          sb.classList.add("is-playing");
+          sb.innerHTML = "⏹ Stop";
+          cAudio.onended = function () { if (pdfSpeakingBtn === sb) stopAllAssistantSpeech(); };
+          cAudio.onerror = function () { if (pdfSpeakingBtn === sb) speakWithDeviceMale(m.text, sb); };
+          cAudio.play().catch(function () { speakWithDeviceMale(m.text, sb); });
+          return;
+        }
+
+        // Loading spinner while generating Natural Male voice
+        pdfSpeakingBtn = sb;
+        sb.disabled = true;
+        sb.innerHTML = '<span class="rev-mini-spin"></span> Loading…';
+        try {
+          var headers = { "Content-Type": "application/json" };
+          var localKey = getLocalAiKey();
+          if (localKey) headers["X-Gemini-Key"] = localKey;
+          var resp = await fetch("./api/revision-tts", {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify({ text: sanitizeMathPlainText(m.text) })
+          });
+          if (!resp.ok) {
+            sb.disabled = false;
+            pdfSpeakingBtn = null;
+            speakWithDeviceMale(m.text, sb);
+            return;
+          }
+          var wavBlob = await resp.blob();
+          var blobUrl = URL.createObjectURL(wavBlob);
+          pdfTtsAudioCache.set(cacheKey, blobUrl);
+          sb.disabled = false;
+          if (pdfSpeakingBtn !== sb) return;
+          var audio = new Audio(blobUrl);
+          pdfActiveAudio = audio;
+          sb.classList.add("is-playing");
+          sb.innerHTML = "⏹ Stop";
+          audio.onended = function () { if (pdfSpeakingBtn === sb) stopAllAssistantSpeech(); };
+          audio.onerror = function () { if (pdfSpeakingBtn === sb) speakWithDeviceMale(m.text, sb); };
+          audio.play().catch(function () { speakWithDeviceMale(m.text, sb); });
+        } catch (err) {
+          sb.disabled = false;
+          if (pdfSpeakingBtn === sb) {
+            pdfSpeakingBtn = null;
+            speakWithDeviceMale(m.text, sb);
+          }
+        }
+      }
+
+      function formatSafeAiText(text) {
+        var clean = sanitizeMathPlainText(text);
+        var esc = escapeHtml(clean);
+        esc = esc.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        esc = esc.replace(/\n/g, "<br>");
+        return esc;
+      }
+
+      function refreshAiSetupBanner() {
+        var banner = document.getElementById("pdfAiSetupBanner");
+        var lbl = document.getElementById("aiKeyStatusLabel");
+        var hasLocal = Boolean(getLocalAiKey());
+        var hasServer = pdfServerKeyConfigured === true;
+        if (banner) {
+          var hide = hasLocal || hasServer || pdfServerKeyConfigured !== false;
+          banner.hidden = hide;
+        }
+        if (lbl) {
+          if (hasLocal) { lbl.textContent = "Saved on device"; lbl.style.color = "var(--emerald-hi)"; }
+          else if (hasServer) { lbl.textContent = "Server ready"; lbl.style.color = "var(--emerald-hi)"; }
+          else if (pdfServerKeyConfigured === false) { lbl.textContent = "Not set"; lbl.style.color = "var(--amber-hi)"; }
+          else { lbl.textContent = "Offline / Unknown"; lbl.style.color = "var(--text-muted)"; }
+        }
+      }
+
+      function syncAssistantVoiceUI() {
+        var mode = getAssistantVoiceMode();
+        document.querySelectorAll("#assistantVoiceBar [data-voice-mode]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-voice-mode") === mode);
+        });
+      }
+
+      async function checkAiServerStatus() {
+        try {
+          var resp = await fetch("./api/revision-ai/status", { cache: "no-store" });
+          if (resp && resp.ok) {
+            var data = await resp.json();
+            pdfServerKeyConfigured = Boolean(data && data.serverKeyConfigured);
+          }
+        } catch (e) {}
+        refreshAiSetupBanner();
+      }
+
+      function renderAiThread() {
+        var box = document.getElementById("pdfAiMessages");
+        if (!box) return;
+        refreshMarkQuickChip();
+        var msgs = getAiThread();
+        var html = '<div class="rev-ai-msg assistant">' + escapeHtml(AI_GREETING) + "</div>";
+        html += msgs.map(function (m, idx) {
+          var cls = m.role === "user" ? "user" : (m.isError ? "error" : "assistant");
+          var speakBtn = (m.role === "model" && !m.isError)
+            ? '<div><button type="button" class="rev-speak-btn" data-ai-speak="' + idx + '">🔊 Speak</button></div>'
+            : "";
+          return '<div class="rev-ai-msg ' + cls + '">' + formatSafeAiText(m.text) + speakBtn + "</div>";
+        }).join("");
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function captureCurrentPageJpeg() {
+        var src = document.getElementById("pdfReaderCanvas");
+        var annot = document.getElementById("pdfAnnotCanvas");
+        if (!src || !src.width || !src.height) return "";
+        try {
+          var maxW = 1440;
+          var scale = src.width > maxW ? (maxW / src.width) : 1;
+          var off = document.createElement("canvas");
+          off.width = Math.max(1, Math.round(src.width * scale));
+          off.height = Math.max(1, Math.round(src.height * scale));
+          var ctx = off.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, off.width, off.height);
+          ctx.drawImage(src, 0, 0, off.width, off.height);
+          if (annot && annot.width && annot.height && getPageStrokes().length > 0) {
+            ctx.drawImage(annot, 0, 0, off.width, off.height);
+          }
+          return off.toDataURL("image/jpeg", 0.85);
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function buildPersonalAiContext() {
+        if (!activePdfEntry) return null;
+        var chId = activePdfEntry.chapter || "general";
+        var traps = [];
+        if (chId !== "general") {
+          var ch = CHAPTERS_DATA.find(function (c) { return c.id === chId; });
+          if (ch) traps = getChapterState(ch).traps.slice(0, 8);
+        }
+        var weakDpp = [];
+        (state.dpps || []).forEach(function (d) {
+          if (chId !== "general" && d.chapterId && d.chapterId !== chId) return;
+          (d.questions || []).forEach(function (q) {
+            if (q.submitted && String(q.userAns).trim().toUpperCase() !== String(q.ans).trim().toUpperCase()) {
+              var tag = String(q.tag || d.title || "").trim().slice(0, 40);
+              if (tag && weakDpp.indexOf(tag) === -1) weakDpp.push(tag);
+            }
+          });
+        });
+        var weakCbt = [];
+        (state.cbts || []).forEach(function (c) {
+          if (!c.submitted) return;
+          (c.questions || []).forEach(function (q) {
+            if (q.savedAns && !cbtAnswersMatch(q.savedAns, q.ans, !q.options || !q.options.length)) {
+              var tp = String(q.topic || "").trim().slice(0, 40);
+              if (tp && weakCbt.indexOf(tp) === -1) weakCbt.push(tp);
+            }
+          });
+        });
+        var obj = {
+          chapter: activePdfEntry.chapterLabel.slice(0, 50),
+          page: activePdfPageNum,
+          totalPages: activePdfTotalPages,
+          chapterRevMin: Math.round(getChapterRevisedMs(chId) / 60000),
+          traps: traps,
+          weakDpp: weakDpp.slice(0, 5),
+          weakCbt: weakCbt.slice(0, 5)
+        };
+        try {
+          if (JSON.stringify(obj).length > 1900) { obj.weakDpp = obj.weakDpp.slice(0, 2); obj.weakCbt = obj.weakCbt.slice(0, 2); obj.traps = obj.traps.slice(0, 3); }
+        } catch (e) {}
+        return obj;
+      }
+
+      async function sendAiDoubt(rawText) {
+        if (!activePdfEntry || pdfAiBusy) return;
+        var q = String(rawText || "").trim();
+        if (!q) return;
+        var inp = document.getElementById("pdfAiInput");
+        var sendBtn = document.getElementById("pdfAiSendBtn");
+        var ctxChk = document.getElementById("pdfAiContextToggle");
+        if (inp) inp.value = "";
+
+        var historyForReq = getAiThread()
+          .filter(function (m) { return !m.isError; })
+          .slice(-4)
+          .map(function (m) { return { role: m.role, text: m.text }; });
+
+        var msgs = getAiThread().slice();
+        msgs.push({ role: "user", text: q, ts: Date.now() });
+        saveAiThread(msgs);
+        renderAiThread();
+
+        pdfAiBusy = true;
+        if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "…"; }
+
+        var headers = { "Content-Type": "application/json" };
+        var localKey = getLocalAiKey();
+        if (localKey) headers["X-Gemini-Key"] = localKey;
+
+        try {
+          var hasMarks = getPageStrokes().length > 0;
+          var payload = {
+            message: q,
+            imageBase64: captureCurrentPageJpeg(),
+            hasUserAnnotations: hasMarks,
+            pageText: activePdfPageTextCache[activePdfPageNum] || "",
+            pageNum: activePdfPageNum,
+            totalPages: activePdfTotalPages,
+            chapter: activePdfEntry.chapterLabel,
+            contextJson: (ctxChk && ctxChk.checked) ? buildPersonalAiContext() : null,
+            history: historyForReq
+          };
+          var resp = await fetch("./api/revision-ai", {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(payload)
+          });
+          var data = {};
+          try { data = await resp.json(); } catch (e) {}
+          if (!resp.ok || !data.ok) {
+            if (data && data.reason === "no_key") {
+              pdfServerKeyConfigured = false;
+              refreshAiSetupBanner();
+            }
+            msgs.push({ role: "model", text: (data && data.error) || "Could not get an answer. Try again.", isError: true, ts: Date.now() });
+          } else {
+            msgs.push({ role: "model", text: sanitizeMathPlainText(String(data.reply || "").trim()), ts: Date.now() });
+          }
+        } catch (err) {
+          msgs.push({ role: "model", text: "Internet unavailable — AI Helper needs a live connection.", isError: true, ts: Date.now() });
+        } finally {
+          pdfAiBusy = false;
+          if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Send"; }
+          saveAiThread(msgs);
+          renderAiThread();
+        }
+      }
+
+      function onIncomingSharedPdfs(list) {
+        pdfSharedDocs = Array.isArray(list) ? list : [];
+        refreshPdfStudioBanner();
+        var dlg = document.getElementById("pdfStudioDialog");
+        if (dlg && dlg.open) renderPdfStudioGrid();
+      }
+
+      function onPdfCloudStateChange(cs) {
+        var uid = (cs && cs.user && cs.user.uid) ? String(cs.user.uid) : "local";
+        if (uid !== pdfCurrentUid) {
+          pdfCurrentUid = uid;
+          pdfRevStore = loadRevStoreFor(uid);
+          renderChaptersTab();
+          refreshPdfStudioBanner();
+          var dlg = document.getElementById("pdfStudioDialog");
+          if (dlg && dlg.open) renderPdfStudioGrid();
+        }
+        var upDlg = document.getElementById("pdfUploadDialog");
+        if (upDlg && upDlg.open) updateUploadShareUI();
+      }
+
+      function bindPdfRevisionEvents() {
+        ensureRevStore();
+        warmPdfCachedKeys();
+        refreshPdfStudioBanner();
+        refreshAiSetupBanner();
+        syncAssistantVoiceUI();
+        if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === "function") {
+          try { window.speechSynthesis.getVoices(); } catch (e) {}
+          if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.addEventListener("voiceschanged", function () {
+              try { window.speechSynthesis.getVoices(); } catch (e) {}
+            });
+          }
+        }
+
+        on("openPdfStudioBannerBtn", "click", function () { feedback("tap"); openPdfStudio(""); });
+        on("focusOpenPdfStudioBtn", "click", function () { feedback("tap"); openPdfStudio(""); });
+        on("closePdfStudioBtn", "click", function () { closeDialog("pdfStudioDialog"); feedback("tap"); });
+        on("openPdfUploadBtn", "click", function () { feedback("tap"); openPdfUploadDialog(); });
+        on("closePdfUploadBtn", "click", function () { closeDialog("pdfUploadDialog"); feedback("tap"); });
+
+        // Drag-and-drop .pdf upload onto PDF Revision Studio dialog (desktop/laptop)
+        var studioDlg = document.getElementById("pdfStudioDialog");
+        if (studioDlg) {
+          var dragDepth = 0;
+          var hasFiles = function (ev) {
+            return Boolean(ev && ev.dataTransfer && ev.dataTransfer.types && Array.prototype.indexOf.call(ev.dataTransfer.types, "Files") !== -1);
+          };
+          studioDlg.addEventListener("dragenter", function (ev) {
+            if (!hasFiles(ev)) return;
+            ev.preventDefault();
+            dragDepth++;
+            studioDlg.classList.add("is-drag-over");
+          });
+          studioDlg.addEventListener("dragover", function (ev) {
+            if (!hasFiles(ev)) return;
+            ev.preventDefault();
+            if (ev.dataTransfer) ev.dataTransfer.dropEffect = "copy";
+            studioDlg.classList.add("is-drag-over");
+          });
+          studioDlg.addEventListener("dragleave", function (ev) {
+            if (!hasFiles(ev)) return;
+            dragDepth = Math.max(0, dragDepth - 1);
+            if (dragDepth === 0) studioDlg.classList.remove("is-drag-over");
+          });
+          studioDlg.addEventListener("drop", function (ev) {
+            dragDepth = 0;
+            studioDlg.classList.remove("is-drag-over");
+            if (!ev.dataTransfer || !ev.dataTransfer.files || !ev.dataTransfer.files.length) return;
+            ev.preventDefault();
+            var file = ev.dataTransfer.files[0];
+            if (!file) return;
+            var isPdfExt = /\.pdf$/i.test(file.name || "") || file.type === "application/pdf";
+            if (!isPdfExt) {
+              showToast("Drop a valid .pdf file only", "warn");
+              return;
+            }
+            if (file.size > PDF_MAX_PRIVATE_BYTES) {
+              showToast("PDF exceeds 40 MB device limit", "error");
+              return;
+            }
+            file.arrayBuffer().then(function (buf) {
+              if (!hasPdfHeaderBytes(buf)) {
+                showToast("Not a valid PDF file", "error");
+                return;
+              }
+              feedback("tap");
+              openPdfUploadDialog(buf, { name: String(file.name || "Revision Sheet").replace(/\.pdf$/i, ""), sizeBytes: buf.byteLength });
+            }).catch(function () {
+              showToast("Could not read dropped file", "error");
+            });
+          });
+        }
+
+        on("pdfStudioFilterBar", "click", function (e) {
+          var b = e.target.closest("[data-pdf-filter]");
+          if (!b) return;
+          pdfStudioFilter = b.getAttribute("data-pdf-filter");
+          feedback("tap");
+          renderPdfStudioGrid();
+        });
+
+        function purgePdfStrokes(pdfId) {
+          var st = ensureRevStore();
+          var prefix = pdfId + "_p";
+          Object.keys(st.strokesByPdfPage || {}).forEach(function (k) {
+            if (k.indexOf(prefix) === 0) delete st.strokesByPdfPage[k];
+          });
+        }
+
+        on("pdfStudioGrid", "click", function (e) {
+          var ob = e.target.closest("[data-pdf-open]");
+          if (ob) {
+            feedback("tap");
+            openPdfInReader(ob.getAttribute("data-pdf-open"), ob.getAttribute("data-pdf-src"));
+            return;
+          }
+          var db = e.target.closest("[data-pdf-del]");
+          if (db) {
+            var id = db.getAttribute("data-pdf-del");
+            var src = db.getAttribute("data-pdf-src");
+            if (db.dataset.armed !== "1") {
+              db.dataset.armed = "1";
+              db.textContent = "Confirm?";
+              setTimeout(function () { if (db && db.dataset.armed === "1") { db.dataset.armed = ""; db.textContent = "Delete"; } }, 3500);
+              return;
+            }
+            db.disabled = true;
+            var entry = getAllStudioEntries().find(function (x) { return x.id === id && x.source === src; });
+            if (!entry) return;
+            if (src === "private") {
+              var st = ensureRevStore();
+              st.privatePdfs = st.privatePdfs.filter(function (p) { return p.id !== id; });
+              delete st.lastPageByPdf[id];
+              delete st.timersByPdf[id];
+              purgePdfStrokes(id);
+              saveRevStore();
+              deletePdfBlobLocal(entry.blobKey).then(function () {
+                feedback("stepDown");
+                showToast("Private PDF deleted");
+                renderPdfStudioGrid();
+              });
+            } else if (src === "shared" && window.SprintCloud) {
+              window.SprintCloud.deleteSharedPdf(id).then(function (ok) {
+                if (ok) {
+                  purgePdfStrokes(id);
+                  saveRevStore();
+                  deletePdfBlobLocal(entry.blobKey);
+                  feedback("stepDown");
+                  showToast("Shared PDF deleted");
+                  renderPdfStudioGrid();
+                } else {
+                  db.disabled = false;
+                  db.dataset.armed = "";
+                  db.textContent = "Delete";
+                  showToast("Only the uploader can delete this PDF", "warn");
+                }
+              });
+            }
+          }
+        });
+
+        on("pdfFileInput", "change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          var mn = document.getElementById("pdfFileMetaNote");
+          var ti = document.getElementById("pdfTitleInput");
+          pdfPendingFileBuf = null;
+          pdfPendingFileMeta = null;
+          if (!file) { if (mn) mn.textContent = "No file selected yet."; updateUploadShareUI(); return; }
+          if (file.size > PDF_MAX_PRIVATE_BYTES) {
+            if (mn) mn.textContent = "File is too large (" + formatPdfSize(file.size) + "). Max 40 MB.";
+            e.target.value = "";
+            updateUploadShareUI();
+            return;
+          }
+          file.arrayBuffer().then(function (buf) {
+            if (!hasPdfHeaderBytes(buf)) {
+              if (mn) mn.textContent = "Not a valid PDF file. Please select a real .pdf sheet.";
+              e.target.value = "";
+              showToast("Invalid PDF header", "error");
+              updateUploadShareUI();
+              return;
+            }
+            pdfPendingFileBuf = buf;
+            pdfPendingFileMeta = { name: file.name.replace(/\.pdf$/i, ""), sizeBytes: buf.byteLength };
+            if (mn) mn.textContent = "Ready • " + formatPdfSize(buf.byteLength) + (buf.byteLength > PDF_MAX_SHARED_BYTES_UI ? " (over 4 MB — saved on device)" : "");
+            if (ti && !ti.value.trim()) ti.value = pdfPendingFileMeta.name.slice(0, 100);
+            updateUploadShareUI();
+          }).catch(function () {
+            if (mn) mn.textContent = "Could not read file.";
+          });
+        });
+
+        on("pdfShareToggle", "change", updateUploadShareUI);
+        on("confirmPdfUploadBtn", "click", handleConfirmPdfUpload);
+
+        // Reader header & footer controls
+        on("pdfReaderBackBtn", "click", function () { feedback("tap"); requestClosePdfReader(); });
+        on("pdfTimerToggleBtn", "click", function () {
+          if (!activePdfEntry) return;
+          var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
+          if (rec.running) pauseActivePdfTimer();
+          else startActivePdfTimer();
+          feedback("toggle");
+        });
+        on("pdfLogTimeBtn", "click", function () { feedback("tap"); openPdfLogDialog(false); });
+        on("cancelPdfLogBtn", "click", function () { closeDialog("pdfLogDialog"); feedback("tap"); });
+        on("confirmPdfLogBtn", "click", function () {
+          var addChk = document.getElementById("pdfLogAddTodayToggle");
+          commitPdfRevisionLog(Boolean(addChk && addChk.checked));
+          closeDialog("pdfLogDialog");
+          if (activePdfLogExitMode) closePdfReaderImmediate();
+        });
+        on("discardPdfExitBtn", "click", function () {
+          if (activePdfEntry) {
+            var st = ensureRevStore();
+            delete st.timersByPdf[activePdfEntry.id];
+            saveRevStore();
+          }
+          closeDialog("pdfLogDialog");
+          closePdfReaderImmediate();
+          feedback("stepDown");
+        });
+
+        on("pdfPrevPageBtn", "click", function () {
+          if (!activePdfDoc || activePdfPageNum <= 1) return;
+          activePdfPageNum--;
+          feedback("tap");
+          renderActivePdfPage();
+        });
+        on("pdfNextPageBtn", "click", function () {
+          if (!activePdfDoc || activePdfPageNum >= activePdfTotalPages) return;
+          activePdfPageNum++;
+          feedback("tap");
+          renderActivePdfPage();
+        });
+        on("pdfRotateBtn", "click", function () {
+          if (!activePdfDoc) return;
+          activePdfRotation = (activePdfRotation + 90) % 360;
+          feedback("tap");
+          renderActivePdfPage();
+        });
+        on("pdfFullscreenBtn", "click", function () {
+          feedback("tap");
+          toggleReaderFullscreen();
+        });
+        function syncFullscreenUI() {
+          var isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          var fsBtn = document.getElementById("pdfFullscreenBtn");
+          if (fsBtn) fsBtn.classList.toggle("active", isFs);
+          if (!isFs) tryOrientationLock(false);
+          if (activePdfDoc && activePdfZoomMode !== "custom") {
+            setTimeout(renderActivePdfPage, 160);
+          }
+        }
+        document.addEventListener("fullscreenchange", syncFullscreenUI);
+        document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+
+        on("pdfZoomOutBtn", "click", function () {
+          activePdfZoomMode = "custom";
+          activePdfZoomScale = Math.max(0.6, Math.round((activePdfZoomScale - 0.2) * 10) / 10);
+          renderActivePdfPage();
+        });
+        on("pdfZoomFitBtn", "click", function () {
+          activePdfZoomMode = "fit-width";
+          activePdfZoomScale = 1.0;
+          renderActivePdfPage();
+        });
+        on("pdfZoomFitPageBtn", "click", function () {
+          activePdfZoomMode = "fit-page";
+          activePdfZoomScale = 1.0;
+          renderActivePdfPage();
+        });
+        on("pdfZoomInBtn", "click", function () {
+          activePdfZoomMode = "custom";
+          activePdfZoomScale = Math.min(2.6, Math.round((activePdfZoomScale + 0.2) * 10) / 10);
+          renderActivePdfPage();
+        });
+
+        // Draw mode & toolbar controls
+        on("pdfDrawToggleBtn", "click", function () {
+          if (!activePdfDoc) return;
+          setDrawMode(!activePdfDrawOn);
+          feedback("toggle");
+        });
+        on("pdfDrawToolbar", "click", function (e) {
+          var tb = e.target.closest("[data-draw-tool]");
+          if (!tb) return;
+          setDrawTool(tb.getAttribute("data-draw-tool"));
+          feedback("tap");
+        });
+        on("pdfAnnotUndoBtn", "click", undoLastStroke);
+        on("pdfAnnotClearBtn", "click", clearPageStrokes);
+
+        // Unified Pointer Events on transparent annotation canvas (Touch + Mouse + Trackpad + Stylus)
+        var annotCanvas = document.getElementById("pdfAnnotCanvas");
+        if (annotCanvas) {
+          var pointFromEvent = function (ev) {
+            var rect = annotCanvas.getBoundingClientRect();
+            var w = Math.max(1, rect.width);
+            var h = Math.max(1, rect.height);
+            var sx = Math.max(0, Math.min(1, (ev.clientX - rect.left) / w));
+            var sy = Math.max(0, Math.min(1, (ev.clientY - rect.top) / h));
+            return screenToBaseNorm(sx, sy, activePdfRotation);
+          };
+          annotCanvas.addEventListener("pointerdown", function (ev) {
+            if (!activePdfDrawOn || activePointerId !== null) return;
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            ev.preventDefault();
+            try { annotCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+            activePointerId = ev.pointerId;
+            var spec = PDF_DRAW_TOOLS[activePdfDrawTool] || PDF_DRAW_TOOLS["pen-red"];
+            var pt = pointFromEvent(ev);
+            activeStrokeDraft = {
+              tool: spec.tool,
+              color: spec.color,
+              width: spec.width,
+              alpha: spec.alpha,
+              pts: [pt]
+            };
+            redrawAnnotCanvas();
+          });
+          annotCanvas.addEventListener("pointermove", function (ev) {
+            if (!activePdfDrawOn || ev.pointerId !== activePointerId || !activeStrokeDraft) return;
+            ev.preventDefault();
+            var pt = pointFromEvent(ev);
+            var pts = activeStrokeDraft.pts;
+            var prev = pts[pts.length - 1];
+            var dx = pt[0] - prev[0];
+            var dy = pt[1] - prev[1];
+            if (pts.length < 800 && (dx * dx + dy * dy) >= 0.00000225) {
+              pts.push(pt);
+              redrawAnnotCanvas();
+            }
+          });
+          var finishPointerStroke = function (ev) {
+            if (ev.pointerId !== activePointerId) return;
+            try { annotCanvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+            var finished = activeStrokeDraft;
+            activeStrokeDraft = null;
+            activePointerId = null;
+            if (finished && finished.pts && finished.pts.length) {
+              savePageStrokes(getPageStrokes().concat([finished]));
+            }
+            redrawAnnotCanvas();
+          };
+          annotCanvas.addEventListener("pointerup", finishPointerStroke);
+          annotCanvas.addEventListener("pointercancel", finishPointerStroke);
+        }
+
+        // AI Helper drawer (bottom-sheet mobile / collapsible side panel desktop)
+        on("pdfAiToggleBtn", "click", function () {
+          var panel = document.getElementById("pdfAiPanel");
+          var btn = document.getElementById("pdfAiToggleBtn");
+          if (!panel || !btn) return;
+          var open = panel.classList.toggle("open");
+          btn.classList.toggle("ai-on", open);
+          btn.setAttribute("aria-expanded", String(open));
+          feedback("tap");
+          if (open) {
+            renderAiThread();
+            checkAiServerStatus();
+          }
+          if (activePdfDoc && activePdfZoomMode !== "custom") {
+            setTimeout(renderActivePdfPage, 60);
+          }
+        });
+        on("pdfAiCloseBtn", "click", function () {
+          var panel = document.getElementById("pdfAiPanel");
+          var btn = document.getElementById("pdfAiToggleBtn");
+          if (panel) panel.classList.remove("open");
+          if (btn) { btn.classList.remove("ai-on"); btn.setAttribute("aria-expanded", "false"); }
+          if (activePdfDoc && activePdfZoomMode !== "custom") setTimeout(renderActivePdfPage, 60);
+        });
+        on("pdfAiOpenSettingsBtn", "click", function () {
+          openDialog("settingsDialog");
+          checkAiServerStatus();
+        });
+        on("pdfAiClearBtn", "click", function () {
+          stopAllAssistantSpeech();
+          saveAiThread([]);
+          renderAiThread();
+          feedback("stepDown");
+          showToast("Chat cleared for this page");
+        });
+        on("pdfAiQuickChips", "click", function (e) {
+          var chip = e.target.closest("[data-ai-chip]");
+          if (!chip) return;
+          var txt = chip.getAttribute("data-ai-chip");
+          if (txt === "Line # explain karo") {
+            var inp = document.getElementById("pdfAiInput");
+            if (inp) { inp.value = "Line 3 explain karo: "; inp.focus(); }
+            return;
+          }
+          sendAiDoubt(txt);
+        });
+        on("pdfAiSendBtn", "click", function () {
+          var inp = document.getElementById("pdfAiInput");
+          sendAiDoubt(inp ? inp.value : "");
+        });
+        on("pdfAiInput", "keydown", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendAiDoubt(e.target.value);
+          }
+        });
+        on("pdfAiMessages", "click", function (e) {
+          var sb = e.target.closest("[data-ai-speak]");
+          if (!sb) return;
+          var idx = parseInt(sb.getAttribute("data-ai-speak"), 10);
+          playAssistantVoice(idx, sb);
+        });
+
+        // Voice Mic (hide cleanly if browser lacks SpeechRecognition)
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var micBtn = document.getElementById("pdfAiMicBtn");
+        if (SR && micBtn) {
+          micBtn.hidden = false;
+          micBtn.addEventListener("click", function () {
+            if (pdfSpeechRec) {
+              try { pdfSpeechRec.stop(); } catch (e) {}
+              pdfSpeechRec = null;
+              micBtn.classList.remove("is-listening");
+              return;
+            }
+            try {
+              var rec = new SR();
+              rec.lang = "en-IN";
+              rec.interimResults = false;
+              rec.maxAlternatives = 1;
+              pdfSpeechRec = rec;
+              micBtn.classList.add("is-listening");
+              rec.onresult = function (ev) {
+                var t = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+                var inp = document.getElementById("pdfAiInput");
+                if (inp && t) { inp.value = (inp.value ? inp.value + " " : "") + t; inp.focus(); }
+              };
+              rec.onend = function () { pdfSpeechRec = null; micBtn.classList.remove("is-listening"); };
+              rec.onerror = function () { pdfSpeechRec = null; micBtn.classList.remove("is-listening"); showToast("Voice input unavailable", "warn"); };
+              rec.start();
+            } catch (e) {
+              micBtn.classList.remove("is-listening");
+            }
+          });
+        }
+
+        // Settings > AI Helper Key & Assistant Voice (device-local only, never synced)
+        var keyInp = document.getElementById("aiHelperKeyInput");
+        if (keyInp) keyInp.value = getLocalAiKey();
+        on("saveAiKeyBtn", "click", function () {
+          var v = document.getElementById("aiHelperKeyInput") ? document.getElementById("aiHelperKeyInput").value.trim() : "";
+          setLocalAiKey(v);
+          refreshAiSetupBanner();
+          feedback("done");
+          showToast(v ? "AI Helper Key saved on device" : "AI Helper Key cleared");
+        });
+        on("clearAiKeyBtn", "click", function () {
+          setLocalAiKey("");
+          if (document.getElementById("aiHelperKeyInput")) document.getElementById("aiHelperKeyInput").value = "";
+          refreshAiSetupBanner();
+          feedback("stepDown");
+          showToast("AI Helper Key cleared");
+        });
+        on("assistantVoiceBar", "click", function (e) {
+          var btn = e.target.closest("[data-voice-mode]");
+          if (!btn) return;
+          var mode = btn.getAttribute("data-voice-mode");
+          stopAllAssistantSpeech();
+          setAssistantVoiceMode(mode);
+          syncAssistantVoiceUI();
+          feedback("toggle");
+        });
+        on("openSettingsBtn", "click", function () { checkAiServerStatus(); syncAssistantVoiceUI(); });
+
+        // Guarded Laptop Keyboard Shortcuts (inactive inside inputs/textareas/selects/contentEditable or dialogs)
+        document.addEventListener("keydown", function (e) {
+          var reader = document.getElementById("pdfReaderView");
+          if (!reader || !reader.classList.contains("open")) return;
+          if (document.querySelector("dialog[open]")) return;
+          var tg = e.target;
+          if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.tagName === "SELECT" || tg.isContentEditable)) {
+            return;
+          }
+
+          var k = e.key;
+          if (k === "Escape") {
+            if (activePdfDrawOn) {
+              e.preventDefault();
+              setDrawMode(false);
+              feedback("tap");
+              return;
+            }
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+              e.preventDefault();
+              toggleReaderFullscreen();
+              return;
+            }
+            var ap = document.getElementById("pdfAiPanel");
+            var ab = document.getElementById("pdfAiToggleBtn");
+            if (ap && ap.classList.contains("open")) {
+              e.preventDefault();
+              ap.classList.remove("open");
+              if (ab) { ab.classList.remove("ai-on"); ab.setAttribute("aria-expanded", "false"); }
+              if (activePdfDoc && activePdfZoomMode !== "custom") setTimeout(renderActivePdfPage, 60);
+            }
+            return;
+          }
+
+          if ((e.ctrlKey || e.metaKey) && !e.shiftKey && k.toLowerCase() === "z") {
+            if (activePdfDrawOn) {
+              e.preventDefault();
+              undoLastStroke();
+            }
+            return;
+          }
+
+          if (e.ctrlKey || e.metaKey || e.altKey || !activePdfDoc) return;
+
+          if (k === "ArrowLeft") {
+            if (activePdfPageNum > 1) {
+              e.preventDefault();
+              activePdfPageNum--;
+              feedback("tap");
+              renderActivePdfPage();
+            }
+          } else if (k === "ArrowRight") {
+            if (activePdfPageNum < activePdfTotalPages) {
+              e.preventDefault();
+              activePdfPageNum++;
+              feedback("tap");
+              renderActivePdfPage();
+            }
+          } else if (k === "+" || k === "=") {
+            e.preventDefault();
+            activePdfZoomMode = "custom";
+            activePdfZoomScale = Math.min(2.6, Math.round((activePdfZoomScale + 0.2) * 10) / 10);
+            renderActivePdfPage();
+          } else if (k === "-") {
+            e.preventDefault();
+            activePdfZoomMode = "custom";
+            activePdfZoomScale = Math.max(0.6, Math.round((activePdfZoomScale - 0.2) * 10) / 10);
+            renderActivePdfPage();
+          } else if (k === "0") {
+            e.preventDefault();
+            activePdfZoomMode = "fit-width";
+            activePdfZoomScale = 1.0;
+            renderActivePdfPage();
+          } else if (k === " ") {
+            if (!activePdfEntry) return;
+            e.preventDefault();
+            var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
+            if (rec.running) pauseActivePdfTimer();
+            else startActivePdfTimer();
+            feedback("toggle");
+          } else if (k === "d" || k === "D") {
+            e.preventDefault();
+            setDrawMode(!activePdfDrawOn);
+            feedback("toggle");
+          } else if (k === "r" || k === "R") {
+            e.preventDefault();
+            activePdfRotation = (activePdfRotation + 90) % 360;
+            feedback("tap");
+            renderActivePdfPage();
+          } else if (k === "f" || k === "F") {
+            e.preventDefault();
+            toggleReaderFullscreen();
+          }
+        });
+
+        // Persist drift-proof timer across background/sleep
+        function persistPdfTimer() {
+          if (!activePdfEntry) return;
+          saveRevStore();
+        }
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") persistPdfTimer();
+          else if (activePdfEntry) updatePdfTimerDOM();
+        });
+        window.addEventListener("pagehide", persistPdfTimer);
+        window.addEventListener("beforeunload", persistPdfTimer);
+        window.addEventListener("resize", function () {
+          if (!activePdfDoc || activePdfZoomMode === "custom") return;
+          clearTimeout(pdfResizeTimer);
+          pdfResizeTimer = setTimeout(renderActivePdfPage, 180);
         });
       }
 
@@ -11011,6 +14227,7 @@
           bindDppEvents();
           bindCbtEvents();
           bindDuoProfileEvents();
+          bindPdfRevisionEvents();
           renderAll();
           initDuoCloud();
           // Cancel Time-Pool drag well on scroll so vertical swipes stay 60/120fps

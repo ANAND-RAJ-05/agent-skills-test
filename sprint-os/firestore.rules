@@ -6,10 +6,14 @@ rules_version = '2';
 // - /sharedCbts/{roomCode__paperKey__uid}: Immutable parsed CBT exam shared inside a 2-person Duo Room (ownerId, ownerName, roomCode, paperKey, title, durationMin, negMark, autoSubmitViol, qCount, questionsJson <= 200KB, createdAt). Text-only parsed JSON (no raw binary PDFs, no solutions).
 // - /cbtSubmissions/{roomCode__paperKey__uid}: Immutable score-free completion marker paired atomically with CbtResult (ownerId, roomCode, paperKey, paperTitle, submittedAt).
 // - /cbtResults/{roomCode__paperKey__uid}: Immutable completed CBT scorecard paired atomically with CbtSubmission (ownerId, roomCode, paperKey, paperTitle, netScore, maxScore, correct, wrong, skipped, accuracy, timeUsedSec, violations, negMark, submittedAt).
+// - /duoRooms/{roomCode}/sharedPdfs/{pdfId}: Immutable metadata for Duo-shared full revision PDFs (<=4MB in chunks, or >4MB Drive-link-only with chunkCount=0; 10-sheet cap is client/list-enforced only via limit<=10, not a hard write cap; pdfId, roomCode, title, chapter, chapterLabel, uploadedBy, uploadedByName, sizeBytes, checksum, chunkCount, driveLink, createdAt). Zero personal page/timer/chat/API-key state is stored here.
+// - /duoRooms/{roomCode}/sharedPdfs/{pdfId}/chunks/{chunkIdx}: Immutable ASCII base64 PDF binary chunks (<=440KB raw / <=586668 ASCII bytes, indices 0..9; pdfId, roomCode, uploadedBy, index, data, sizeBytes, createdAt). Alphabet validation beyond chunk-0 magic slice is deferred to client atob()+SHA-256 to avoid RE2 scanning large docs.
 //
 // Access Matrix:
 // - /profiles/{uid} -> get: owner OR current member of same open room as uid; list: owner only (limit<=5); create/update: owner only with valid post-batch open room membership; delete: owner only.
 // - /duoRooms/{roomCode} -> get: authenticated (10-char invite code lookup, no PII/scores); list: current members only (limit<=5); create: authenticated creator with [uid], closed=false, validated memberNames[uid]; update: open 2nd-friend join (1->2), member self-leave (2->1 or 1->0 tombstone closed=true), or member self-rename; delete: denied (tombstone only).
+// - /duoRooms/{roomCode}/sharedPdfs/{pdfId} -> get/list (limit<=10): current open-room members only; create: post-batch open-room member (isRoomMemberAfter) with uploadedBy==auth.uid, uploadedByName matching getAfter memberNames[uid], size/chunk/driveLink/checksum bounds, createdAt==request.time; update: denied (immutable); delete: uploader OR remaining open-room member if uploader already left room.
+// - /duoRooms/{roomCode}/sharedPdfs/{pdfId}/chunks/{chunkIdx} -> get/list (limit<=10): current open-room members only; create: post-batch open-room member & uploader of parent sharedPdfs doc (verified via existsAfter/getAfter + exact chunk-to-parent sizing), index < chunkCount, chunkIdx==string(index), data <= 586668 ASCII bytes, createdAt==request.time; update: denied (immutable); delete: uploader OR remaining open-room member if uploader already left room.
 // - /sharedCbts/{docId} -> get/list: owner OR current member of same open room where uploader is ALSO a current member (limit<=30, client pins roomCode== and ownerId==); create: owner & post-batch open room member, deterministic ID {roomCode}__{paperKey}__{uid}, createdAt == request.time, questionsJson <= 200KB; update: denied (immutable exam paper); delete: owner.
 // - /cbtSubmissions/{subId} -> get/list: owner OR current member of same open room where target owner is ALSO a current member (limit<=50, client pins roomCode== and ownerId==); create: owner & post-batch open room member, deterministic ID, paired existsAfter CbtResult, submittedAt == request.time; update/delete: denied (immutable).
 // - /cbtResults/{resultId} -> get: owner OR current open room member where target owner is in same open room AND BOTH caller's cbtResults + cbtSubmissions AND target's cbtSubmissions exist; list: owner only (limit<=50); create: owner & post-batch open room member, deterministic ID, paired existsAfter CbtSubmission, integer/arithmetic/accuracy invariants, submittedAt == request.time; update/delete: denied (immutable).
@@ -37,11 +41,11 @@ service cloud.firestore {
     }
 
     function isValidRoomCode(code) {
-      return code is string && code.matches("^[A-Z0-9]{10}$");
+      return code is string && code.size() == 10 && code.matches("^[A-Z0-9]{10}$");
     }
 
     function isValidPaperKey(pk) {
-      return pk is string && pk.matches("^[a-z0-9-]{4,48}$");
+      return pk is string && pk.size() >= 4 && pk.size() <= 48 && pk.matches("^[a-z0-9-]{4,48}$");
     }
 
     function isValidShortName(name) {
@@ -158,7 +162,7 @@ service cloud.firestore {
         && isIntInRange(d.negMark, 0, 2)
         && d.autoSubmitViol is bool
         && isIntInRange(d.qCount, 1, 60)
-        && d.questionsJson is string && d.questionsJson.size() >= 10 && d.questionsJson.toUtf8().size() <= 200000 && d.questionsJson.matches("^\\[.*\\]$")
+        && d.questionsJson is string && d.questionsJson.size() >= 10 && d.questionsJson.size() <= 200000 && d.questionsJson.toUtf8().size() <= 200000 && d.questionsJson[0] == '[' && d.questionsJson[d.questionsJson.size() - 1] == ']'
         && d.createdAt == request.time;
     }
 
@@ -206,6 +210,89 @@ service cloud.firestore {
         && isIntInRange(d.timeUsedSec, 0, 21600)
         && isIntInRange(d.violations, 0, 99)
         && d.submittedAt == request.time;
+    }
+
+    function isValidPdfId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 48 && id.matches("^[a-z0-9_-]{8,48}$");
+    }
+
+    function isValidDriveLink(url) {
+      return url is string
+        && url.size() <= 400
+        && (url == "" || url.matches("^https://([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?[.])+[a-zA-Z]{2,63}(/[^\\s\"'<>]*)?$"));
+    }
+
+    function isValidSharedPdf(d, rc, pid) {
+      let fields = [
+        'pdfId', 'roomCode', 'title', 'chapter', 'chapterLabel',
+        'uploadedBy', 'uploadedByName', 'sizeBytes', 'checksum',
+        'chunkCount', 'driveLink', 'createdAt'
+      ];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.pdfId == pid && isValidPdfId(d.pdfId)
+        && d.roomCode == rc && isValidRoomCode(d.roomCode)
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 100 && d.title.matches(".*\\S.*")
+        && d.chapter is string && d.chapter.size() >= 1 && d.chapter.size() <= 48 && d.chapter.matches(".*\\S.*")
+        && d.chapterLabel is string && d.chapterLabel.size() >= 1 && d.chapterLabel.size() <= 64 && d.chapterLabel.matches(".*\\S.*")
+        && d.uploadedBy is string && d.uploadedBy.size() >= 1 && d.uploadedBy.size() <= 128
+        && isValidShortName(d.uploadedByName)
+        && isValidDriveLink(d.driveLink)
+        && isIntInRange(d.chunkCount, 0, 10)
+        && d.checksum is string
+        && (
+          (
+            d.chunkCount == 0
+            && d.driveLink != ""
+            && isIntInRange(d.sizeBytes, 1, 41943040)
+            && d.checksum.size() >= 16 && d.checksum.size() <= 64 && d.checksum.matches("^[a-f0-9]{16,64}$")
+          )
+          || (
+            d.chunkCount >= 1 && d.chunkCount <= 10
+            && d.driveLink == ""
+            && isIntInRange(d.sizeBytes, 5, 4194304)
+            && d.sizeBytes > (d.chunkCount - 1) * 440000
+            && d.sizeBytes <= d.chunkCount * 440000
+            && d.checksum.size() == 64 && d.checksum.matches("^[a-f0-9]{64}$")
+          )
+        )
+        && d.createdAt == request.time;
+    }
+
+    function isValidSharedPdfChunk(d, rc, pid, cIdx) {
+      let fields = ['pdfId', 'roomCode', 'uploadedBy', 'index', 'data', 'sizeBytes', 'createdAt'];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.pdfId == pid && isValidPdfId(d.pdfId)
+        && d.roomCode == rc && isValidRoomCode(d.roomCode)
+        && d.uploadedBy is string && d.uploadedBy.size() >= 1 && d.uploadedBy.size() <= 128
+        && isIntInRange(d.index, 0, 9)
+        && cIdx.size() == 1 && cIdx.matches("^[0-9]$")
+        && string(d.index) == cIdx
+        && isIntInRange(d.sizeBytes, 1, 440000)
+        && d.data is string
+        && d.data.size() >= 4
+        && d.data.size() <= 586668
+        && d.data.toUtf8().size() == d.data.size()
+        && d.data.size() % 4 == 0
+        && 3 * d.data.size() >= 4 * d.sizeBytes
+        && 3 * d.data.size() <= 4 * d.sizeBytes + 8
+        && (d.index != 0 || d.data[0:7].matches("^JVBERi[0-3]$"))
+        && d.createdAt == request.time;
+    }
+
+    function isValidChunkAgainstParent(d, rc, pid) {
+      let parent = getAfter(/databases/$(database)/documents/duoRooms/$(rc)/sharedPdfs/$(pid)).data;
+      return parent.uploadedBy == request.auth.uid
+        && d.index < parent.chunkCount
+        && d.sizeBytes <= parent.sizeBytes
+        && (
+          parent.chunkCount == 1
+            ? d.sizeBytes == parent.sizeBytes
+            : (d.index < parent.chunkCount - 1
+              ? d.sizeBytes == 440000
+              : d.sizeBytes == parent.sizeBytes - (parent.chunkCount - 1) * 440000)
+        );
     }
 
     match /profiles/{uid} {
@@ -277,6 +364,51 @@ service cloud.firestore {
           )
         );
       allow delete: if false;
+
+      match /sharedPdfs/{pdfId} {
+        allow get: if isAuthenticated()
+          && resource != null
+          && isRoomMember(roomCode);
+        allow list: if isAuthenticated()
+          && isRoomMember(roomCode)
+          && request.query.limit != null && request.query.limit <= 10;
+        allow create: if isAuthenticated()
+          && isRoomMemberAfter(roomCode)
+          && isValidSharedPdf(request.resource.data, roomCode, pdfId)
+          && request.resource.data.uploadedBy == request.auth.uid
+          && request.resource.data.uploadedByName == getAfter(/databases/$(database)/documents/duoRooms/$(roomCode)).data.memberNames[request.auth.uid];
+        allow update: if false;
+        allow delete: if isAuthenticated()
+          && resource != null
+          && isRoomMember(roomCode)
+          && (
+            resource.data.uploadedBy == request.auth.uid
+            || !isRoomMemberUid(roomCode, resource.data.uploadedBy)
+          );
+
+        match /chunks/{chunkIdx} {
+          allow get: if isAuthenticated()
+            && resource != null
+            && isRoomMember(roomCode);
+          allow list: if isAuthenticated()
+            && isRoomMember(roomCode)
+            && request.query.limit != null && request.query.limit <= 10;
+          allow create: if isAuthenticated()
+            && isRoomMemberAfter(roomCode)
+            && isValidSharedPdfChunk(request.resource.data, roomCode, pdfId, chunkIdx)
+            && request.resource.data.uploadedBy == request.auth.uid
+            && existsAfter(/databases/$(database)/documents/duoRooms/$(roomCode)/sharedPdfs/$(pdfId))
+            && isValidChunkAgainstParent(request.resource.data, roomCode, pdfId);
+          allow update: if false;
+          allow delete: if isAuthenticated()
+            && resource != null
+            && isRoomMember(roomCode)
+            && (
+              resource.data.uploadedBy == request.auth.uid
+              || !isRoomMemberUid(roomCode, resource.data.uploadedBy)
+            );
+        }
+      }
     }
 
     match /sharedCbts/{docId} {

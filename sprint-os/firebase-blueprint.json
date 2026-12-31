@@ -107,6 +107,45 @@
         "netScore", "maxScore", "correct", "wrong", "skipped",
         "accuracy", "timeUsedSec", "violations", "negMark", "submittedAt"
       ]
+    },
+    "SharedPdf": {
+      "title": "Duo-Shared Revision PDF Metadata",
+      "description": "Immutable metadata for a full revision PDF shared inside a 2-person Duo Room (<=4MB chunked, or >4MB Drive-link-only with chunkCount=0). Personal page, timer, AI chat, and API key are never stored here.",
+      "type": "object",
+      "properties": {
+        "pdfId": { "type": "string", "maxLength": 48, "pattern": "^[a-z0-9_-]{8,48}$" },
+        "roomCode": { "type": "string", "maxLength": 10, "pattern": "^[A-Z0-9]{10}$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "chapter": { "type": "string", "maxLength": 48 },
+        "chapterLabel": { "type": "string", "maxLength": 64 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploadedByName": { "type": "string", "maxLength": 32 },
+        "sizeBytes": { "type": "integer", "description": "1..4194304 for chunked PDFs, up to 41943040 for Drive-link-only entries" },
+        "checksum": { "type": "string", "maxLength": 64, "pattern": "^[a-f0-9]{16,64}$", "description": "64-hex SHA-256 required for chunkCount >= 1; 16-64 hex allowed for Drive-link-only entries" },
+        "chunkCount": { "type": "integer", "description": "0 for Drive-link-only, 1..10 for chunked PDFs" },
+        "driveLink": { "type": "string", "maxLength": 400, "description": "Optional https shared drive link for >4MB PDFs" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": [
+        "pdfId", "roomCode", "title", "chapter", "chapterLabel",
+        "uploadedBy", "uploadedByName", "sizeBytes", "checksum",
+        "chunkCount", "driveLink", "createdAt"
+      ]
+    },
+    "SharedPdfChunk": {
+      "title": "Duo-Shared Revision PDF Binary Chunk",
+      "description": "Immutable ASCII base64-encoded chunk (<=440KB raw / <=586668 ASCII bytes) of a Duo-shared PDF",
+      "type": "object",
+      "properties": {
+        "pdfId": { "type": "string", "maxLength": 48, "pattern": "^[a-z0-9_-]{8,48}$" },
+        "roomCode": { "type": "string", "maxLength": 10, "pattern": "^[A-Z0-9]{10}$" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "index": { "type": "integer", "description": "0..9 chunk index matching doc ID" },
+        "data": { "type": "string", "maxLength": 586668, "description": "ASCII base64 chunk data (exact length matching raw sizeBytes)" },
+        "sizeBytes": { "type": "integer", "description": "Raw byte size of this chunk (1..440000, exact match to parent sizeBytes)" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["pdfId", "roomCode", "uploadedBy", "index", "data", "sizeBytes", "createdAt"]
     }
   },
   "firestore": {
@@ -117,6 +156,14 @@
     "/duoRooms/{roomCode}": {
       "schema": "DuoRoom",
       "description": "Two-person duo scoreboard room (tombstoned on last leave)"
+    },
+    "/duoRooms/{roomCode}/sharedPdfs/{pdfId}": {
+      "schema": "SharedPdf",
+      "description": "Duo-shared revision PDF metadata (10-sheet cap is client/list-enforced via orderBy createdAt desc + limit 10)"
+    },
+    "/duoRooms/{roomCode}/sharedPdfs/{pdfId}/chunks/{chunkIdx}": {
+      "schema": "SharedPdfChunk",
+      "description": "Base64 binary chunks for Duo-shared revision PDFs"
     },
     "/sharedCbts/{docId}": {
       "schema": "SharedCbt",

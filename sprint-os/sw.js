@@ -1,11 +1,13 @@
-const CACHE_NAME = "sprint-os-v2-cache-17";
+const CACHE_NAME = "sprint-os-v2-cache-19";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./firebase-bundle.js",
-  "./firebase-applet-config.json"
+  "./firebase-applet-config.json",
+  "./vendor/pdf.min.mjs",
+  "./vendor/pdf.worker.min.mjs"
 ];
 
 self.addEventListener("install", (event) => {
@@ -23,8 +25,15 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
   const req = event.request;
+  try {
+    const url = new URL(req.url);
+    if (url.origin === self.location.origin && url.pathname.startsWith("/api/")) {
+      event.respondWith(fetch(req));
+      return;
+    }
+  } catch (e) {}
+  if (req.method !== "GET") return;
   const isNav = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
 
   if (isNav) {

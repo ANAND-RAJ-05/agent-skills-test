@@ -10,11 +10,13 @@ import {
   getFirestore,
   doc,
   getDoc,
+  getDocs,
   setDoc,
   deleteDoc,
   collection,
   query,
   where,
+  orderBy,
   limit,
   onSnapshot,
   serverTimestamp,
@@ -29,6 +31,12 @@ const auth = getAuth(app);
 
 const ROOM_RE = /^[A-Z0-9]{10}$/;
 const PAPER_RE = /^[a-z0-9-]{4,48}$/;
+const PDF_ID_RE = /^[a-z0-9_-]{8,48}$/;
+const HTTPS_URL_RE = /^https:\/\/([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}(\/[^\s"'<>]*)?$/;
+const PDF_CHUNK_RAW_BYTES = 440000;
+const PDF_MAX_SHARED_BYTES = 4194304;
+const PDF_MAX_SHARED_COUNT = 10;
+const PDF_MAX_DRIVE_META_BYTES = 41943040;
 const GOOGLE_AVATAR_RE = /^https:\/\/([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+googleusercontent\.com\/.*$/;
 
 const OperationType = {
@@ -128,11 +136,13 @@ const cloudState = {
   friendResults: {},
   mySharedCbts: [],
   friendSharedCbts: [],
+  sharedPdfs: [],
   syncState: "signed_out",
   authFallbackUrl: "",
   lastError: "",
   onChange: null,
   onSharedCbts: null,
+  onSharedPdfs: null,
   getLocalMetrics: null
 };
 
@@ -145,6 +155,7 @@ let unsubFriendSubs = null;
 let unsubMyResults = null;
 let unsubMyShared = null;
 let unsubFriendShared = null;
+let unsubSharedPdfs = null;
 const unsubFriendResults = new Map();
 let pushTimer = null;
 let lastPushedJson = "";
@@ -161,6 +172,12 @@ function emit() {
 function emitSharedCbts() {
   if (typeof cloudState.onSharedCbts === "function") {
     try { cloudState.onSharedCbts(cloudState.friendSharedCbts.slice(), cloudState.mySharedCbts.slice()); } catch (e) {}
+  }
+}
+
+function emitSharedPdfs() {
+  if (typeof cloudState.onSharedPdfs === "function") {
+    try { cloudState.onSharedPdfs(cloudState.sharedPdfs.slice()); } catch (e) {}
   }
 }
 
@@ -183,6 +200,7 @@ function getPublicState() {
     friendResults: cloudState.friendResults,
     mySharedCbts: cloudState.mySharedCbts,
     friendSharedCbts: cloudState.friendSharedCbts,
+    sharedPdfs: cloudState.sharedPdfs,
     syncState: cloudState.syncState,
     authFallbackUrl: cloudState.authFallbackUrl,
     lastError: cloudState.lastError
@@ -212,13 +230,16 @@ function stopRoomListeners() {
   if (unsubMySubs) { try { unsubMySubs(); } catch (e) {} unsubMySubs = null; }
   if (unsubMyResults) { try { unsubMyResults(); } catch (e) {} unsubMyResults = null; }
   if (unsubMyShared) { try { unsubMyShared(); } catch (e) {} unsubMyShared = null; }
+  if (unsubSharedPdfs) { try { unsubSharedPdfs(); } catch (e) {} unsubSharedPdfs = null; }
   stopFriendListeners();
   cloudState.room = null;
   cloudState.submissions = {};
   cloudState.myResults = {};
   cloudState.mySharedCbts = [];
+  cloudState.sharedPdfs = [];
   mySubsDocs = [];
   roomSubsAttachedFor = "";
+  emitSharedPdfs();
 }
 
 function stopAllListeners() {
@@ -416,6 +437,7 @@ function attachRoomChildListeners(roomCode, uid) {
   if (unsubMySubs) { try { unsubMySubs(); } catch (e) {} unsubMySubs = null; }
   if (unsubMyResults) { try { unsubMyResults(); } catch (e) {} unsubMyResults = null; }
   if (unsubMyShared) { try { unsubMyShared(); } catch (e) {} unsubMyShared = null; }
+  if (unsubSharedPdfs) { try { unsubSharedPdfs(); } catch (e) {} unsubSharedPdfs = null; }
 
   const mySubsQ = query(
     collection(db, "cbtSubmissions"),
@@ -483,6 +505,33 @@ function attachRoomChildListeners(roomCode, uid) {
     },
     (err) => {
       handleFirestoreError(err, OperationType.LIST, "sharedCbts");
+    }
+  );
+
+  const sharedPdfsQ = query(
+    collection(db, "duoRooms", roomCode, "sharedPdfs"),
+    orderBy("createdAt", "desc"),
+    limit(PDF_MAX_SHARED_COUNT)
+  );
+  unsubSharedPdfs = onSnapshot(
+    sharedPdfsQ,
+    (snap) => {
+      const list = [];
+      snap.forEach((d) => {
+        const data = d.data();
+        if (data && data.pdfId) {
+          const ts = data.createdAt && typeof data.createdAt.toMillis === "function" ? data.createdAt.toMillis() : 0;
+          list.push(Object.assign({}, data, { createdAtMs: ts }));
+        }
+      });
+      list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      cloudState.sharedPdfs = list;
+      emitSharedPdfs();
+      emit();
+    },
+    (err) => {
+      if (err && err.code === "permission-denied") return;
+      handleFirestoreError(err, OperationType.LIST, "duoRooms/" + roomCode + "/sharedPdfs");
     }
   );
 }
@@ -954,9 +1003,264 @@ async function pushCbtResult(result) {
   }
 }
 
+function hasPdfMagicHeader(bytes) {
+  return bytes && bytes.length >= 5
+    && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44
+    && bytes[3] === 0x46 && bytes[4] === 0x2d; // "%PDF-"
+}
+
+function bytesToBase64(bytes) {
+  let bin = "";
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  }
+  return btoa(bin);
+}
+
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function computeSha256Hex(arrayBuffer) {
+  const buf = await window.crypto.subtle.digest("SHA-256", arrayBuffer);
+  const arr = new Uint8Array(buf);
+  let hex = "";
+  for (let i = 0; i < arr.length; i++) hex += arr[i].toString(16).padStart(2, "0");
+  return hex;
+}
+
+function makePdfId(title) {
+  const slug = String(title || "sheet")
+    .toLowerCase()
+    .replace(/\.pdf$/i, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 22) || "sheet";
+  const rand = new Uint8Array(4);
+  window.crypto.getRandomValues(rand);
+  let suf = "";
+  for (let i = 0; i < rand.length; i++) suf += rand[i].toString(16).padStart(2, "0");
+  const id = `${slug}-${Date.now().toString(36).slice(-6)}-${suf}`.slice(0, 48);
+  return PDF_ID_RE.test(id) ? id : ("pdf-" + Date.now().toString(36) + "-" + suf).slice(0, 48);
+}
+
+async function cleanupFailedPdfUpload(rc, pdfId, writtenChunkCount) {
+  for (let i = 0; i < writtenChunkCount; i++) {
+    try { await deleteDoc(doc(db, "duoRooms", rc, "sharedPdfs", pdfId, "chunks", String(i))); } catch (e) {}
+  }
+  try { await deleteDoc(doc(db, "duoRooms", rc, "sharedPdfs", pdfId)); } catch (e) {}
+}
+
+async function uploadSharedPdf(meta, rawBuffer, onProgress) {
+  const user = auth.currentUser;
+  const rc = cloudState.roomCode;
+  if (!user || !rc) return { ok: false, reason: "no_room" };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return { ok: false, reason: "offline" };
+  if ((cloudState.sharedPdfs || []).length >= PDF_MAX_SHARED_COUNT) {
+    return { ok: false, reason: "room_limit" };
+  }
+  const bytes = rawBuffer instanceof Uint8Array ? rawBuffer : new Uint8Array(rawBuffer || 0);
+  if (!hasPdfMagicHeader(bytes)) return { ok: false, reason: "invalid_pdf" };
+  if (bytes.byteLength <= 0 || bytes.byteLength > PDF_MAX_SHARED_BYTES) {
+    return { ok: false, reason: "too_large" };
+  }
+
+  const chunkCount = Math.ceil(bytes.byteLength / PDF_CHUNK_RAW_BYTES);
+  if (chunkCount < 1 || chunkCount > PDF_MAX_SHARED_COUNT) return { ok: false, reason: "too_large" };
+
+  const uid = user.uid;
+  const roomName = cloudState.room && cloudState.room.memberNames && cloudState.room.memberNames[uid];
+  const uploadedByName = cleanStr(roomName || user.displayName || "Student", 32, "Student");
+  const title = cleanStr(meta && meta.title, 100, "Revision Sheet");
+  const chapter = cleanStr(meta && meta.chapter, 48, "general");
+  const chapterLabel = cleanStr(meta && meta.chapterLabel, 64, "General");
+  const pdfId = (meta && meta.pdfId && PDF_ID_RE.test(meta.pdfId)) ? meta.pdfId : makePdfId(title);
+  const checksum = await computeSha256Hex(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+
+  const metaRef = doc(db, "duoRooms", rc, "sharedPdfs", pdfId);
+  let writtenChunks = 0;
+  try {
+    if (typeof onProgress === "function") onProgress(0, chunkCount, "Saving details…");
+    await setDoc(metaRef, {
+      pdfId,
+      roomCode: rc,
+      title,
+      chapter,
+      chapterLabel,
+      uploadedBy: uid,
+      uploadedByName,
+      sizeBytes: bytes.byteLength,
+      checksum,
+      chunkCount,
+      driveLink: "",
+      createdAt: serverTimestamp()
+    });
+
+    for (let i = 0; i < chunkCount; i++) {
+      const start = i * PDF_CHUNK_RAW_BYTES;
+      const slice = bytes.subarray(start, Math.min(bytes.byteLength, start + PDF_CHUNK_RAW_BYTES));
+      const b64 = bytesToBase64(slice);
+      await setDoc(doc(db, "duoRooms", rc, "sharedPdfs", pdfId, "chunks", String(i)), {
+        pdfId,
+        roomCode: rc,
+        uploadedBy: uid,
+        index: i,
+        data: b64,
+        sizeBytes: slice.byteLength,
+        createdAt: serverTimestamp()
+      });
+      writtenChunks++;
+      if (typeof onProgress === "function") onProgress(i + 1, chunkCount, `Syncing part ${i + 1} of ${chunkCount}…`);
+    }
+
+    return {
+      ok: true,
+      pdfId,
+      roomCode: rc,
+      checksum,
+      sizeBytes: bytes.byteLength,
+      chunkCount,
+      uploadedBy: uid,
+      uploadedByName
+    };
+  } catch (err) {
+    await cleanupFailedPdfUpload(rc, pdfId, writtenChunks);
+    handleFirestoreError(err, OperationType.WRITE, "duoRooms/" + rc + "/sharedPdfs/" + pdfId);
+    return { ok: false, reason: "error" };
+  }
+}
+
+async function sharePdfDriveLink(meta) {
+  const user = auth.currentUser;
+  const rc = cloudState.roomCode;
+  if (!user || !rc) return { ok: false, reason: "no_room" };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return { ok: false, reason: "offline" };
+  if ((cloudState.sharedPdfs || []).length >= PDF_MAX_SHARED_COUNT) {
+    return { ok: false, reason: "room_limit" };
+  }
+  const link = String(meta && meta.driveLink || "").trim();
+  if (!link || link.length > 400 || !HTTPS_URL_RE.test(link)) {
+    return { ok: false, reason: "invalid_link" };
+  }
+  const uid = user.uid;
+  const roomName = cloudState.room && cloudState.room.memberNames && cloudState.room.memberNames[uid];
+  const uploadedByName = cleanStr(roomName || user.displayName || "Student", 32, "Student");
+  const title = cleanStr(meta && meta.title, 100, "Large Revision PDF");
+  const chapter = cleanStr(meta && meta.chapter, 48, "general");
+  const chapterLabel = cleanStr(meta && meta.chapterLabel, 64, "General");
+  const pdfId = (meta && meta.pdfId && PDF_ID_RE.test(meta.pdfId)) ? meta.pdfId : makePdfId(title);
+  const sizeBytes = Math.round(clampNum(meta && meta.sizeBytes || 1, 1, PDF_MAX_DRIVE_META_BYTES));
+  const checksum = (meta && meta.checksum && /^[a-f0-9]{16,64}$/.test(meta.checksum))
+    ? meta.checksum
+    : "0000000000000000";
+
+  try {
+    await setDoc(doc(db, "duoRooms", rc, "sharedPdfs", pdfId), {
+      pdfId,
+      roomCode: rc,
+      title,
+      chapter,
+      chapterLabel,
+      uploadedBy: uid,
+      uploadedByName,
+      sizeBytes,
+      checksum,
+      chunkCount: 0,
+      driveLink: link,
+      createdAt: serverTimestamp()
+    });
+    return { ok: true, pdfId, roomCode: rc, uploadedBy: uid, uploadedByName, driveLink: link };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, "duoRooms/" + rc + "/sharedPdfs/" + pdfId);
+    return { ok: false, reason: "error" };
+  }
+}
+
+async function downloadSharedPdf(pdfId, chunkCount, expectedChecksum, onProgress) {
+  const user = auth.currentUser;
+  const rc = cloudState.roomCode;
+  if (!user || !rc || !PDF_ID_RE.test(String(pdfId || ""))) {
+    return { ok: false, reason: "no_room" };
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return { ok: false, reason: "offline" };
+  }
+  const expected = Math.max(0, Math.min(PDF_MAX_SHARED_COUNT, parseInt(chunkCount, 10) || 0));
+  if (expected === 0) return { ok: false, reason: "drive_only" };
+
+  try {
+    if (typeof onProgress === "function") onProgress(0, expected, "Downloading shared sheet…");
+    const snap = await getDocs(query(collection(db, "duoRooms", rc, "sharedPdfs", pdfId, "chunks"), limit(PDF_MAX_SHARED_COUNT)));
+    const parts = [];
+    snap.forEach((d) => {
+      const data = d.data();
+      if (data && typeof data.data === "string" && typeof data.index === "number") {
+        parts.push(data);
+      }
+    });
+    if (parts.length < expected) {
+      return { ok: false, reason: "incomplete" };
+    }
+    parts.sort((a, b) => a.index - b.index);
+    const decoded = [];
+    let totalLen = 0;
+    for (let i = 0; i < expected; i++) {
+      if (!parts[i] || parts[i].index !== i) return { ok: false, reason: "incomplete" };
+      const u8 = base64ToBytes(parts[i].data);
+      decoded.push(u8);
+      totalLen += u8.byteLength;
+      if (typeof onProgress === "function") onProgress(i + 1, expected, `Loading part ${i + 1} of ${expected}…`);
+    }
+    const merged = new Uint8Array(totalLen);
+    let offset = 0;
+    for (let i = 0; i < decoded.length; i++) {
+      merged.set(decoded[i], offset);
+      offset += decoded[i].byteLength;
+    }
+    if (!hasPdfMagicHeader(merged)) return { ok: false, reason: "invalid_pdf" };
+    const actualChecksum = await computeSha256Hex(merged.buffer);
+    if (!expectedChecksum || !/^[a-f0-9]{64}$/.test(expectedChecksum) || actualChecksum !== expectedChecksum) {
+      return { ok: false, reason: "checksum_mismatch" };
+    }
+    return { ok: true, buffer: merged.buffer, checksum: actualChecksum, sizeBytes: totalLen };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, "duoRooms/" + rc + "/sharedPdfs/" + pdfId + "/chunks");
+    return { ok: false, reason: "error" };
+  }
+}
+
+async function deleteSharedPdf(pdfId, roomCodeOverride) {
+  const user = auth.currentUser;
+  const rc = roomCodeOverride && ROOM_RE.test(roomCodeOverride) ? roomCodeOverride : cloudState.roomCode;
+  if (!user || !rc || !PDF_ID_RE.test(String(pdfId || ""))) return false;
+  if (rc !== cloudState.roomCode) return false;
+  const entry = (cloudState.sharedPdfs || []).find((p) => p && p.pdfId === pdfId);
+  if (!entry) return false;
+  const members = (cloudState.room && Array.isArray(cloudState.room.memberUids)) ? cloudState.room.memberUids : [];
+  const uploaderStillInRoom = members.includes(entry.uploadedBy);
+  if (entry.uploadedBy !== user.uid && uploaderStillInRoom) return false;
+
+  try {
+    const cSnap = await getDocs(query(collection(db, "duoRooms", rc, "sharedPdfs", pdfId, "chunks"), limit(PDF_MAX_SHARED_COUNT)));
+    const dels = [];
+    cSnap.forEach((d) => dels.push(deleteDoc(d.ref)));
+    if (dels.length) await Promise.all(dels);
+    await deleteDoc(doc(db, "duoRooms", rc, "sharedPdfs", pdfId));
+    return true;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, "duoRooms/" + rc + "/sharedPdfs/" + pdfId);
+    return false;
+  }
+}
+
 function initCloud(opts) {
   cloudState.onChange = opts && opts.onChange;
   cloudState.onSharedCbts = opts && opts.onSharedCbts;
+  cloudState.onSharedPdfs = opts && opts.onSharedPdfs;
   cloudState.getLocalMetrics = opts && opts.getLocalMetrics;
 
   window.addEventListener("online", () => {
@@ -1045,6 +1349,14 @@ window.SprintCloud = {
   pushSharedCbt,
   deleteSharedCbt,
   pushCbtResult,
+  uploadSharedPdf,
+  sharePdfDriveLink,
+  downloadSharedPdf,
+  deleteSharedPdf,
+  makePdfId,
+  computeSha256Hex,
+  PDF_MAX_SHARED_BYTES,
+  PDF_MAX_SHARED_COUNT,
   makePaperKey,
   sanitizeQuestionsForShare
 };
