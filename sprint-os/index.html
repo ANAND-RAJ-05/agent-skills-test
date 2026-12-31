@@ -5697,7 +5697,7 @@
       position: absolute;
       box-sizing: border-box;
       border-radius: 4px;
-      background: rgba(11, 16, 28, 0.96);
+      background: #0f172a;
       border: 1px dashed rgba(34, 211, 238, 0.78);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
       pointer-events: auto;
@@ -5708,10 +5708,12 @@
       justify-content: center;
       overflow: visible;
       transition: background 140ms ease, border-color 140ms ease;
+      opacity: 1;
     }
     .rev-reader.draw-mode .rev-tape-strip {
       pointer-events: none;
-      opacity: 0.78;
+      opacity: 1;
+      background: #0f172a;
     }
     .rev-tape-strip-lbl {
       font-size: 9px;
@@ -5795,6 +5797,15 @@
     }
     body.bg-paused *, body.bg-paused *::before, body.bg-paused *::after {
       animation-play-state: paused !important;
+    }
+  
+    /* Solid opaque un-peeked PDF Tape (formulas hidden until tapped) */
+    .rev-tape-strip:not(.is-peeked) {
+      background: #0f172a !important;
+      background-color: #0f172a !important;
+      opacity: 1 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
   </style>
 </head>
@@ -17415,6 +17426,228 @@
 
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
       else init();
+
+      /* ----------------------------------------------------------------------
+         ANDROID PWA BACK-BUTTON INTERCEPTION (popstate + history sentinel)
+         ---------------------------------------------------------------------- */
+      (function initAndroidBackGuard() {
+        var _btHandlingPop = false;
+        var _btAllowExit = false;
+        var _btLastExitPromptMs = 0;
+        var _btLastHash = window.location.hash || "";
+
+        function _btDepth() {
+          var st = window.history.state;
+          return (st && typeof st.sprintOsDepth === "number") ? st.sprintOsDepth : -1;
+        }
+
+        function _btSeedSentinel() {
+          if (!window.history || !window.history.pushState) return;
+          try {
+            var st = window.history.state;
+            if (!st || typeof st.sprintOsDepth !== "number") {
+              window.history.replaceState({ sprintOsDepth: 0, sprintOs: "base" }, "", window.location.href);
+              window.history.pushState({ sprintOsDepth: 1, sprintOs: "guard" }, "", window.location.href);
+            } else if (st.sprintOsDepth < 1) {
+              window.history.pushState({ sprintOsDepth: 1, sprintOs: "guard" }, "", window.location.href);
+            }
+          } catch (_) {}
+        }
+
+        function _btPushSentinel(tag) {
+          if (_btHandlingPop || _btAllowExit || !window.history || !window.history.pushState) return;
+          try {
+            var cur = window.history.state;
+            var curDepth = (cur && typeof cur.sprintOsDepth === "number") ? cur.sprintOsDepth : 0;
+            if (cur && cur.sprintOs === tag && curDepth >= 1) return;
+            if (curDepth < 1) {
+              _btSeedSentinel();
+              curDepth = 1;
+            }
+            window.history.pushState({ sprintOsDepth: curDepth + 1, sprintOs: tag }, "", window.location.href);
+          } catch (_) {}
+        }
+
+        function _btIsAiPanelOpen() {
+          var panel = document.getElementById("pdfAiPanel");
+          if (!panel) return false;
+          if (panel.classList.contains("open")) return true;
+          if (panel.classList && (panel.classList.contains("open") || panel.classList.contains("is-open"))) return true;
+          return Boolean(!panel.inert && !panel.hidden);
+        }
+
+        function _btIsReaderOpen() {
+          if (false) return true;
+          var r = document.getElementById("pdfReaderView");
+          if (!r) return false;
+          if (r.classList.contains("open")) return true;
+          if (r.classList && (r.classList.contains("open") || r.classList.contains("is-open") || r.classList.contains("active"))) return true;
+          if (r.hidden) return false;
+          var cs = window.getComputedStyle ? window.getComputedStyle(r) : null;
+          if (cs && (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0" || cs.pointerEvents === "none")) return false;
+          return Boolean(typeof activePdfEntry !== "undefined" && activePdfEntry);
+        }
+
+        function _btGetOpenDialogs() {
+          return Array.prototype.slice.call(document.querySelectorAll("dialog[open]"));
+        }
+
+        function _btCloseDialogEl(dlg) {
+          if (!dlg) return;
+          if (dlg.id && typeof closeDialog === "function") closeDialog(dlg.id);
+          else if (typeof dlg.close === "function") dlg.close();
+        }
+
+        function _btFindOpenAiDialog() {
+          var dlgs = _btGetOpenDialogs();
+          for (var i = dlgs.length - 1; i >= 0; i--) {
+            if (dlgs[i].id && /ai/i.test(dlgs[i].id)) return dlgs[i];
+          }
+          return null;
+        }
+
+        // Seed guard sentinel on load and backup on first gesture (preserves URL hash)
+        _btSeedSentinel();
+        document.addEventListener("pointerdown", function () {
+          if (_btDepth() < 1 && !_btAllowExit) _btSeedSentinel();
+        }, { once: true, passive: true });
+
+        // Push lightweight history sentinel on navigation / overlay opens (no history.back in close paths)
+        if (typeof switchTab === "function") {
+          var _btOrigSwitchTab = switchTab;
+          switchTab = function (tab) {
+            var prev = typeof currentTab === "string" ? currentTab : "today";
+            var out = _btOrigSwitchTab.apply(this, arguments);
+            if (!_btHandlingPop && tab && tab !== "today" && tab !== prev) _btPushSentinel("tab:" + tab);
+            return out;
+          };
+        }
+        if (typeof openPdfInReader === "function") {
+          var _btOrigOpenPdf = openPdfInReader;
+          openPdfInReader = function () {
+            if (!_btHandlingPop) _btPushSentinel("pdf-reader");
+            return _btOrigOpenPdf.apply(this, arguments);
+          };
+        }
+        if (typeof setDrawMode === "function") {
+          var _btOrigSetDraw = setDrawMode;
+          setDrawMode = function (onFlag) {
+            var wasOn = Boolean(typeof activePdfDrawOn !== "undefined" && activePdfDrawOn);
+            var out = _btOrigSetDraw.apply(this, arguments);
+            if (!_btHandlingPop && !wasOn && Boolean(onFlag)) _btPushSentinel("pdf-draw");
+            return out;
+          };
+        }
+        if (typeof setAiPanelOpen === "function") {
+          var _btOrigSetAi = setAiPanelOpen;
+          setAiPanelOpen = function (wantOpen) {
+            var wasOpen = _btIsAiPanelOpen();
+            var out = _btOrigSetAi.apply(this, arguments);
+            if (!_btHandlingPop && !wasOpen && Boolean(wantOpen)) _btPushSentinel("pdf-ai");
+            return out;
+          };
+        }
+        if (typeof openDialog === "function") {
+          var _btOrigOpenDialog = openDialog;
+          openDialog = function (id) {
+            if (!_btHandlingPop) _btPushSentinel("dialog:" + String(id || ""));
+            return _btOrigOpenDialog.apply(this, arguments);
+          };
+        }
+        if (typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype && HTMLDialogElement.prototype.showModal && !HTMLDialogElement.prototype._btWrapped) {
+          var _btOrigShowModal = HTMLDialogElement.prototype.showModal;
+          HTMLDialogElement.prototype._btWrapped = true;
+          HTMLDialogElement.prototype.showModal = function () {
+            if (!_btHandlingPop) _btPushSentinel("dialog:" + String(this.id || ""));
+            return _btOrigShowModal.apply(this, arguments);
+          };
+        }
+
+        window.addEventListener("hashchange", function () {
+          _btLastHash = window.location.hash || "";
+        });
+
+        window.addEventListener("popstate", function (ev) {
+          if (_btAllowExit || _btHandlingPop) return;
+          var curHash = window.location.hash || "";
+          if (!ev.state && curHash !== _btLastHash) {
+            _btLastHash = curHash;
+            return;
+          }
+          _btLastHash = curHash;
+
+          _btHandlingPop = true;
+          var handled = false;
+          try {
+            // Priority 1: PDF Draw mode or AI Helper sidebar/modal
+            var openAiDlg = _btFindOpenAiDialog();
+            if (openAiDlg) {
+              _btCloseDialogEl(openAiDlg);
+              handled = true;
+            } else if (_btIsAiPanelOpen() && typeof setAiPanelOpen === "function") {
+              setAiPanelOpen(false);
+              handled = true;
+            } else if (typeof activePdfDrawOn !== "undefined" && activePdfDrawOn && typeof setDrawMode === "function") {
+              setDrawMode(false);
+              handled = true;
+            }
+            // Priority 2: PDF Revision Studio reader
+            else if (_btIsReaderOpen() && typeof closePdfReaderImmediate === "function") {
+              closePdfReaderImmediate();
+              handled = true;
+            }
+            // Priority 3: Any open <dialog> or modal overlay
+            else {
+              var openDlgs = _btGetOpenDialogs();
+              if (openDlgs.length > 0) {
+                _btCloseDialogEl(openDlgs[openDlgs.length - 1]);
+                handled = true;
+              } else {
+                var overlays = Array.prototype.slice.call(document.querySelectorAll(".modal-overlay.open, .modal-overlay.active, .drawer.open, .sheet.open, [role='dialog']:not(dialog):not([hidden])"));
+                for (var j = overlays.length - 1; j >= 0; j--) {
+                  var ov = overlays[j];
+                  var cs = window.getComputedStyle ? window.getComputedStyle(ov) : null;
+                  if (!ov.hidden && (!cs || (cs.display !== "none" && cs.visibility !== "hidden"))) {
+                    ov.classList.remove("open", "active", "is-open", "visible");
+                    ov.hidden = true;
+                    handled = true;
+                    break;
+                  }
+                }
+              }
+            }
+            // Priority 4: Any tab other than Today
+            if (!handled && typeof currentTab === "string" && currentTab !== "today" && typeof switchTab === "function") {
+              switchTab("today");
+              handled = true;
+            }
+          } finally {
+            _btHandlingPop = false;
+          }
+
+          if (handled) {
+            _btLastExitPromptMs = 0;
+            if (_btDepth() < 1) _btSeedSentinel();
+            return;
+          }
+
+          // Priority 5: Already on Today with nothing open -> 2-second double-back to exit
+          var now = Date.now();
+          if (now - _btLastExitPromptMs < 2000) {
+            _btAllowExit = true;
+            _btLastExitPromptMs = 0;
+            var d = _btDepth();
+            window.history.go(-(d >= 0 ? d + 1 : 1));
+            return;
+          }
+          _btLastExitPromptMs = now;
+          if (typeof showToast === "function") showToast("Press back again to exit");
+          try {
+            window.history.pushState({ sprintOsDepth: 1, sprintOs: "guard" }, "", window.location.href);
+          } catch (_) {}
+        });
+      })();
+
     })();
   </script>
   <script>
