@@ -1,0 +1,16 @@
+{
+  "name": "jee-2027-sprint-os",
+  "version": "2.0.0",
+  "private": true,
+  "description": "JEE 2027 Sprint OS with PW-style DPP, strict NTA CBT, Time-Pool FX, and live 2-person Duo Profile & Scoreboard sync",
+  "scripts": {
+    "build": "bun build ./src/firebase-sync.js --target=browser --minify --outfile=./firebase-bundle.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "firebase": "^11.6.0"
+  }
+}

@@ -1,0 +1,354 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - /profiles/{uid}: Live non-leaking study summary (ownerId, roomCode, displayName, photoUrl, totalHours, todayHours, todayDayLabel, chaptersDone, chaptersTotal, dppCount, dppNetMarks, dppMaxMarks, dppAccuracy, streakDays, streakSaved, xpTotal, activeStatus, updatedAt). Intentionally omits unrevealed CBT score aggregates to prevent blind-reveal side channels, and stores zero email/PII.
+// - /duoRooms/{roomCode}: Private 2-person scoreboard room using a 10-char code (32^10 capability space; ownerId, roomCode, memberUids[<=2], memberNames[<=2], closed, createdAt, updatedAt). Tombstoned (closed=true, memberUids=[], memberNames={}) when the last member leaves so codes can never be reused/hijacked. Former members may re-join only while the room remains open at 1/2.
+// - /sharedCbts/{roomCode__paperKey__uid}: Immutable parsed CBT exam shared inside a 2-person Duo Room (ownerId, ownerName, roomCode, paperKey, title, durationMin, negMark, autoSubmitViol, qCount, questionsJson <= 200KB, createdAt). Text-only parsed JSON (no raw binary PDFs, no solutions).
+// - /cbtSubmissions/{roomCode__paperKey__uid}: Immutable score-free completion marker paired atomically with CbtResult (ownerId, roomCode, paperKey, paperTitle, submittedAt).
+// - /cbtResults/{roomCode__paperKey__uid}: Immutable completed CBT scorecard paired atomically with CbtSubmission (ownerId, roomCode, paperKey, paperTitle, netScore, maxScore, correct, wrong, skipped, accuracy, timeUsedSec, violations, negMark, submittedAt).
+//
+// Access Matrix:
+// - /profiles/{uid} -> get: owner OR current member of same open room as uid; list: owner only (limit<=5); create/update: owner only with valid post-batch open room membership; delete: owner only.
+// - /duoRooms/{roomCode} -> get: authenticated (10-char invite code lookup, no PII/scores); list: current members only (limit<=5); create: authenticated creator with [uid], closed=false, validated memberNames[uid]; update: open 2nd-friend join (1->2), member self-leave (2->1 or 1->0 tombstone closed=true), or member self-rename; delete: denied (tombstone only).
+// - /sharedCbts/{docId} -> get/list: owner OR current member of same open room where uploader is ALSO a current member (limit<=30, client pins roomCode== and ownerId==); create: owner & post-batch open room member, deterministic ID {roomCode}__{paperKey}__{uid}, createdAt == request.time, questionsJson <= 200KB; update: denied (immutable exam paper); delete: owner.
+// - /cbtSubmissions/{subId} -> get/list: owner OR current member of same open room where target owner is ALSO a current member (limit<=50, client pins roomCode== and ownerId==); create: owner & post-batch open room member, deterministic ID, paired existsAfter CbtResult, submittedAt == request.time; update/delete: denied (immutable).
+// - /cbtResults/{resultId} -> get: owner OR current open room member where target owner is in same open room AND BOTH caller's cbtResults + cbtSubmissions AND target's cbtSubmissions exist; list: owner only (limit<=50); create: owner & post-batch open room member, deterministic ID, paired existsAfter CbtSubmission, integer/arithmetic/accuracy invariants, submittedAt == request.time; update/delete: denied (immutable).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.matches("^[A-Z0-9]{10}$");
+    }
+
+    function isValidPaperKey(pk) {
+      return pk is string && pk.matches("^[a-z0-9-]{4,48}$");
+    }
+
+    function isValidShortName(name) {
+      return name is string && name.size() >= 1 && name.size() <= 32 && name.matches(".*\\S.*");
+    }
+
+    function isValidPhotoUrl(url) {
+      return url is string && url.size() <= 300 && (url == "" || url.matches("^https://([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?[.])+googleusercontent[.]com/.*$"));
+    }
+
+    function isRoomMemberUid(roomCode, uid) {
+      return isValidRoomCode(roomCode)
+        && exists(/databases/$(database)/documents/duoRooms/$(roomCode))
+        && get(/databases/$(database)/documents/duoRooms/$(roomCode)).data.closed == false
+        && uid in get(/databases/$(database)/documents/duoRooms/$(roomCode)).data.memberUids;
+    }
+
+    function isRoomMember(roomCode) {
+      return isAuthenticated() && isRoomMemberUid(roomCode, request.auth.uid);
+    }
+
+    function isRoomMemberAfter(roomCode) {
+      return isAuthenticated()
+        && isValidRoomCode(roomCode)
+        && existsAfter(/databases/$(database)/documents/duoRooms/$(roomCode))
+        && getAfter(/databases/$(database)/documents/duoRooms/$(roomCode)).data.closed == false
+        && request.auth.uid in getAfter(/databases/$(database)/documents/duoRooms/$(roomCode)).data.memberUids;
+    }
+
+    function isNumInRange(v, minVal, maxVal) {
+      return (v is int || v is float) && v >= minVal && v <= maxVal;
+    }
+
+    function isIntInRange(v, minVal, maxVal) {
+      return v is int && v >= minVal && v <= maxVal;
+    }
+
+    function isValidProfile(d) {
+      let fields = [
+        'ownerId', 'roomCode', 'displayName', 'photoUrl',
+        'totalHours', 'todayHours', 'todayDayLabel',
+        'chaptersDone', 'chaptersTotal',
+        'dppCount', 'dppNetMarks', 'dppMaxMarks', 'dppAccuracy',
+        'streakDays', 'streakSaved', 'xpTotal', 'activeStatus', 'updatedAt'
+      ];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.ownerId is string && d.ownerId.size() >= 1 && d.ownerId.size() <= 128
+        && d.roomCode is string && (d.roomCode == "" || isValidRoomCode(d.roomCode))
+        && isValidShortName(d.displayName)
+        && isValidPhotoUrl(d.photoUrl)
+        && isNumInRange(d.totalHours, 0, 1000)
+        && isNumInRange(d.todayHours, 0, 24)
+        && d.todayHours <= d.totalHours
+        && d.todayDayLabel is string && d.todayDayLabel.size() >= 1 && d.todayDayLabel.size() <= 32 && d.todayDayLabel.matches(".*\\S.*")
+        && isIntInRange(d.chaptersTotal, 1, 30)
+        && isIntInRange(d.chaptersDone, 0, 30)
+        && d.chaptersDone <= d.chaptersTotal
+        && isIntInRange(d.dppCount, 0, 500)
+        && isIntInRange(d.dppMaxMarks, 0, 50000)
+        && isIntInRange(d.dppNetMarks, -12500, 50000)
+        && d.dppNetMarks <= d.dppMaxMarks
+        && isNumInRange(d.dppAccuracy, 0, 100)
+        && (
+          (d.dppMaxMarks == 0 && d.dppNetMarks == 0 && d.dppAccuracy == 0 && d.dppCount == 0)
+          || (d.dppMaxMarks > 0 && d.dppMaxMarks % 4 == 0 && d.dppCount >= 1 && d.dppCount * 4 <= d.dppMaxMarks && 4 * d.dppNetMarks >= -d.dppMaxMarks)
+        )
+        && isIntInRange(d.streakDays, 0, 30)
+        && d.totalHours >= d.streakDays * 5
+        && d.streakSaved is bool
+        && (!d.streakSaved || d.streakDays > 0)
+        && isIntInRange(d.xpTotal, 0, 500000)
+        && (
+          ((d.totalHours * 200 + d.chaptersDone * 250 + (d.dppNetMarks > 0 ? d.dppNetMarks * 10 : 0) + d.dppCount * 15 + d.streakDays * 50) >= 499999 && d.xpTotal == 500000)
+          || (
+            d.xpTotal >= (d.totalHours * 200 - 1) + d.chaptersDone * 250 + (d.dppNetMarks > 0 ? d.dppNetMarks * 10 : 0) + d.dppCount * 15 + d.streakDays * 50
+            && d.xpTotal <= (d.totalHours * 200 + 1) + d.chaptersDone * 250 + (d.dppNetMarks > 0 ? d.dppNetMarks * 10 : 0) + d.dppCount * 15 + d.streakDays * 50
+          )
+        )
+        && d.activeStatus in ['studying', 'in_cbt', 'idle']
+        && d.updatedAt == request.time;
+    }
+
+    function isValidRoom(d, rc) {
+      let fields = ['ownerId', 'roomCode', 'memberUids', 'memberNames', 'closed', 'createdAt', 'updatedAt'];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.ownerId is string && d.ownerId.size() >= 1 && d.ownerId.size() <= 128
+        && d.roomCode == rc && isValidRoomCode(d.roomCode)
+        && d.memberUids is list && d.memberUids.size() <= 2
+        && d.memberUids.toSet().size() == d.memberUids.size()
+        && d.memberNames is map && d.memberNames.size() <= 2
+        && d.memberNames.size() == d.memberUids.size()
+        && d.memberNames.keys().hasOnly(d.memberUids)
+        && d.closed is bool
+        && ((d.closed == false && d.memberUids.size() >= 1) || (d.closed == true && d.memberUids.size() == 0 && d.memberNames.size() == 0))
+        && d.createdAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    function isValidSharedCbt(d) {
+      let fields = [
+        'ownerId', 'ownerName', 'roomCode', 'paperKey', 'title',
+        'durationMin', 'negMark', 'autoSubmitViol', 'qCount', 'questionsJson', 'createdAt'
+      ];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.ownerId is string && d.ownerId.size() >= 1 && d.ownerId.size() <= 128
+        && isValidShortName(d.ownerName)
+        && isValidRoomCode(d.roomCode)
+        && isValidPaperKey(d.paperKey)
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 80 && d.title.matches(".*\\S.*")
+        && isIntInRange(d.durationMin, 10, 240)
+        && isIntInRange(d.negMark, 0, 2)
+        && d.autoSubmitViol is bool
+        && isIntInRange(d.qCount, 1, 60)
+        && d.questionsJson is string && d.questionsJson.size() >= 10 && d.questionsJson.toUtf8().size() <= 200000 && d.questionsJson.matches("^\\[.*\\]$")
+        && d.createdAt == request.time;
+    }
+
+    function isValidSubmission(d) {
+      let fields = ['ownerId', 'roomCode', 'paperKey', 'paperTitle', 'submittedAt'];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.ownerId is string && d.ownerId.size() >= 1 && d.ownerId.size() <= 128
+        && isValidRoomCode(d.roomCode)
+        && isValidPaperKey(d.paperKey)
+        && d.paperTitle is string && d.paperTitle.size() >= 1 && d.paperTitle.size() <= 80 && d.paperTitle.matches(".*\\S.*")
+        && d.submittedAt == request.time;
+    }
+
+    function isValidResult(d) {
+      let fields = [
+        'ownerId', 'roomCode', 'paperKey', 'paperTitle',
+        'netScore', 'maxScore', 'correct', 'wrong', 'skipped',
+        'accuracy', 'timeUsedSec', 'violations', 'negMark', 'submittedAt'
+      ];
+      return hasRequiredFields(d, fields)
+        && hasOnlyAllowedFields(d, fields)
+        && d.ownerId is string && d.ownerId.size() >= 1 && d.ownerId.size() <= 128
+        && isValidRoomCode(d.roomCode)
+        && isValidPaperKey(d.paperKey)
+        && d.paperTitle is string && d.paperTitle.size() >= 1 && d.paperTitle.size() <= 80 && d.paperTitle.matches(".*\\S.*")
+        && isIntInRange(d.correct, 0, 300)
+        && isIntInRange(d.wrong, 0, 300)
+        && isIntInRange(d.skipped, 0, 300)
+        && isIntInRange(d.negMark, 0, 2)
+        && isIntInRange(d.maxScore, 4, 1200)
+        && d.maxScore == (d.correct + d.wrong + d.skipped) * 4
+        && isIntInRange(d.netScore, -600, 1200)
+        && d.netScore == (d.correct * 4 - d.wrong * d.negMark)
+        && d.netScore <= d.maxScore
+        && isIntInRange(d.accuracy, 0, 100)
+        && (
+          ((d.correct + d.wrong) == 0 && d.accuracy == 0)
+          || (
+            (d.correct + d.wrong) > 0
+            && 2 * d.accuracy * (d.correct + d.wrong) >= 2 * d.correct * 100 - (d.correct + d.wrong)
+            && 2 * d.accuracy * (d.correct + d.wrong) <= 2 * d.correct * 100 + (d.correct + d.wrong)
+          )
+        )
+        && isIntInRange(d.timeUsedSec, 0, 21600)
+        && isIntInRange(d.violations, 0, 99)
+        && d.submittedAt == request.time;
+    }
+
+    match /profiles/{uid} {
+      allow get: if isOwner(uid)
+        || (
+          isAuthenticated()
+          && resource != null
+          && resource.data.roomCode != ""
+          && isRoomMember(resource.data.roomCode)
+          && isRoomMemberUid(resource.data.roomCode, uid)
+        );
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && request.query.limit != null && request.query.limit <= 5;
+      allow create: if isOwner(uid)
+        && request.resource.data.ownerId == uid
+        && isValidProfile(request.resource.data)
+        && (request.resource.data.roomCode == "" || isRoomMemberAfter(request.resource.data.roomCode));
+      allow update: if isOwner(uid)
+        && areImmutableFieldsUnchanged(['ownerId'])
+        && isValidProfile(request.resource.data)
+        && (request.resource.data.roomCode == "" || isRoomMemberAfter(request.resource.data.roomCode));
+      allow delete: if isOwner(uid);
+    }
+
+    match /duoRooms/{roomCode} {
+      allow get: if isAuthenticated();
+      allow list: if isAuthenticated()
+        && request.auth.uid in resource.data.memberUids
+        && request.query.limit != null && request.query.limit <= 5;
+      allow create: if isAuthenticated()
+        && isValidRoom(request.resource.data, roomCode)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid]
+        && request.resource.data.closed == false
+        && request.resource.data.createdAt == request.time
+        && request.auth.uid in request.resource.data.memberNames
+        && isValidShortName(request.resource.data.memberNames[request.auth.uid]);
+      allow update: if isAuthenticated()
+        && areImmutableFieldsUnchanged(['ownerId', 'roomCode', 'createdAt'])
+        && isValidRoom(request.resource.data, roomCode)
+        && resource.data.closed == false
+        && (
+          (
+            request.resource.data.closed == false
+            && !(request.auth.uid in resource.data.memberUids)
+            && resource.data.memberUids.size() == 1
+            && request.resource.data.memberUids.size() == 2
+            && request.resource.data.memberUids.toSet() == resource.data.memberUids.toSet().union([request.auth.uid].toSet())
+            && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([request.auth.uid])
+            && request.auth.uid in request.resource.data.memberNames
+            && isValidShortName(request.resource.data.memberNames[request.auth.uid])
+          )
+          || (
+            (request.auth.uid in resource.data.memberUids)
+            && !(request.auth.uid in request.resource.data.memberUids)
+            && request.resource.data.memberUids.size() == resource.data.memberUids.size() - 1
+            && request.resource.data.memberUids.toSet() == resource.data.memberUids.toSet().difference([request.auth.uid].toSet())
+            && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([request.auth.uid])
+            && ((request.resource.data.memberUids.size() == 0 && request.resource.data.closed == true) || (request.resource.data.memberUids.size() == 1 && request.resource.data.closed == false))
+          )
+          || (
+            request.resource.data.closed == false
+            && (request.auth.uid in resource.data.memberUids)
+            && request.resource.data.memberUids == resource.data.memberUids
+            && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([request.auth.uid])
+            && request.auth.uid in request.resource.data.memberNames
+            && isValidShortName(request.resource.data.memberNames[request.auth.uid])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /sharedCbts/{docId} {
+      allow get: if isAuthenticated() && resource != null && (
+        resource.data.ownerId == request.auth.uid
+        || (isRoomMember(resource.data.roomCode) && isRoomMemberUid(resource.data.roomCode, resource.data.ownerId))
+      );
+      allow list: if isAuthenticated()
+        && request.query.limit != null && request.query.limit <= 30
+        && (
+          resource.data.ownerId == request.auth.uid
+          || (isRoomMember(resource.data.roomCode) && isRoomMemberUid(resource.data.roomCode, resource.data.ownerId))
+        );
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidSharedCbt(request.resource.data)
+        && isRoomMemberAfter(request.resource.data.roomCode)
+        && request.resource.data.ownerName == getAfter(/databases/$(database)/documents/duoRooms/$(request.resource.data.roomCode)).data.memberNames[request.auth.uid]
+        && docId == request.resource.data.roomCode + '__' + request.resource.data.paperKey + '__' + request.auth.uid;
+      allow update: if false;
+      allow delete: if isAuthenticated() && resource != null && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /cbtSubmissions/{subId} {
+      allow get: if isAuthenticated() && resource != null && (
+        resource.data.ownerId == request.auth.uid
+        || (isRoomMember(resource.data.roomCode) && isRoomMemberUid(resource.data.roomCode, resource.data.ownerId))
+      );
+      allow list: if isAuthenticated()
+        && request.query.limit != null && request.query.limit <= 50
+        && (
+          resource.data.ownerId == request.auth.uid
+          || (isRoomMember(resource.data.roomCode) && isRoomMemberUid(resource.data.roomCode, resource.data.ownerId))
+        );
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidSubmission(request.resource.data)
+        && isRoomMemberAfter(request.resource.data.roomCode)
+        && subId == request.resource.data.roomCode + '__' + request.resource.data.paperKey + '__' + request.auth.uid
+        && existsAfter(/databases/$(database)/documents/cbtResults/$(subId))
+        && getAfter(/databases/$(database)/documents/cbtResults/$(subId)).data.paperTitle == request.resource.data.paperTitle;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /cbtResults/{resultId} {
+      allow get: if isAuthenticated() && resource != null && (
+        resource.data.ownerId == request.auth.uid
+        || (
+          isRoomMember(resource.data.roomCode)
+          && isRoomMemberUid(resource.data.roomCode, resource.data.ownerId)
+          && exists(/databases/$(database)/documents/cbtSubmissions/$(resultId))
+          && exists(/databases/$(database)/documents/cbtSubmissions/$(resource.data.roomCode + '__' + resource.data.paperKey + '__' + request.auth.uid))
+          && exists(/databases/$(database)/documents/cbtResults/$(resource.data.roomCode + '__' + resource.data.paperKey + '__' + request.auth.uid))
+        )
+      );
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid
+        && request.query.limit != null && request.query.limit <= 50;
+      allow create: if isAuthenticated()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidResult(request.resource.data)
+        && isRoomMemberAfter(request.resource.data.roomCode)
+        && resultId == request.resource.data.roomCode + '__' + request.resource.data.paperKey + '__' + request.auth.uid
+        && existsAfter(/databases/$(database)/documents/cbtSubmissions/$(resultId))
+        && getAfter(/databases/$(database)/documents/cbtSubmissions/$(resultId)).data.paperTitle == request.resource.data.paperTitle;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

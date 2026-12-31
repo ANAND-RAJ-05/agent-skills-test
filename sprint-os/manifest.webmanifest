@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "JEE 2027 Sprint OS",
+  "short_name": "Sprint OS",
+  "description": "Cross-platform JEE 2027 sprint tracker with PW-style DPP, strict NTA CBT, Time-Pool FX, and live 2-person Duo Profile & Scoreboard sync.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["education", "productivity"],
+  "background_color": "#040812",
+  "theme_color": "#040812",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

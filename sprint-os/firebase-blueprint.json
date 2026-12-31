@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Live Study Profile (No Unrevealed CBT Scores)",
+      "description": "Live study metrics for one authenticated user without unrevealed CBT score aggregates (preventing blind-reveal side channels)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID", "maxLength": 128 },
+        "roomCode": { "type": "string", "description": "Joined 10-char duo room code or empty string", "maxLength": 10, "pattern": "^(|[A-Z0-9]{10})$" },
+        "displayName": { "type": "string", "description": "Short non-blank display name", "maxLength": 32 },
+        "photoUrl": { "type": "string", "description": "Optional https Google avatar URL", "maxLength": 300 },
+        "totalHours": { "type": "number", "description": "Cumulative sprint hours studied (0..1000)" },
+        "todayHours": { "type": "number", "description": "Active IST day hours studied (0..totalHours, <=24)" },
+        "todayDayLabel": { "type": "string", "description": "Active sprint day label", "maxLength": 32 },
+        "chaptersDone": { "type": "integer", "description": "Completed 4-step chapter count (0..chaptersTotal)" },
+        "chaptersTotal": { "type": "integer", "description": "Total tracked chapters (1..30)" },
+        "dppCount": { "type": "integer", "description": "DPPs with >=1 submitted question (0..500)" },
+        "dppNetMarks": { "type": "integer", "description": "Net DPP marks (+4/-1, -12500..50000)" },
+        "dppMaxMarks": { "type": "integer", "description": "Max possible DPP marks attempted (0..50000)" },
+        "dppAccuracy": { "type": "number", "description": "DPP accuracy percentage 0..100" },
+        "streakDays": { "type": "integer", "description": "Active streak days (>=5.0h/day rule with 1-day StreakSaver, 0..30)" },
+        "streakSaved": { "type": "boolean", "description": "True when StreakSaver is protecting the streak after 1 missed day" },
+        "xpTotal": { "type": "integer", "description": "Auto-computed non-CBT XP total (exact formula, 0..500000)" },
+        "activeStatus": { "type": "string", "description": "Current activity state", "enum": ["studying", "in_cbt", "idle"] },
+        "updatedAt": { "type": "timestamp", "description": "Server timestamp of last profile sync" }
+      },
+      "required": [
+        "ownerId", "roomCode", "displayName", "photoUrl",
+        "totalHours", "todayHours", "todayDayLabel",
+        "chaptersDone", "chaptersTotal",
+        "dppCount", "dppNetMarks", "dppMaxMarks", "dppAccuracy",
+        "streakDays", "streakSaved", "xpTotal", "activeStatus", "updatedAt"
+      ]
+    },
+    "DuoRoom": {
+      "title": "Two-Person Duo Room",
+      "description": "Private 2-member scoreboard room tombstoned on last exit so codes cannot be recycled",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Room creator UID", "maxLength": 128 },
+        "roomCode": { "type": "string", "description": "10-character invite code", "maxLength": 10, "pattern": "^[A-Z0-9]{10}$" },
+        "memberUids": { "type": "array", "description": "Up to 2 authenticated member UIDs (0 when closed)" },
+        "memberNames": { "type": "object", "description": "Map of UID to non-blank short name (<=32 chars)" },
+        "closed": { "type": "boolean", "description": "True once last member leaves (prevents code reuse)" },
+        "createdAt": { "type": "timestamp", "description": "Creation server timestamp" },
+        "updatedAt": { "type": "timestamp", "description": "Last update server timestamp" }
+      },
+      "required": ["ownerId", "roomCode", "memberUids", "memberNames", "closed", "createdAt", "updatedAt"]
+    },
+    "SharedCbt": {
+      "title": "Shared Duo CBT Exam Paper",
+      "description": "Parsed text-based CBT paper automatically shared with the other member of a 2-person Duo Room",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Uploader UID", "maxLength": 128 },
+        "ownerName": { "type": "string", "description": "Uploader short display name", "maxLength": 32 },
+        "roomCode": { "type": "string", "description": "10-char duo room code", "maxLength": 10, "pattern": "^[A-Z0-9]{10}$" },
+        "paperKey": { "type": "string", "description": "Normalized CBT paper slug without delimiter", "maxLength": 48, "pattern": "^[a-z0-9-]{4,48}$" },
+        "title": { "type": "string", "description": "CBT title", "maxLength": 80 },
+        "durationMin": { "type": "integer", "description": "Exam duration in minutes (10..240)" },
+        "negMark": { "type": "integer", "description": "Negative marking per wrong answer (0..2)" },
+        "autoSubmitViol": { "type": "boolean", "description": "Whether 3 tab switches auto-submit" },
+        "qCount": { "type": "integer", "description": "Number of questions (1..60)" },
+        "questionsJson": { "type": "string", "description": "JSON-serialized parsed questions array (<=200KB, no solutions)", "maxLength": 200000 },
+        "createdAt": { "type": "timestamp", "description": "Upload server timestamp" }
+      },
+      "required": [
+        "ownerId", "ownerName", "roomCode", "paperKey", "title",
+        "durationMin", "negMark", "autoSubmitViol", "qCount", "questionsJson", "createdAt"
+      ]
+    },
+    "CbtSubmission": {
+      "title": "CBT Blind Submission Marker",
+      "description": "Immutable score-free completion marker paired atomically with CbtResult",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Submitter UID", "maxLength": 128 },
+        "roomCode": { "type": "string", "description": "10-char duo room code", "maxLength": 10, "pattern": "^[A-Z0-9]{10}$" },
+        "paperKey": { "type": "string", "description": "Normalized CBT paper slug without delimiter", "maxLength": 48, "pattern": "^[a-z0-9-]{4,48}$" },
+        "paperTitle": { "type": "string", "description": "CBT title", "maxLength": 80 },
+        "submittedAt": { "type": "timestamp", "description": "Submission server timestamp" }
+      },
+      "required": ["ownerId", "roomCode", "paperKey", "paperTitle", "submittedAt"]
+    },
+    "CbtResult": {
+      "title": "CBT Result (Immutable, Blind Until Both Submit)",
+      "description": "Immutable completed CBT scorecard keyed {roomCode}__{paperKey}__{uid}, server-locked until partner also commits both marker and result",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Submitter UID", "maxLength": 128 },
+        "roomCode": { "type": "string", "description": "10-char duo room code", "maxLength": 10, "pattern": "^[A-Z0-9]{10}$" },
+        "paperKey": { "type": "string", "description": "Normalized CBT paper slug without delimiter", "maxLength": 48, "pattern": "^[a-z0-9-]{4,48}$" },
+        "paperTitle": { "type": "string", "description": "CBT title matching CbtSubmission", "maxLength": 80 },
+        "netScore": { "type": "integer", "description": "correct*4 - wrong*negMark (-600..1200)" },
+        "maxScore": { "type": "integer", "description": "(correct+wrong+skipped)*4 (4..1200)" },
+        "correct": { "type": "integer", "description": "Correct answers count (0..300)" },
+        "wrong": { "type": "integer", "description": "Wrong answers count (0..300)" },
+        "skipped": { "type": "integer", "description": "Skipped questions count (0..300)" },
+        "accuracy": { "type": "integer", "description": "Rounded attempt accuracy 0..100" },
+        "timeUsedSec": { "type": "integer", "description": "Seconds used during CBT (0..21600)" },
+        "violations": { "type": "integer", "description": "Tab-switch violation count (0..99)" },
+        "negMark": { "type": "integer", "description": "Negative mark per wrong answer (0..2)" },
+        "submittedAt": { "type": "timestamp", "description": "Submission server timestamp" }
+      },
+      "required": [
+        "ownerId", "roomCode", "paperKey", "paperTitle",
+        "netScore", "maxScore", "correct", "wrong", "skipped",
+        "accuracy", "timeUsedSec", "violations", "negMark", "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/profiles/{uid}": {
+      "schema": "Profile",
+      "description": "Live non-leaking study profile for each authenticated user"
+    },
+    "/duoRooms/{roomCode}": {
+      "schema": "DuoRoom",
+      "description": "Two-person duo scoreboard room (tombstoned on last leave)"
+    },
+    "/sharedCbts/{docId}": {
+      "schema": "SharedCbt",
+      "description": "Parsed CBT exams auto-shared inside a Duo Room, keyed as {roomCode}__{paperKey}__{uid}"
+    },
+    "/cbtSubmissions/{subId}": {
+      "schema": "CbtSubmission",
+      "description": "Immutable blind completion markers keyed as {roomCode}__{paperKey}__{uid}"
+    },
+    "/cbtResults/{resultId}": {
+      "schema": "CbtResult",
+      "description": "Immutable scorecards keyed as {roomCode}__{paperKey}__{uid}, server-locked until both commit"
+    }
+  }
+}
