@@ -5196,6 +5196,582 @@
       object-fit: cover;
       flex-shrink: 0;
     }
+
+    /* === Active Recall & Anti-Negative-Marking Upgrades === */
+    .filter-pill.due-toggle.active {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.24), rgba(245, 158, 11, 0.22));
+      border-color: rgba(251, 113, 133, 0.56);
+      color: var(--rose-hi, #FDA4AF);
+    }
+    .ch-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ch-ret-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+    .ch-ret-badge.fresh {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.36);
+      color: #6EE7B7;
+    }
+    .ch-ret-badge.fading {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #FCD34D;
+    }
+    .ch-ret-badge.due {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(251, 113, 133, 0.40);
+      color: #FDA4AF;
+    }
+    [data-theme="ice"] .ch-ret-badge.fresh { color: #047857; background: rgba(16, 185, 129, 0.14); }
+    [data-theme="ice"] .ch-ret-badge.fading { color: #B45309; background: rgba(245, 158, 11, 0.15); }
+    [data-theme="ice"] .ch-ret-badge.due { color: #BE123C; background: rgba(244, 63, 94, 0.12); }
+
+    /* Certainty Bar (Sure / Elim-2 / Hunch) */
+    .cbm-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    [data-theme="ice"] .cbm-bar {
+      background: rgba(241, 245, 249, 0.92);
+      border-color: rgba(100, 116, 139, 0.24);
+    }
+    .cbm-bar::-webkit-scrollbar { display: none; }
+    .cbm-bar[hidden] { display: none !important; }
+    .cbm-bar.is-cbt {
+      flex-shrink: 0;
+      margin: 0 10px 6px;
+      border-radius: 10px;
+      background: #0F172A;
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .cbm-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text-soft, #94A3B8);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cbm-pill {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    [data-theme="ice"] .cbm-pill { color: #1E293B; background: rgba(255, 255, 255, 0.85); }
+    .cbm-pill.active.band-sure {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #34D399;
+      color: #6EE7B7;
+    }
+    .cbm-pill.active.band-elim2 {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #FBBF24;
+      color: #FCD34D;
+    }
+    .cbm-pill.active.band-hunch {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: #FB7185;
+      color: #FDA4AF;
+    }
+    [data-theme="ice"] .cbm-pill.active.band-sure { color: #047857; }
+    [data-theme="ice"] .cbm-pill.active.band-elim2 { color: #B45309; }
+    [data-theme="ice"] .cbm-pill.active.band-hunch { color: #BE123C; }
+    .cbm-pill:focus-visible { outline: 2px solid #38BDF8; outline-offset: 2px; }
+
+    /* EV Calibrator Card */
+    .cbm-ev-card {
+      margin: 8px 0 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--glass-well, rgba(15, 23, 42, 0.55));
+      border: 1px solid var(--glass-border, rgba(148, 163, 184, 0.22));
+    }
+    .cbm-ev-card[hidden] { display: none !important; }
+    .cbm-ev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .cbm-ev-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cbm-ev-table th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-soft, #94A3B8);
+      padding: 3px 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .cbm-ev-table td {
+      padding: 4px 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      color: var(--text);
+    }
+    .cbm-ev-table th:last-child, .cbm-ev-table td:last-child { text-align: right; }
+    .cbm-ev-table th:nth-child(2), .cbm-ev-table td:nth-child(2) { text-align: center; }
+    .cbm-flag {
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      color: var(--rose-hi, #FDA4AF);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    [data-theme="ice"] .cbm-flag { color: #BE123C; }
+
+    /* Hypercorrection 24h Re-Test Pill */
+    .gemini-sync-pill-row {
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .hyper-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.48);
+      color: var(--rose-hi, #FDA4AF);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    [data-theme="ice"] .hyper-pill-btn { color: #BE123C; background: rgba(244, 63, 94, 0.12); }
+    .hyper-pill-btn[hidden] { display: none !important; }
+    .hyper-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--glass-well, rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hyper-q { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+    .hyper-meta { font-size: 10.5px; font-weight: 700; color: var(--rose-hi, #FDA4AF); }
+    [data-theme="ice"] .hyper-meta { color: #BE123C; }
+
+    /* 2-Tap Error Autopsy Strip */
+    .autopsy-strip {
+      margin-top: 9px;
+      padding: 9px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .autopsy-strip[hidden] { display: none !important; }
+    .autopsy-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--rose-hi, #FDA4AF);
+    }
+    [data-theme="ice"] .autopsy-title { color: #BE123C; }
+    .autopsy-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .autopsy-chip {
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    [data-theme="ice"] .autopsy-chip { background: rgba(255, 255, 255, 0.85); }
+    .autopsy-chip.active {
+      background: rgba(244, 63, 94, 0.26);
+      border-color: #FB7185;
+      color: #FFFFFF;
+    }
+    [data-theme="ice"] .autopsy-chip.active { color: #9F1239; background: rgba(244, 63, 94, 0.16); }
+    .autopsy-chip.preset.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38BDF8;
+      color: #E0F2FE;
+    }
+    [data-theme="ice"] .autopsy-chip.preset.active { color: #0369A1; background: rgba(14, 165, 233, 0.14); }
+    .autopsy-custom-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .autopsy-custom-row input { flex: 1; min-width: 0; min-height: 36px; font-size: 12px; }
+    .cbt-autopsy-trig {
+      min-height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.36);
+      color: var(--rose-hi, #FDA4AF);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Pre-Mock 30s Armor Check Gate */
+    .armor-gate-box {
+      margin: 8px 0 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .armor-gate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-1, #7DD3FC);
+      margin-bottom: 6px;
+    }
+    .armor-chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .armor-chk-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-block-size: 44px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--glass-well, rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .armor-chk-row input[type="checkbox"] {
+      accent-color: #10B981;
+      inline-size: 1.25em;
+      aspect-ratio: 1;
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .armor-chk-row input[type="checkbox"]:focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }
+    .armor-chk-meta {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-soft, #94A3B8);
+      margin-top: 2px;
+    }
+    #cbtConfirmStartBtn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Trap Q Chip & Dark Interactive MCQ Card inside AI Helper */
+    .rev-ai-chip.is-trap-chip {
+      background: linear-gradient(180deg, rgba(30, 41, 69, 0.94), rgba(15, 23, 42, 0.98));
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+    }
+    .rev-ai-chip.is-trap-chip.has-marks {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(244, 63, 94, 0.34));
+      border-color: rgba(251, 191, 36, 0.9);
+      color: #FFFBEB;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.32);
+    }
+    .rev-trap-card {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: #0B1220;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-left: 3px solid #F59E0B;
+      color: #F1F5F9;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+    }
+    .rev-trap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rev-trap-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #FCD34D;
+    }
+    .rev-trap-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+    }
+    .rev-trap-timer.warn { background: rgba(245, 158, 11, 0.22); border-color: rgba(251, 191, 36, 0.6); color: #FDE68A; }
+    .rev-trap-timer.crit { background: rgba(244, 63, 94, 0.24); border-color: rgba(251, 113, 133, 0.72); color: #FDA4AF; }
+    .rev-trap-q {
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #F8FAFC;
+      overflow-wrap: break-word;
+    }
+    .rev-trap-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rev-trap-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(255, 255, 255, 0.05);
+      color: #E2E8F0;
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .rev-trap-opt:disabled { cursor: default; }
+    .rev-trap-opt-k {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.2);
+      color: #F8FAFC;
+    }
+    .rev-trap-opt.is-correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #34D399;
+      color: #ECFDF5;
+    }
+    .rev-trap-opt.is-correct .rev-trap-opt-k { background: #10B981; color: #052E16; }
+    .rev-trap-opt.is-wrong {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: #FB7185;
+      color: #FFF1F2;
+    }
+    .rev-trap-opt.is-wrong .rev-trap-opt-k { background: #E11D48; color: #FFFFFF; }
+    .rev-trap-verdict {
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 11.8px;
+      line-height: 1.42;
+      color: #E2E8F0;
+    }
+    .rev-saved-trap-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #FDA4AF;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Closed-Loop PDF Tape & Peek Layer */
+    .rev-tape-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      border-radius: 4px;
+      overflow: visible;
+    }
+    .rev-tape-draft {
+      position: absolute;
+      background: rgba(11, 16, 28, 0.96);
+      border: 1px dashed #22D3EE;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .rev-tape-draft[hidden] { display: none !important; }
+    .rev-tape-strip {
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: 4px;
+      background: rgba(11, 16, 28, 0.96);
+      border: 1px dashed rgba(34, 211, 238, 0.78);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .rev-reader.draw-mode .rev-tape-strip {
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .rev-tape-strip-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(125, 211, 252, 0.78);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .rev-tape-strip.is-peeked {
+      background: rgba(11, 16, 28, 0.08);
+      border-color: rgba(34, 211, 238, 0.62);
+      box-shadow: none;
+    }
+    .rev-tape-strip.is-peeked .rev-tape-strip-lbl { display: none; }
+    .rev-tape-actions {
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 4px);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 5px;
+      border-radius: 999px;
+      background: rgba(10, 15, 26, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.56);
+      z-index: 9;
+      pointer-events: auto;
+      white-space: nowrap;
+    }
+    .rev-tape-actions.above {
+      top: auto;
+      bottom: calc(100% + 4px);
+    }
+    .rev-tape-act {
+      min-height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F1F5F9;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .rev-tape-act.knew { background: rgba(16, 185, 129, 0.25); border-color: #34D399; color: #A7F3D0; }
+    .rev-tape-act.forgot { background: rgba(244, 63, 94, 0.25); border-color: #FB7185; color: #FECDD3; }
+    .rev-tape-act.trap { background: rgba(245, 158, 11, 0.28); border-color: #FBBF24; color: #FEF3C7; }
+    .rev-ctrl-btn[hidden] { display: none !important; }
+    @media (max-width: 440px) {
+      .rev-draw-toolbar {
+        gap: 2.5px;
+        padding: 0 5px;
+      }
+      .rev-tool-btn {
+        height: 25px;
+        padding: 0 5.5px;
+        font-size: 9.8px;
+        gap: 2.5px;
+      }
+      .rev-swatch {
+        width: 7px;
+        height: 7px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -5335,6 +5911,7 @@
               <img src="./assets/ai-orb.webp" alt="" width="16" height="16" decoding="async">
               <span>Copy for Gemini</span>
             </button>
+            <button type="button" class="hyper-pill-btn" id="todayHyperPill" hidden>Re-Test (24h)</button>
           </div>
         </div>
 
@@ -5562,6 +6139,8 @@
           <div class="dpp-stat-box"><div class="dpp-stat-val" id="cbtLibAcc">0%</div><div class="dpp-stat-lbl">Avg Acc</div></div>
         </div>
 
+        <button type="button" class="hyper-pill-btn" id="cbtHyperPill" hidden style="width:100%;margin-bottom:10px;">Re-Test (24h)</button>
+
         <button type="button" class="ghost-btn accent" id="cbtOpenProfileBtn" style="width:100%;margin-bottom:12px;justify-content:space-between;padding:0 14px;">
           <span>Duo Live Profile &amp; Blind Compare</span>
           <span aria-hidden="true">→</span>
@@ -5654,11 +6233,12 @@
           </div>
         </div>
 
-        <div class="filter-row" id="chapterFilterBar" role="group" aria-label="Filter chapters by subject">
+        <div class="filter-row" id="chapterFilterBar" role="group" aria-label="Filter and sort chapters">
           <button type="button" class="filter-pill active" data-ch-filter="all">All (20)</button>
           <button type="button" class="filter-pill" data-ch-filter="phy">Phy (7)</button>
           <button type="button" class="filter-pill" data-ch-filter="chem">Chem (9)</button>
           <button type="button" class="filter-pill" data-ch-filter="maths">Maths (4)</button>
+          <button type="button" class="filter-pill due-toggle" id="chapDueFirstBtn" aria-pressed="false">Due First</button>
         </div>
 
         <div id="chaptersList"></div>
@@ -6077,6 +6657,14 @@
 
         <div class="dpp-options-list" id="dppOptionsContainer"></div>
 
+        <!-- Optional 1-thumb Certainty Selector (CBM) -->
+        <div class="cbm-bar" id="dppCbmBar" role="group" aria-label="Answer certainty" hidden style="margin-top:8px;">
+          <span class="cbm-label">Sure?</span>
+          <button type="button" class="cbm-pill band-sure" data-dpp-cbm="sure" aria-pressed="false">Sure</button>
+          <button type="button" class="cbm-pill band-elim2" data-dpp-cbm="elim2" aria-pressed="false">Elim-2</button>
+          <button type="button" class="cbm-pill band-hunch" data-dpp-cbm="hunch" aria-pressed="false">Hunch</button>
+        </div>
+
         <!-- Text-only solution revealed immediately after submitting a question -->
         <div class="dpp-sol-card" id="dppSolutionCard" hidden>
           <div class="dpp-sol-head">
@@ -6087,6 +6675,7 @@
             </div>
           </div>
           <div class="dpp-sol-body" id="dppSolBody"></div>
+          <div class="autopsy-strip" id="dppAutopsyStrip" hidden></div>
           <div class="dpp-sol-actions">
             <select id="dppTrapChapterSel" class="field-input" aria-label="Select chapter for trap log" hidden style="min-height:36px;padding:4px 10px;flex:1 1 100%;"></select>
             <button type="button" class="ghost-btn accent" id="dppAddTrapBtn" style="min-height:36px;padding:0 12px;">+ Add to Traps</button>
@@ -6207,6 +6796,7 @@
         <div class="dpp-stat-box"><div class="dpp-stat-val" id="dppResSlow">0</div><div class="dpp-stat-lbl">&gt;2m Sinks</div></div>
       </div>
       <div id="dppResInsights" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;"></div>
+      <div class="cbm-ev-card" id="dppCbmEvCard" hidden></div>
       <div class="dpp-preview-list" id="dppResReviewList" style="max-height:175px;"></div>
       <div style="display:grid;gap:8px;margin-top:10px;">
         <button type="button" class="primary-btn" id="dppSyncSprintBtn">Log Time &amp; CBT to Sprint OS</button>
@@ -6266,6 +6856,14 @@
         <div class="cbt-topic-banner" id="cbtTopicBanner" hidden></div>
         <div class="cbt-q-card" id="cbtQuestionBody"></div>
         <div id="cbtOptionsWrap"></div>
+      </div>
+
+      <!-- Optional 1-thumb Certainty Selector (CBM) -->
+      <div class="cbm-bar is-cbt" id="cbtCbmBar" role="group" aria-label="Answer certainty">
+        <span class="cbm-label">Sure?</span>
+        <button type="button" class="cbm-pill band-sure" data-cbt-cbm="sure" aria-pressed="false">Sure</button>
+        <button type="button" class="cbm-pill band-elim2" data-cbt-cbm="elim2" aria-pressed="false">Elim-2</button>
+        <button type="button" class="cbm-pill band-hunch" data-cbt-cbm="hunch" aria-pressed="false">Hunch</button>
       </div>
 
       <div class="cbt-e-footer">
@@ -6364,6 +6962,7 @@
         <li><strong style="color:var(--text);">Tab-Switch Monitor:</strong> Leaving this tab/app logs a violation. Reaching <strong>3/3</strong> auto-submits when guard is ON.</li>
         <li><strong style="color:var(--text);">Browser Limit (Honest Note):</strong> Web apps cannot block OS screenshots, notification shade, or a second device.</li>
       </ul>
+      <div class="armor-gate-box" id="cbtArmorGate"></div>
       <div class="dialog-footer">
         <button type="button" class="ghost-btn" data-close-dialog="cbtPreStartDialog">Cancel</button>
         <button type="button" class="primary-btn" id="cbtConfirmStartBtn" style="min-height:42px;width:auto;padding:0 18px;background:linear-gradient(180deg,#E11D48,#BE123C);border-color:rgba(254,205,211,0.5);">Start Exam Now</button>
@@ -6401,12 +7000,14 @@
         <div class="dpp-stat-box"><div class="dpp-stat-val" id="cbtResAcc">0%</div><div class="dpp-stat-lbl">Accuracy</div></div>
         <div class="dpp-stat-box"><div class="dpp-stat-val" id="cbtResTime">0m 0s</div><div class="dpp-stat-lbl">Time Used</div></div>
       </div>
-      <div style="max-height:200px;overflow-y:auto;border:1px solid var(--glass-border);border-radius:12px;padding:4px 6px;background:var(--glass-well);margin-bottom:12px;">
+      <div class="cbm-ev-card" id="cbtCbmEvCard" hidden></div>
+      <div style="max-height:200px;overflow-y:auto;border:1px solid var(--glass-border);border-radius:12px;padding:4px 6px;background:var(--glass-well);margin-bottom:10px;">
         <table class="cbt-score-table">
           <thead><tr><th>Q#</th><th>Sec</th><th>You</th><th>Key</th><th>Pts</th><th>Time</th></tr></thead>
           <tbody id="cbtResTableBody"></tbody>
         </table>
       </div>
+      <div class="autopsy-strip" id="cbtAutopsyBox" hidden style="margin-bottom:10px;"></div>
       <div style="display:grid;gap:8px;">
         <button type="button" class="primary-btn" id="cbtSyncSprintBtn">Log Hours &amp; Tally to Sprint OS</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -6414,6 +7015,22 @@
           <button type="button" class="ghost-btn" id="cbtRetakeBtn">Re-take</button>
         </div>
         <button type="button" class="ghost-btn" data-close-dialog="cbtResultDialog" style="width:100%;">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 24H HIGH-CONFIDENCE ERROR RE-TEST DIALOG -->
+  <dialog id="hyperDialog" class="glass-dialog" closedby="any" aria-labelledby="hyperDialogTitle">
+    <div class="dialog-pad">
+      <div class="dialog-head">
+        <h1 class="dialog-title" id="hyperDialogTitle">Re-Test (24h)</h1>
+        <button type="button" class="icon-btn" data-close-dialog="hyperDialog" aria-label="Close" style="width:36px;height:36px;">×</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;line-height:1.4;">High-confidence slips marked <strong>Sure</strong> but wrong. Re-check the answer and clear each misconception.</p>
+      <div id="hyperDialogList" style="display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto;"></div>
+      <div class="dialog-footer" style="margin-top:12px;">
+        <button type="button" class="ghost-btn" id="hyperClearDoneBtn">Clear Done</button>
+        <button type="button" class="ghost-btn accent" data-close-dialog="hyperDialog">Close</button>
       </div>
     </div>
   </dialog>
@@ -6574,6 +7191,7 @@
           <button type="button" class="rev-tool-btn active" data-draw-tool="pen-red" aria-pressed="true"><span class="rev-swatch" style="background:#EF4444;"></span>Red</button>
           <button type="button" class="rev-tool-btn" data-draw-tool="hl-yellow" aria-pressed="false"><span class="rev-swatch" style="background:#FACC15;"></span>Yellow</button>
           <button type="button" class="rev-tool-btn" data-draw-tool="pen-cyan" aria-pressed="false"><span class="rev-swatch" style="background:#06B6D4;"></span>Cyan</button>
+          <button type="button" class="rev-tool-btn" data-draw-tool="tape" aria-pressed="false"><span class="rev-swatch" style="background:#0B101C;border:1px dashed #22D3EE;"></span>Tape</button>
           <button type="button" class="rev-tool-btn" id="pdfAnnotUndoBtn">Undo</button>
           <button type="button" class="rev-tool-btn" id="pdfAnnotClearBtn" style="color:#FCA5A5;">Clear</button>
           <button type="button" class="rev-tool-btn done-btn" id="pdfDrawDoneBtn">✓ Done</button>
@@ -6585,6 +7203,8 @@
           <div class="rev-canvas-frame" id="pdfCanvasFrame">
             <canvas id="pdfReaderCanvas" aria-label="HD View PDF page"></canvas>
             <canvas id="pdfAnnotCanvas" aria-label="Drawing overlay"></canvas>
+            <div class="rev-tape-layer" id="pdfTapeLayer" aria-label="Blackout recall strips"></div>
+            <div class="rev-tape-draft" id="pdfTapeDraft" hidden></div>
           </div>
         </div>
 
@@ -6593,6 +7213,7 @@
           <button type="button" class="rev-ctrl-btn" id="pdfPrevPageBtn" aria-label="Previous page">Prev</button>
           <span class="rev-pg-pill" id="pdfPageIndicator">1/1</span>
           <button type="button" class="rev-ctrl-btn" id="pdfNextPageBtn" aria-label="Next page">Next</button>
+          <button type="button" class="rev-ctrl-btn" id="pdfTapeAllBtn" hidden>Hide All</button>
           <span class="rev-float-div" aria-hidden="true"></span>
           <button type="button" class="rev-ctrl-btn" id="pdfRotateBtn" aria-label="Rotate 90 degrees" title="Rotate (R)">↻ 90°</button>
           <button type="button" class="rev-ctrl-btn" id="pdfFullscreenBtn" aria-label="Fullscreen or Tilt" title="Fullscreen (F)">⛶</button>
@@ -6632,6 +7253,7 @@
         <div class="rev-ai-messages" id="pdfAiMessages"></div>
 
         <div class="rev-ai-chips" id="pdfAiQuickChips">
+          <button type="button" class="rev-ai-chip is-trap-chip" id="pdfAiTrapQChip">Trap Q</button>
           <button type="button" class="rev-ai-chip is-mark-chip" id="pdfAiMarkChip" data-ai-chip="Mera mark kiya samjhao" hidden>Mera mark kiya samjhao</button>
           <button type="button" class="rev-ai-chip" data-ai-chip="Is page ko simple samjhao">Is page ko simple samjhao</button>
           <button type="button" class="rev-ai-chip" data-ai-chip="Line # explain karo">Line # explain karo</button>
@@ -7147,7 +7769,11 @@
           dppSeeded: false,
           cbts: [],
           cbtSeeded: false,
-          deletedSharedKeys: []
+          deletedSharedKeys: [],
+          fsrs: {},
+          cbmLogs: [],
+          autopsyRules: [],
+          hyperItems: []
         };
       }
 
@@ -7190,7 +7816,11 @@
             dppSeeded: Boolean(p.dppSeeded),
             cbts: Array.isArray(p.cbts) ? p.cbts : [],
             cbtSeeded: Boolean(p.cbtSeeded),
-            deletedSharedKeys: Array.isArray(p.deletedSharedKeys) ? p.deletedSharedKeys.map(String) : []
+            deletedSharedKeys: Array.isArray(p.deletedSharedKeys) ? p.deletedSharedKeys.map(String) : [],
+            fsrs: p.fsrs && typeof p.fsrs === "object" ? p.fsrs : {},
+            cbmLogs: Array.isArray(p.cbmLogs) ? p.cbmLogs.slice(0, 30) : [],
+            autopsyRules: Array.isArray(p.autopsyRules) ? p.autopsyRules.slice(0, 50) : [],
+            hyperItems: Array.isArray(p.hyperItems) ? p.hyperItems.slice(0, 25) : []
           };
           if (!merged.manualDayOverride) merged.selectedDayId = getISTStudyDayId();
           return merged;
@@ -7202,6 +7832,7 @@
       var state = loadState();
       var activePhaseFilter = "all";
       var activeChapterFilter = "all";
+      var activeChapterDueFirst = false;
       var deferredInstallPrompt = null;
       var splashTimerId = null;
 
@@ -7240,6 +7871,379 @@
       function saveChapterState(id, data) {
         state.chapters[id] = data;
         saveState();
+      }
+
+      /* --- Active-Signal-Only Memory Decay, CBM EV, Autopsy & Armor Helpers --- */
+      var CBM_BANDS = [
+        { key: "sure",  label: "Sure" },
+        { key: "elim2", label: "Elim-2" },
+        { key: "hunch", label: "Hunch" }
+      ];
+      var AUTOPSY_TAGS = [
+        "Misread NOT/Unit",
+        "Sign/Algebra",
+        "Setup/Constraint",
+        "Approach",
+        "Concept"
+      ];
+      var AUTOPSY_PRESETS = [
+        "If statement Q → underline NOT first",
+        "Check nm vs Å before dividing",
+        "Check sign/frame before ticking",
+        "Write given units before formula",
+        "Test boundary case first"
+      ];
+      var MAX_AUTOPSY_RULES = 50;
+      var MAX_CBM_LOGS = 30;
+      var MAX_HYPER_ITEMS = 25;
+
+      function appendUniqueTrapToChapter(chId, rawTag) {
+        var clean = String(rawTag || "").replace(/\s+/g, " ").trim().slice(0, 48);
+        if (!chId || chId === "general" || !clean) return false;
+        var ch = CHAPTERS_DATA.find(function (c) { return c.id === chId; });
+        if (!ch) return false;
+        var cs = getChapterState(ch);
+        var low = clean.toLowerCase();
+        var exists = cs.traps.some(function (t) { return String(t || "").trim().toLowerCase() === low; });
+        if (!exists) {
+          cs.traps.push(clean);
+          saveChapterState(ch.id, cs);
+          return true;
+        }
+        return false;
+      }
+
+      function getFsrsRec(chId) {
+        if (!state.fsrs || typeof state.fsrs !== "object") state.fsrs = {};
+        var r = state.fsrs[chId];
+        if (!r || typeof r !== "object") {
+          return { stability: 2.0, lastActiveMs: 0, lastPassiveMs: 0, passiveNudgeDays: 0, tapeKnew: 0, tapeForgot: 0, lastOutcome: "" };
+        }
+        return {
+          stability: Math.max(1.5, Math.min(14.0, Number(r.stability) || 2.0)),
+          lastActiveMs: Number(r.lastActiveMs) || 0,
+          lastPassiveMs: Number(r.lastPassiveMs) || 0,
+          passiveNudgeDays: Math.max(0, Math.min(0.3, Number(r.passiveNudgeDays) || 0)),
+          tapeKnew: Math.max(0, parseInt(r.tapeKnew, 10) || 0),
+          tapeForgot: Math.max(0, parseInt(r.tapeForgot, 10) || 0),
+          lastOutcome: String(r.lastOutcome || "")
+        };
+      }
+
+      function recordFsrsActiveEvent(chId, grade, opts) {
+        if (!chId || chId === "general") return;
+        var ch = CHAPTERS_DATA.find(function (c) { return c.id === chId; });
+        if (!ch) return;
+        var rec = getFsrsRec(chId);
+        var hadActive = rec.lastActiveMs > 0;
+        var s = rec.stability;
+        if (grade === "easy") s = hadActive ? Math.min(14.0, Math.max(2.0, s * 1.9)) : 3.5;
+        else if (grade === "good") s = hadActive ? Math.min(14.0, Math.max(2.0, s * 1.55)) : 2.0;
+        else if (grade === "hard") s = Math.max(1.5, s * 0.85);
+        else s = Math.max(1.5, s * 0.55); // "again"
+        rec.stability = Math.round(s * 100) / 100;
+        rec.lastActiveMs = Date.now();
+        rec.passiveNudgeDays = 0;
+        rec.lastOutcome = grade;
+        if (opts && opts.tapeKnew) {
+          rec.tapeKnew = (rec.tapeKnew || 0) + 1;
+          if (rec.tapeForgot > 0) rec.tapeForgot = Math.max(0, rec.tapeForgot - 1);
+        }
+        if (opts && opts.tapeForgot) {
+          rec.tapeForgot = (rec.tapeForgot || 0) + 1;
+        }
+        state.fsrs[chId] = rec;
+        saveState();
+      }
+
+      function recordFsrsPassiveNudge(chId, addedMs) {
+        if (!chId || chId === "general") return;
+        var ch = CHAPTERS_DATA.find(function (c) { return c.id === chId; });
+        if (!ch) return;
+        var rec = getFsrsRec(chId);
+        var rem = Math.max(0, 0.3 - rec.passiveNudgeDays);
+        var nudge = Math.min(rem, Math.min(0.15, (Math.max(0, Number(addedMs) || 0) / 60000) * 0.01));
+        if (nudge > 0) {
+          rec.passiveNudgeDays = Math.round((rec.passiveNudgeDays + nudge) * 1000) / 1000;
+          rec.stability = Math.min(14.0, Math.round((rec.stability + nudge) * 100) / 100);
+        }
+        rec.lastPassiveMs = Date.now();
+        // Anti-skimming guardrail: NEVER sets lastActiveMs!
+        rec.lastOutcome = rec.lastActiveMs > 0 ? rec.lastOutcome : "passive";
+        state.fsrs[chId] = rec;
+        saveState();
+      }
+
+      function computeChapterRetention(chOrId) {
+        var ch = typeof chOrId === "string"
+          ? CHAPTERS_DATA.find(function (c) { return c.id === chOrId; })
+          : chOrId;
+        var chId = ch ? ch.id : String(chOrId || "");
+        var cs = ch ? getChapterState(ch) : { traps: [] };
+        var rec = getFsrsRec(chId);
+        var hasActive = rec.lastActiveMs > 0;
+        var hasPenalty = cs.traps.length > 0 || rec.tapeForgot > 0;
+        var effStability = hasPenalty ? Math.max(1.5, rec.stability * 0.85) : Math.max(1.5, rec.stability);
+        var refMs = hasActive ? rec.lastActiveMs : (rec.lastPassiveMs || 0);
+        var elapsedDays = refMs > 0 ? Math.max(0, (Date.now() - refMs) / 86400000) : 4.5;
+        var R = Math.pow(1 + elapsedDays / (9 * effStability), -1);
+        if (!hasActive) {
+          // Untested chapters cannot fake Fresh (>=80%) via passive reading alone
+          var cap = rec.lastPassiveMs > 0 ? 75 : 58;
+          if (hasPenalty) cap = Math.min(cap, 52);
+          R = Math.min(R, cap / 100);
+        } else if (rec.lastOutcome === "again" || rec.tapeForgot > 0) {
+          // A recent lapse (Tape: Forgot, failed Trap Q, or <45% CBT) keeps chapter in Revise Today until re-passed
+          var againCap = rec.lastOutcome === "again" ? 49 : 68;
+          R = Math.min(R, againCap / 100);
+        } else if (rec.lastOutcome === "hard") {
+          R = Math.min(R, 0.68);
+        }
+        var pct = Math.max(0, Math.min(100, Math.round(R * 100)));
+        var tier = pct >= 80 ? "fresh" : (pct >= 60 ? "fading" : "due");
+        var label = tier === "fresh"
+          ? ("Fresh (" + pct + "%)")
+          : (tier === "fading" ? ("Fading (" + pct + "%)") : ("Revise Today (" + pct + "%)"));
+        return { chId: chId, chName: ch ? ch.name : chId, pct: pct, tier: tier, label: label, stability: effStability, elapsedDays: elapsedDays, hasActive: hasActive, penalized: hasPenalty };
+      }
+
+      function computeCbmSummary(items, negMark) {
+        var neg = (typeof negMark === "number" && negMark >= 0) ? negMark : 1;
+        var bands = {
+          sure:  { key: "sure",  label: "Sure",   ok: 0, bad: 0, total: 0, net: 0, acc: null, ev: null },
+          elim2: { key: "elim2", label: "Elim-2", ok: 0, bad: 0, total: 0, net: 0, acc: null, ev: null },
+          hunch: { key: "hunch", label: "Hunch",  ok: 0, bad: 0, total: 0, net: 0, acc: null, ev: null }
+        };
+        var taggedTotal = 0;
+        var highConfErr = 0;
+        (items || []).forEach(function (it) {
+          if (!it || !it.certainty || !bands[it.certainty]) return;
+          var b = bands[it.certainty];
+          b.total++;
+          taggedTotal++;
+          if (it.correct) b.ok++;
+          else {
+            b.bad++;
+            if (it.certainty === "sure") highConfErr++;
+          }
+        });
+        CBM_BANDS.forEach(function (meta) {
+          var b = bands[meta.key];
+          if (b.total > 0) {
+            var p = b.ok / b.total;
+            b.acc = Math.round(p * 100);
+            b.net = b.ok * 4 - b.bad * neg;
+            b.ev = 4 * p - neg * (1 - p);
+          }
+        });
+        return { bands: bands, taggedTotal: taggedTotal, highConfErr: highConfErr, negMark: neg };
+      }
+
+      function renderCbmEvHtml(summary) {
+        if (!summary || summary.taggedTotal === 0) {
+          return '<div class="cbm-ev-head"><span>Certainty EV (+4 / −' + summary.negMark + ')</span><span style="color:var(--text-soft);font-weight:700;">Optional</span></div>' +
+            '<div style="font-size:11px;color:var(--text-muted);">Tap Sure / Elim-2 / Hunch while solving to calibrate negative marks.</div>';
+        }
+        var rows = CBM_BANDS.map(function (meta) {
+          var b = summary.bands[meta.key];
+          var accTxt = b.total > 0 ? (b.acc + "% (" + b.ok + "/" + b.total + ")") : "—";
+          var netTxt = b.total > 0 ? ((b.net > 0 ? "+" : "") + b.net + "m") : "—";
+          var col = b.total === 0 ? "var(--text-soft)" : (b.net < 0 ? "var(--rose-hi, #FDA4AF)" : (b.net > 0 ? "var(--emerald-hi, #6EE7B7)" : "var(--text)"));
+          return "<tr><td><strong>" + meta.label + "</strong></td><td>" + accTxt + '</td><td style="font-weight:800;color:' + col + ';">' + netTxt + "</td></tr>";
+        }).join("");
+        var flags = [];
+        CBM_BANDS.forEach(function (meta) {
+          var b = summary.bands[meta.key];
+          if (b.total > 0 && b.net < 0) {
+            flags.push(meta.label + " clicks hit " + b.acc + "% → " + b.net + " marks; skip below 20% certainty");
+          }
+        });
+        if (summary.highConfErr > 0) {
+          flags.push(summary.highConfErr + " High-Confidence " + (summary.highConfErr === 1 ? "Error" : "Errors") + " queued for 24h Re-Test");
+        }
+        return (
+          '<div class="cbm-ev-head"><span>Certainty EV (+4 / −' + summary.negMark + ')</span><span style="color:var(--text-soft);">' + summary.taggedTotal + " tagged</span></div>" +
+          '<table class="cbm-ev-table"><thead><tr><th scope="col">Band</th><th scope="col">Acc%</th><th scope="col">Net Marks</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+          flags.map(function (f) { return '<div class="cbm-flag">' + escapeHtml(f) + "</div>"; }).join("")
+        );
+      }
+
+      function recordCbmTestLog(sourceId, sourceType, title, summary) {
+        if (!summary || summary.taggedTotal === 0) return;
+        if (!Array.isArray(state.cbmLogs)) state.cbmLogs = [];
+        var entry = {
+          id: String(sourceId),
+          type: String(sourceType || "test"),
+          title: String(title || "Test").slice(0, 48),
+          ts: Date.now(),
+          sureOk: summary.bands.sure.ok, sureBad: summary.bands.sure.bad,
+          elim2Ok: summary.bands.elim2.ok, elim2Bad: summary.bands.elim2.bad,
+          hunchOk: summary.bands.hunch.ok, hunchBad: summary.bands.hunch.bad,
+          negMark: summary.negMark
+        };
+        var idx = state.cbmLogs.findIndex(function (x) { return x && x.id === entry.id; });
+        if (idx >= 0) state.cbmLogs[idx] = entry;
+        else state.cbmLogs.unshift(entry);
+        if (state.cbmLogs.length > MAX_CBM_LOGS) state.cbmLogs = state.cbmLogs.slice(0, MAX_CBM_LOGS);
+        saveState();
+      }
+
+      function computeAggregateCbmSyncLine() {
+        var logs = Array.isArray(state.cbmLogs) ? state.cbmLogs : [];
+        var sOk = 0, sBad = 0, eOk = 0, eBad = 0, hOk = 0, hBad = 0, sNet = 0, eNet = 0, hNet = 0;
+        logs.forEach(function (l) {
+          if (!l) return;
+          var neg = Number(l.negMark);
+          if (isNaN(neg) || neg < 0) neg = 1;
+          var so = Number(l.sureOk) || 0, sb = Number(l.sureBad) || 0;
+          var eo = Number(l.elim2Ok) || 0, eb = Number(l.elim2Bad) || 0;
+          var ho = Number(l.hunchOk) || 0, hb = Number(l.hunchBad) || 0;
+          sOk += so; sBad += sb; sNet += so * 4 - sb * neg;
+          eOk += eo; eBad += eb; eNet += eo * 4 - eb * neg;
+          hOk += ho; hBad += hb; hNet += ho * 4 - hb * neg;
+        });
+        var fmt = function (lbl, ok, bad, net) {
+          var tot = ok + bad;
+          if (!tot) return lbl + "=—";
+          return lbl + "=" + Math.round((ok / tot) * 100) + "% (" + (net > 0 ? "+" : "") + net + "m)";
+        };
+        if (!(sOk + sBad + eOk + eBad + hOk + hBad)) return "No certainty tags logged yet";
+        return fmt("Sure", sOk, sBad, sNet) + " | " + fmt("Elim2", eOk, eBad, eNet) + " | " + fmt("Hunch", hOk, hBad, hNet);
+      }
+
+      function enqueueHyperItem(item) {
+        if (!item || !item.id || !item.qText) return false;
+        if (!Array.isArray(state.hyperItems)) state.hyperItems = [];
+        var exists = state.hyperItems.some(function (h) { return h && h.id === item.id; });
+        if (exists) return false;
+        var now = Date.now();
+        state.hyperItems.unshift({
+          id: String(item.id).slice(0, 80),
+          source: String(item.source || "Test").slice(0, 24),
+          title: String(item.title || "").slice(0, 48),
+          qText: String(item.qText || "").replace(/\s+/g, " ").trim().slice(0, 260),
+          ans: String(item.ans || "").slice(0, 48),
+          chapterId: String(item.chapterId || ""),
+          ts: now,
+          dueAt: now + 86400000,
+          done: false
+        });
+        if (state.hyperItems.length > MAX_HYPER_ITEMS) state.hyperItems = state.hyperItems.slice(0, MAX_HYPER_ITEMS);
+        saveState();
+        renderHyperPills();
+        return true;
+      }
+
+      function renderHyperPills() {
+        var pending = (state.hyperItems || []).filter(function (h) { return h && !h.done; }).length;
+        ["todayHyperPill", "cbtHyperPill"].forEach(function (pid) {
+          var el = document.getElementById(pid);
+          if (!el) return;
+          el.hidden = pending === 0;
+          if (pending > 0) el.textContent = "Re-Test (24h) · " + pending;
+        });
+      }
+
+      function renderHyperDialog() {
+        var list = document.getElementById("hyperDialogList");
+        if (!list) return;
+        var items = (state.hyperItems || []).slice();
+        if (!items.length) {
+          list.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);text-align:center;padding:14px 0;">Zero high-confidence slips queued. Nice calibration!</div>';
+          return;
+        }
+        list.innerHTML = items.map(function (h) {
+          var chLbl = h.chapterId && h.chapterId !== "general" ? getChapterLabelById(h.chapterId) : h.source;
+          return (
+            '<div class="hyper-item" style="opacity:' + (h.done ? "0.55" : "1") + ';">' +
+              '<div class="hyper-meta">' + escapeHtml(chLbl) + (h.title ? " • " + escapeHtml(h.title) : "") + (h.done ? " • Fixed" : "") + "</div>" +
+              '<div class="hyper-q">' + escapeHtml(h.qText) + "</div>" +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                '<span style="font-size:11.5px;font-weight:700;color:var(--emerald-hi);" data-hyper-ans="' + escapeHtml(h.id) + '" hidden>Key: ' + escapeHtml(h.ans || "Check sheet") + "</span>" +
+                '<div style="display:flex;gap:6px;margin-left:auto;">' +
+                  '<button type="button" class="ghost-btn" style="min-height:30px;padding:0 10px;font-size:11px;" data-hyper-peek="' + escapeHtml(h.id) + '">Reveal Key</button>' +
+                  (h.done ? "" : '<button type="button" class="ghost-btn accent" style="min-height:30px;padding:0 10px;font-size:11px;" data-hyper-done="' + escapeHtml(h.id) + '">✓ Fixed</button>') +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function saveAutopsyRule(tag, ruleText, chapterId) {
+        var cleanTag = AUTOPSY_TAGS.indexOf(tag) !== -1 ? tag : "";
+        var cleanRule = String(ruleText || "").replace(/\s+/g, " ").trim().slice(0, 120);
+        if (!cleanTag || !cleanRule) return null;
+        if (!Array.isArray(state.autopsyRules)) state.autopsyRules = [];
+        var low = cleanRule.toLowerCase();
+        var existing = state.autopsyRules.find(function (r) { return r && String(r.rule || "").toLowerCase() === low; });
+        var now = Date.now();
+        if (existing) {
+          existing.count = (Number(existing.count) || 1) + 1;
+          existing.lastTs = now;
+          existing.tag = cleanTag;
+          if (chapterId) existing.chapterId = chapterId;
+        } else {
+          state.autopsyRules.unshift({
+            id: "ar_" + now.toString(36) + Math.random().toString(36).slice(2, 5),
+            tag: cleanTag,
+            rule: cleanRule,
+            count: 1,
+            lastTs: now,
+            chapterId: String(chapterId || "")
+          });
+        }
+        if (state.autopsyRules.length > MAX_AUTOPSY_RULES) {
+          state.autopsyRules.sort(function (a, b) {
+            return (b.count - a.count) || (b.lastTs - a.lastTs);
+          });
+          state.autopsyRules = state.autopsyRules.slice(0, MAX_AUTOPSY_RULES);
+        }
+        saveState();
+        return existing || state.autopsyRules[0];
+      }
+
+      function getRecentArmorRules(limit) {
+        var cutoff = Date.now() - 14 * 86400000;
+        var list = (state.autopsyRules || []).filter(function (r) {
+          return r && r.rule && (Number(r.lastTs) || 0) >= cutoff;
+        });
+        list.sort(function (a, b) {
+          return ((Number(b.count) || 1) - (Number(a.count) || 1)) || ((Number(b.lastTs) || 0) - (Number(a.lastTs) || 0));
+        });
+        return list.slice(0, limit || 3);
+      }
+
+      function buildAutopsyStripHtml(prefix, selectedTag, selectedRule, headingText) {
+        var tagChips = AUTOPSY_TAGS.map(function (t) {
+          return '<button type="button" class="autopsy-chip' + (selectedTag === t ? " active" : "") + '" data-aut-tag="' + escapeHtml(t) + '" data-aut-ctx="' + prefix + '">' + escapeHtml(t) + "</button>";
+        }).join("");
+        var presetChips = AUTOPSY_PRESETS.map(function (p) {
+          return '<button type="button" class="autopsy-chip preset' + (selectedRule === p ? " active" : "") + '" data-aut-preset="' + escapeHtml(p) + '" data-aut-ctx="' + prefix + '">' + escapeHtml(p) + "</button>";
+        }).join("");
+        return (
+          '<div class="autopsy-title">' + escapeHtml(headingText || "2-Tap Error Autopsy") + "</div>" +
+          '<div class="autopsy-chips">' + tagChips + "</div>" +
+          '<div class="autopsy-chips">' + presetChips + "</div>" +
+          '<div class="autopsy-custom-row">' +
+            '<label class="visually-hidden" for="' + prefix + 'CustomRule">If-Then prevention rule</label>' +
+            '<input id="' + prefix + 'CustomRule" class="field-input" type="text" maxlength="120" placeholder="If X happens → do Y first…" value="' + escapeHtml(selectedRule || "") + '">' +
+            '<button type="button" class="ghost-btn accent" style="min-height:36px;padding:0 11px;font-size:11.5px;flex-shrink:0;" data-aut-save="' + prefix + '">Save Rule</button>' +
+          "</div>"
+        );
+      }
+
+      function matchChapterIdFromText(text) {
+        var low = String(text || "").toLowerCase();
+        if (!low) return "";
+        for (var i = 0; i < CHAPTERS_DATA.length; i++) {
+          var ch = CHAPTERS_DATA[i];
+          var cleanName = ch.name.replace(/[★]/g, "").trim().toLowerCase();
+          if (cleanName && low.indexOf(cleanName) !== -1) return ch.id;
+          var words = cleanName.split(/\s+/).filter(function (w) { return w.length >= 5; });
+          if (words.some(function (w) { return low.indexOf(w) !== -1; })) return ch.id;
+        }
+        return "";
       }
 
       function escapeHtml(s) {
@@ -8387,6 +9391,7 @@
           doneBtn.setAttribute("aria-pressed", String(log.done));
           doneBtn.textContent = log.done ? "Done ✓" : "Done";
         }
+        renderHyperPills();
 
         var startLbl = document.getElementById("startFocusBtnLabel");
         if (startLbl) startLbl.textContent = state.timer.running ? "Resume Active Timer" : "Start Focus Session";
@@ -8733,8 +9738,24 @@
         var list = document.getElementById("chaptersList");
         if (!list) return;
         var filtered = CHAPTERS_DATA.filter(function (c) { return activeChapterFilter === "all" || c.subj === activeChapterFilter; });
-        list.innerHTML = filtered.map(function (ch) {
+        var decorated = filtered.map(function (ch) {
           var cs = getChapterState(ch);
+          return { ch: ch, cs: cs, ret: computeChapterRetention(ch) };
+        });
+        if (activeChapterDueFirst) {
+          decorated.sort(function (a, b) {
+            return (a.ret.pct - b.ret.pct) || (b.cs.traps.length - a.cs.traps.length);
+          });
+        }
+        var dueBtn = document.getElementById("chapDueFirstBtn");
+        if (dueBtn) {
+          dueBtn.classList.toggle("active", Boolean(activeChapterDueFirst));
+          dueBtn.setAttribute("aria-pressed", String(Boolean(activeChapterDueFirst)));
+        }
+        list.innerHTML = decorated.map(function (item) {
+          var ch = item.ch;
+          var cs = item.cs;
+          var ret = item.ret;
           var subjName = ch.subj === "phy" ? "Physics" : ch.subj === "chem" ? "Chemistry" : "Maths";
           var meta = subjName + " • " + ch.hours.toFixed(1) + "h" + (ch.note ? " • " + ch.note : "");
           var traps = cs.traps.map(function (t, i) {
@@ -8743,7 +9764,10 @@
           return (
             '<article class="ch-card">' +
               '<div class="ch-top">' +
-                '<div><h3 class="ch-name">' + escapeHtml(ch.name) + '</h3><div class="ch-meta">' + escapeHtml(meta) + "</div></div>" +
+                '<div>' +
+                  '<div class="ch-title-row"><h3 class="ch-name">' + escapeHtml(ch.name) + '</h3><span class="ch-ret-badge ' + ret.tier + '">' + escapeHtml(ret.label) + "</span></div>" +
+                  '<div class="ch-meta">' + escapeHtml(meta) + "</div>" +
+                "</div>" +
                 '<div class="cbt-score-pill"><label class="visually-hidden" for="cbt-' + ch.id + '">' + escapeHtml(ch.name) + ' CBT score</label><input id="cbt-' + ch.id + '" type="number" min="0" max="120" placeholder="—" data-ch-cbt="' + ch.id + '" value="' + escapeHtml(cs.cbt) + '"><span>/120</span></div>' +
               "</div>" +
               '<div class="ch-steps">' +
@@ -9651,9 +10675,31 @@
                 ? formatMathHtml(q.sol)
                 : '<span style="color:var(--text-muted);">No text solution attached for this question. Answer key: <strong>' + escapeHtml(q.ans || "Not specified") + "</strong>.</span>";
             }
+            var autStrip = document.getElementById("dppAutopsyStrip");
+            if (autStrip) {
+              if (q.ans && !isOk) {
+                autStrip.hidden = false;
+                var dTag = q.autopsyTag || "";
+                var dRule = q.autopsyRule || "";
+                autStrip.innerHTML = buildAutopsyStripHtml("dpp", dTag, dRule, "2-Tap Error Autopsy (Saves to Armor Check)");
+              } else {
+                autStrip.hidden = true;
+                autStrip.innerHTML = "";
+              }
+            }
           } else {
             solCard.hidden = true;
           }
+        }
+
+        var cbmBar = document.getElementById("dppCbmBar");
+        if (cbmBar) {
+          cbmBar.hidden = Boolean(q.submitted);
+          cbmBar.querySelectorAll("[data-dpp-cbm]").forEach(function (btn) {
+            var active = q.certainty === btn.getAttribute("data-dpp-cbm");
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
         }
 
         // Footer Controls (exact PW flow: show glowing Submit Qs. only when draft selected!)
@@ -9722,9 +10768,19 @@
         q.submitted = true;
         q.userAns = chosen.toUpperCase();
         dppQStartMs = 0;
-        saveState();
 
-        var isCorrect = q.ans && q.userAns === String(q.ans).trim().toUpperCase();
+        var isCorrect = Boolean(q.ans && q.userAns === String(q.ans).trim().toUpperCase());
+        if (!isCorrect && q.ans && q.certainty === "sure") {
+          enqueueHyperItem({
+            id: "dpp_" + dpp.id + "_q" + dpp.currentIdx,
+            source: "DPP",
+            title: dpp.title + " Q" + (dpp.currentIdx + 1),
+            qText: q.q,
+            ans: q.ans,
+            chapterId: dpp.chapterId || matchChapterIdFromText(dpp.title)
+          });
+        }
+        saveState();
         if (isCorrect) feedback("pos");
         else feedback("neg");
         renderDppPlayer();
@@ -9758,15 +10814,40 @@
         var dpp = getActiveDpp();
         if (!dpp) return;
         flushDppClock();
+        var st = computeDppStats(dpp);
+        var cbmItems = [];
+        dpp.questions.forEach(function (q, idx) {
+          if (!q.submitted) return;
+          var ok = Boolean(q.ans && String(q.userAns).trim().toUpperCase() === String(q.ans).trim().toUpperCase());
+          cbmItems.push({ certainty: q.certainty || "", correct: ok });
+          if (!ok && q.ans && q.certainty === "sure") {
+            enqueueHyperItem({
+              id: "dpp_" + dpp.id + "_q" + idx,
+              source: "DPP",
+              title: dpp.title + " Q" + (idx + 1),
+              qText: q.q,
+              ans: q.ans,
+              chapterId: dpp.chapterId || matchChapterIdFromText(dpp.title)
+            });
+          }
+        });
+        var cbmSum = computeCbmSummary(cbmItems, 1);
         if (!dpp.submitted) {
           dpp.submitted = true;
           stopDppTimerLoop();
+          if (!dpp.fsrsLogged && st.att > 0) {
+            var chTarget = dpp.chapterId || matchChapterIdFromText(dpp.title);
+            if (chTarget) {
+              recordFsrsActiveEvent(chTarget, st.acc >= 85 ? "easy" : (st.acc >= 70 ? "good" : (st.acc >= 45 ? "hard" : "again")));
+            }
+            dpp.fsrsLogged = true;
+          }
           saveState();
           var subTop = document.getElementById("dppSubmitAllBtn");
           if (subTop) subTop.textContent = "View Report";
           feedback("done");
         }
-        var st = computeDppStats(dpp);
+        if (cbmSum.taggedTotal > 0) recordCbmTestLog("dpp_" + dpp.id, "DPP", dpp.title, cbmSum);
         var totSec = dpp.totalElapsedSec || st.totalQSec;
         var avgSec = dpp.questions.length ? Math.round(totSec / dpp.questions.length) : 0;
         var slowQs = dpp.questions.filter(function (q) { return (q.timeSpentSec || 0) >= 120; }).length;
@@ -9788,6 +10869,11 @@
         if (ins) {
           ins.textContent = (fastestOk !== null ? ("Fastest correct: " + formatShortDur(fastestOk) + " • ") : "") +
             (st.bad > 0 ? ("Tip: Retry " + st.bad + " wrong " + (st.bad === 1 ? "Q" : "Qs") + " tomorrow for retention.") : (st.ok > 0 ? "Clean accuracy — zero negative marks." : "No questions submitted yet."));
+        }
+        var evCard = document.getElementById("dppCbmEvCard");
+        if (evCard) {
+          evCard.hidden = false;
+          evCard.innerHTML = renderCbmEvHtml(cbmSum);
         }
 
         var rList = document.getElementById("dppResReviewList");
@@ -10034,6 +11120,55 @@
             var hasVal = Boolean(q.draft.trim());
             if (subBtn) subBtn.hidden = !hasVal;
             if (footStat) footStat.hidden = hasVal;
+          }
+        });
+
+        on("dppCbmBar", "click", function (e) {
+          var b = e.target.closest("[data-dpp-cbm]");
+          if (!b) return;
+          var d = getActiveDpp();
+          if (!d) return;
+          var q = d.questions[d.currentIdx];
+          if (!q || q.submitted) return;
+          var val = b.getAttribute("data-dpp-cbm");
+          q.certainty = (q.certainty === val) ? "" : val;
+          saveState();
+          feedback("tap");
+          renderDppPlayer();
+        });
+
+        on("dppAutopsyStrip", "click", function (e) {
+          var d = getActiveDpp();
+          if (!d) return;
+          var q = d.questions[d.currentIdx];
+          if (!q || !q.submitted) return;
+          var tBtn = e.target.closest("[data-aut-tag]");
+          if (tBtn) {
+            var dInp = document.getElementById("dppCustomRule");
+            if (dInp && dInp.value.trim()) q.autopsyRule = dInp.value.trim();
+            q.autopsyTag = tBtn.getAttribute("data-aut-tag");
+            feedback("tap");
+            renderDppPlayer();
+            return;
+          }
+          var pBtn = e.target.closest("[data-aut-preset]");
+          if (pBtn) {
+            q.autopsyRule = pBtn.getAttribute("data-aut-preset");
+            feedback("tap");
+            renderDppPlayer();
+            return;
+          }
+          var sBtn = e.target.closest("[data-aut-save]");
+          if (sBtn) {
+            var inp = document.getElementById("dppCustomRule");
+            var ruleTxt = inp ? inp.value.trim() : (q.autopsyRule || "");
+            if (!q.autopsyTag) { showToast("Pick a root-cause tag first", "warn"); return; }
+            if (!ruleTxt) { showToast("Tap a rule chip or type one", "warn"); return; }
+            q.autopsyRule = ruleTxt;
+            var chId = d.chapterId || matchChapterIdFromText(d.title);
+            saveAutopsyRule(q.autopsyTag, ruleTxt, chId);
+            feedback("done");
+            showToast("Saved to Armor Check");
           }
         });
 
@@ -10426,14 +11561,66 @@
         cbt.autoSubmittedReason = "";
         cbt.submitted = false;
         cbt.synced = false;
+        cbt.fsrsLogged = false;
         cbt.startedOnce = false;
         cbt.questions.forEach(function (q) {
           q.draft = "";
           q.savedAns = "";
+          q.certainty = "";
           q.visited = false;
           q.marked = false;
           q.timeSpentSec = 0;
         });
+      }
+
+      var cbtAutopsyTargetIdx = -1;
+
+      function syncArmorGateButton() {
+        var gate = document.getElementById("cbtArmorGate");
+        var startBtn = document.getElementById("cbtConfirmStartBtn");
+        if (!gate || !startBtn) return;
+        var checks = gate.querySelectorAll('input[type="checkbox"].armor-chk');
+        if (!checks.length) {
+          startBtn.disabled = false;
+          return;
+        }
+        var done = 0;
+        checks.forEach(function (c) { if (c.checked) done++; });
+        var stEl = document.getElementById("cbtArmorCount");
+        if (stEl) stEl.textContent = done === checks.length ? "Armor Locked ✓" : (done + " / " + checks.length + " checked");
+        startBtn.disabled = done < checks.length;
+      }
+
+      function renderArmorGate() {
+        var gate = document.getElementById("cbtArmorGate");
+        var startBtn = document.getElementById("cbtConfirmStartBtn");
+        if (!gate) return;
+        var rules = getRecentArmorRules(3);
+        if (!rules.length) {
+          gate.innerHTML =
+            '<div class="armor-gate-head"><span>Armor Check</span><span style="color:var(--text-soft);font-size:10.5px;">0 recent rules</span></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--text-muted);">' +
+              '<span>Tag wrong Qs after tests to build your pre-mock checklist.</span>' +
+              '<button type="button" class="ghost-btn" id="cbtArmorSkipBtn" style="min-height:30px;padding:0 10px;font-size:11px;">Skip (no rules yet)</button>' +
+            "</div>";
+          if (startBtn) startBtn.disabled = false;
+          return;
+        }
+        var rows = rules.map(function (r, idx) {
+          var cid = "armorChk" + idx;
+          return (
+            '<label class="armor-chk-row" for="' + cid + '">' +
+              '<input type="checkbox" class="armor-chk" id="' + cid + '">' +
+              '<span><strong>' + escapeHtml(r.rule) + '</strong>' +
+                '<span class="armor-chk-meta">' + escapeHtml(r.tag) + " • Seen " + (Number(r.count) || 1) + "× (14d)</span>" +
+              "</span>" +
+            "</label>"
+          );
+        }).join("");
+        gate.innerHTML =
+          '<div class="armor-gate-head"><span>Armor Check (30s)</span><span id="cbtArmorCount" style="color:var(--text-soft);font-size:10.5px;">0 / ' + rules.length + " checked</span></div>" +
+          '<div class="armor-chk-list">' + rows + "</div>";
+        syncArmorGateButton();
       }
 
       function openCbtPreStart(id) {
@@ -10451,6 +11638,7 @@
           meta.textContent = cbt.title + " • " + cbt.questions.length + " Qs • " +
             Math.ceil(cbt.remainingSec / 60) + " min left • " + negTxt + " • " + guardTxt;
         }
+        renderArmorGate();
         feedback("tap");
         openDialog("cbtPreStartDialog");
       }
@@ -10489,6 +11677,33 @@
         stopCbtTimer();
         cbt.submitted = true;
         if (reason) cbt.autoSubmittedReason = reason;
+        var st = computeCbtStats(cbt);
+        var neg = Number(cbt.negMark);
+        if (isNaN(neg) || neg < 0) neg = 1;
+        var cbmItems = [];
+        var chMatch = cbt.chapterId || matchChapterIdFromText(cbt.title);
+        cbt.questions.forEach(function (q, idx) {
+          if (!q.savedAns) return;
+          var isNum = !q.options || !q.options.length;
+          var ok = cbtAnswersMatch(q.savedAns, q.ans, isNum);
+          cbmItems.push({ certainty: q.certainty || "", correct: ok });
+          if (!ok && q.ans && q.certainty === "sure") {
+            enqueueHyperItem({
+              id: "cbt_" + cbt.id + "_q" + idx,
+              source: "CBT",
+              title: cbt.title + " Q" + (idx + 1),
+              qText: q.q,
+              ans: q.ans,
+              chapterId: chMatch || matchChapterIdFromText(q.topic || "")
+            });
+          }
+        });
+        var cbmSum = computeCbmSummary(cbmItems, neg);
+        if (cbmSum.taggedTotal > 0) recordCbmTestLog("cbt_" + cbt.id, "CBT", cbt.title, cbmSum);
+        if (!cbt.fsrsLogged && st.att > 0 && chMatch) {
+          recordFsrsActiveEvent(chMatch, st.acc >= 85 ? "easy" : (st.acc >= 70 ? "good" : (st.acc >= 45 ? "hard" : "again")));
+          cbt.fsrsLogged = true;
+        }
         var savedId = cbt.id;
         activeCbtId = null;
         saveState();
@@ -10498,6 +11713,7 @@
         if (view) view.classList.remove("open");
         exitFullscreenSafe();
         renderCbtLibrary();
+        renderChaptersTab();
         pushCbtToCloud(cbt);
         feedback("done");
         if (reason) showToast(reason, "warn");
@@ -10581,6 +11797,15 @@
           }
         }
 
+        var cbmBar = document.getElementById("cbtCbmBar");
+        if (cbmBar) {
+          cbmBar.querySelectorAll("[data-cbt-cbm]").forEach(function (btn) {
+            var active = q.certainty === btn.getAttribute("data-cbt-cbm");
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
+        }
+
         var prevBtn = document.getElementById("cbtPrevBtn");
         if (prevBtn) prevBtn.disabled = cbt.currentIdx === 0;
         renderCbtPalette(cbt);
@@ -10605,10 +11830,29 @@
         renderCbtExam();
       }
 
+      function renderCbtAutopsyBox(cbt, qIdx) {
+        var box = document.getElementById("cbtAutopsyBox");
+        if (!box) return;
+        if (!cbt || qIdx < 0 || qIdx >= cbt.questions.length) {
+          box.hidden = true;
+          box.innerHTML = "";
+          return;
+        }
+        var q = cbt.questions[qIdx];
+        box.hidden = false;
+        box.innerHTML = buildAutopsyStripHtml(
+          "cbt",
+          q.autopsyTag || "",
+          q.autopsyRule || "",
+          "Error Autopsy — Q" + (qIdx + 1) + " (Saves to Armor Check)"
+        );
+      }
+
       function showCbtResult(id) {
         var cbt = getCbtById(id);
         if (!cbt) return;
         lastResultCbtId = id;
+        cbtAutopsyTargetIdx = -1;
         var st = computeCbtStats(cbt);
         var scEl = document.getElementById("cbtResScore");
         var subEl = document.getElementById("cbtResSub");
@@ -10617,6 +11861,7 @@
         var tEl = document.getElementById("cbtResTime");
         var tb = document.getElementById("cbtResTableBody");
         var syncBtn = document.getElementById("cbtSyncSprintBtn");
+        var evCard = document.getElementById("cbtCbmEvCard");
 
         if (scEl) scEl.textContent = st.net + " / " + st.max;
         if (subEl) subEl.textContent = st.ok + " Correct • " + st.bad + " Wrong • " + st.left + " Skipped";
@@ -10631,7 +11876,23 @@
         if (accEl) accEl.textContent = st.acc + "%";
         if (tEl) tEl.textContent = formatShortDur(cbt.elapsedSec || st.totalQSec);
 
-        var neg = Number(cbt.negMark) || 0;
+        var neg = Number(cbt.negMark);
+        if (isNaN(neg) || neg < 0) neg = 1;
+        var cbmItems = [];
+        var firstWrongIdx = -1;
+        cbt.questions.forEach(function (q, idx) {
+          if (!q.savedAns) return;
+          var isNum = !q.options || !q.options.length;
+          var ok = cbtAnswersMatch(q.savedAns, q.ans, isNum);
+          cbmItems.push({ certainty: q.certainty || "", correct: ok });
+          if (!ok && firstWrongIdx === -1) firstWrongIdx = idx;
+        });
+        var cbmSum = computeCbmSummary(cbmItems, neg);
+        if (evCard) {
+          evCard.hidden = false;
+          evCard.innerHTML = renderCbmEvHtml(cbmSum);
+        }
+
         if (tb) {
           tb.innerHTML = cbt.questions.map(function (q, i) {
             var isNum = !q.options || !q.options.length;
@@ -10639,16 +11900,21 @@
             var key = q.ans || "—";
             var pts = "0";
             var color = "var(--text-muted)";
+            var isWrong = false;
             if (q.savedAns) {
               if (cbtAnswersMatch(q.savedAns, q.ans, isNum)) {
                 pts = "+4"; color = "var(--emerald-hi)";
               } else {
                 pts = neg > 0 ? ("−" + neg) : "0"; color = "var(--rose-hi)";
+                isWrong = true;
               }
             }
+            var actCell = isWrong
+              ? ' <button type="button" class="cbt-autopsy-trig" data-cbt-aut-q="' + i + '">Tag</button>'
+              : "";
             return (
               "<tr>" +
-                "<td><strong>Q" + (i + 1) + "</strong></td>" +
+                "<td><strong>Q" + (i + 1) + "</strong>" + actCell + "</td>" +
                 "<td>" + (isNum ? "NUM" : "MCQ") + "</td>" +
                 "<td>" + escapeHtml(you) + "</td>" +
                 "<td>" + escapeHtml(key) + "</td>" +
@@ -10659,11 +11925,19 @@
           }).join("");
         }
 
+        if (firstWrongIdx !== -1) {
+          cbtAutopsyTargetIdx = firstWrongIdx;
+          renderCbtAutopsyBox(cbt, firstWrongIdx);
+        } else {
+          renderCbtAutopsyBox(null, -1);
+        }
+
         if (syncBtn) syncBtn.textContent = cbt.synced ? "Already Logged to Sprint OS" : "Log Hours & Tally to Sprint OS";
         openDialog("cbtResultDialog");
       }
 
       function renderCbtLibrary() {
+        renderHyperPills();
         var list = document.getElementById("cbtLibraryList");
         if (!list) return;
         var taken = 0, best = null, okSum = 0, attSum = 0;
@@ -10982,9 +12256,133 @@
           }
         });
 
-        // Pre-start Gate
+        // Pre-start Gate + Armor Check
+        on("cbtArmorGate", "change", function (e) {
+          if (e.target && e.target.classList && e.target.classList.contains("armor-chk")) {
+            syncArmorGateButton();
+            feedback("tap");
+          }
+        });
+        on("cbtArmorGate", "click", function (e) {
+          var sk = e.target.closest("#cbtArmorSkipBtn");
+          if (sk && pendingStartCbtId) {
+            launchActiveCbt(pendingStartCbtId);
+          }
+        });
         on("cbtConfirmStartBtn", "click", function () {
+          var gate = document.getElementById("cbtArmorGate");
+          if (gate) {
+            var checks = gate.querySelectorAll('input[type="checkbox"].armor-chk');
+            var allOk = true;
+            checks.forEach(function (c) { if (!c.checked) allOk = false; });
+            if (checks.length && !allOk) {
+              showToast("Check all Armor rules first", "warn");
+              return;
+            }
+          }
           if (pendingStartCbtId) launchActiveCbt(pendingStartCbtId);
+        });
+
+        on("cbtCbmBar", "click", function (e) {
+          var b = e.target.closest("[data-cbt-cbm]");
+          if (!b) return;
+          var cbt = getActiveCbt();
+          if (!cbt) return;
+          var q = cbt.questions[cbt.currentIdx];
+          if (!q) return;
+          var val = b.getAttribute("data-cbt-cbm");
+          q.certainty = (q.certainty === val) ? "" : val;
+          saveState();
+          feedback("tap");
+          renderCbtExam();
+        });
+
+        on("cbtResTableBody", "click", function (e) {
+          var trg = e.target.closest("[data-cbt-aut-q]");
+          if (!trg) return;
+          var cbt = lastResultCbtId ? getCbtById(lastResultCbtId) : null;
+          if (!cbt) return;
+          cbtAutopsyTargetIdx = parseInt(trg.getAttribute("data-cbt-aut-q"), 10);
+          renderCbtAutopsyBox(cbt, cbtAutopsyTargetIdx);
+          feedback("tap");
+        });
+
+        on("cbtAutopsyBox", "click", function (e) {
+          var cbt = lastResultCbtId ? getCbtById(lastResultCbtId) : null;
+          if (!cbt || cbtAutopsyTargetIdx < 0 || !cbt.questions[cbtAutopsyTargetIdx]) return;
+          var q = cbt.questions[cbtAutopsyTargetIdx];
+          var tBtn = e.target.closest("[data-aut-tag]");
+          if (tBtn) {
+            var cInp = document.getElementById("cbtCustomRule");
+            if (cInp && cInp.value.trim()) q.autopsyRule = cInp.value.trim();
+            q.autopsyTag = tBtn.getAttribute("data-aut-tag");
+            feedback("tap");
+            renderCbtAutopsyBox(cbt, cbtAutopsyTargetIdx);
+            return;
+          }
+          var pBtn = e.target.closest("[data-aut-preset]");
+          if (pBtn) {
+            q.autopsyRule = pBtn.getAttribute("data-aut-preset");
+            feedback("tap");
+            renderCbtAutopsyBox(cbt, cbtAutopsyTargetIdx);
+            return;
+          }
+          var sBtn = e.target.closest("[data-aut-save]");
+          if (sBtn) {
+            var inp = document.getElementById("cbtCustomRule");
+            var ruleTxt = inp ? inp.value.trim() : (q.autopsyRule || "");
+            if (!q.autopsyTag) { showToast("Pick a root-cause tag first", "warn"); return; }
+            if (!ruleTxt) { showToast("Tap a rule chip or type one", "warn"); return; }
+            q.autopsyRule = ruleTxt;
+            var chId = cbt.chapterId || matchChapterIdFromText(q.topic || cbt.title);
+            saveAutopsyRule(q.autopsyTag, ruleTxt, chId);
+            saveState();
+            feedback("done");
+            showToast("Saved to Armor Check");
+          }
+        });
+
+        // 24h Hypercorrection Re-Test triggers
+        function openHyperDialog() {
+          renderHyperDialog();
+          feedback("tap");
+          openDialog("hyperDialog");
+        }
+        on("todayHyperPill", "click", openHyperDialog);
+        on("cbtHyperPill", "click", openHyperDialog);
+        on("hyperDialogList", "click", function (e) {
+          var pk = e.target.closest("[data-hyper-peek]");
+          if (pk) {
+            var id = pk.getAttribute("data-hyper-peek");
+            var ansEl = document.querySelector('[data-hyper-ans="' + id + '"]');
+            if (ansEl) ansEl.hidden = !ansEl.hidden;
+            feedback("tap");
+            return;
+          }
+          var dn = e.target.closest("[data-hyper-done]");
+          if (dn) {
+            var hid = dn.getAttribute("data-hyper-done");
+            var item = (state.hyperItems || []).find(function (h) { return h && h.id === hid; });
+            if (item && !item.done) {
+              item.done = true;
+              if (item.chapterId && item.chapterId !== "general") {
+                recordFsrsActiveEvent(item.chapterId, "good");
+              }
+              saveState();
+              renderHyperDialog();
+              renderHyperPills();
+              renderChaptersTab();
+              feedback("done");
+              showToast("Marked Fixed");
+            }
+          }
+        });
+        on("hyperClearDoneBtn", "click", function () {
+          state.hyperItems = (state.hyperItems || []).filter(function (h) { return h && !h.done; });
+          saveState();
+          renderHyperDialog();
+          renderHyperPills();
+          feedback("stepDown");
         });
 
         // Active Exam Controls
@@ -11523,10 +12921,19 @@
           })(m);
         }
         on("chapterFilterBar", "click", function (e) {
+          var due = e.target.closest("#chapDueFirstBtn");
+          if (due) {
+            activeChapterDueFirst = !activeChapterDueFirst;
+            due.classList.toggle("active", activeChapterDueFirst);
+            due.setAttribute("aria-pressed", String(activeChapterDueFirst));
+            feedback("toggle");
+            renderChaptersTab();
+            return;
+          }
           var p = e.target.closest("[data-ch-filter]");
           if (!p) return;
           activeChapterFilter = p.getAttribute("data-ch-filter");
-          document.querySelectorAll("#chapterFilterBar .filter-pill").forEach(function (el) { el.classList.toggle("active", el === p); });
+          document.querySelectorAll("#chapterFilterBar [data-ch-filter]").forEach(function (el) { el.classList.toggle("active", el === p); });
           feedback("tap");
           renderChaptersTab();
         });
@@ -12518,6 +13925,7 @@
          ---------------------------------------------------------------------- */
       var PDF_IDB_NAME = "sprint_os_pdfs_v1";
       var PDF_IDB_STORE = "blobs";
+      var PDF_TAPE_IDB_STORE = "tapes";
       var PDF_AI_KEY_STORAGE = "sprint_os_ai_key_local";
       var PDF_MAX_PRIVATE_BYTES = 41943040; // 40 MB
       var PDF_MAX_SHARED_BYTES_UI = 4194304; // 4 MB
@@ -12546,6 +13954,13 @@
       var activePdfDrawTool = "pen-red";
       var activeStrokeDraft = null;
       var activePointerId = null;
+      var activePdfTapes = [];
+      var activeTapePeekedIds = {};
+      var activeTapeForgotTrapShown = {};
+      var activeTapeDraft = null;
+      var pdfTapeRafId = null;
+      var activeTrapMcq = null;
+      var trapMcqTimerId = null;
       var activePdfRenderTask = null;
       var activePdfPageTextCache = {};
       var activePdfTickId = null;
@@ -12579,9 +13994,10 @@
       var PDF_VOICE_AUTOSEND_STORAGE = "sprint_os_voice_autosend";
       var PDF_VOICE_MAX_SEC = 45;
       var PDF_DRAW_TOOLS = {
-        "pen-red":   { tool: "pen", color: "#EF4444", width: 0.0048, alpha: 0.95 },
-        "hl-yellow": { tool: "hl",  color: "#FACC15", width: 0.026,  alpha: 0.36 },
-        "pen-cyan":  { tool: "pen", color: "#06B6D4", width: 0.0048, alpha: 0.95 }
+        "pen-red":   { tool: "pen",  color: "#EF4444", width: 0.0048, alpha: 0.95 },
+        "hl-yellow": { tool: "hl",   color: "#FACC15", width: 0.026,  alpha: 0.36 },
+        "pen-cyan":  { tool: "pen",  color: "#06B6D4", width: 0.0048, alpha: 0.95 },
+        "tape":      { tool: "tape", color: "#0B101C", width: 0,      alpha: 0.96 }
       };
 
       function getPdfProfileUid() {
@@ -12786,6 +14202,29 @@
           lines.push("- None asked yet");
         }
 
+        // Top 3 lowest-retention active chapters (fallback to top 3 overall if none active yet)
+        var retPool = CHAPTERS_DATA.filter(function (ch) {
+          var raw = state.chapters && state.chapters[ch.id];
+          var cs = getChapterState(ch);
+          var fRec = getFsrsRec(ch.id);
+          return Boolean(
+            cs.notes || cs.bridge || cs.cbtDone || cs.audit ||
+            cs.traps.length || getChapterRevisedMs(ch.id) > 0 ||
+            (raw && raw.cbt !== undefined && raw.cbt !== "") ||
+            fRec.lastActiveMs > 0 || fRec.lastPassiveMs > 0 || fRec.tapeForgot > 0
+          );
+        });
+        if (!retPool.length) retPool = CHAPTERS_DATA.slice();
+        var fadingTop3 = retPool.map(function (ch) {
+          return computeChapterRetention(ch);
+        }).sort(function (a, b) {
+          return a.pct - b.pct;
+        }).slice(0, 3).map(function (r) {
+          return r.chName.replace(/\s*★\s*/g, " ").trim() + " (" + r.pct + "%)";
+        });
+        lines.push("FADING_CHAPTERS: " + fadingTop3.join(", "));
+        lines.push("CBM_EV: " + computeAggregateCbmSyncLine());
+
         lines.push("[/SPRINT_OS_SYNC_v1]");
         return lines.join("\n");
       }
@@ -12847,15 +14286,71 @@
         if (pdfIdbPromise) return pdfIdbPromise;
         pdfIdbPromise = new Promise(function (resolve, reject) {
           if (!window.indexedDB) { reject(new Error("Device storage unavailable")); return; }
-          var req = window.indexedDB.open(PDF_IDB_NAME, 1);
+          var req = window.indexedDB.open(PDF_IDB_NAME, 2);
           req.onupgradeneeded = function () {
             var db = req.result;
             if (!db.objectStoreNames.contains(PDF_IDB_STORE)) db.createObjectStore(PDF_IDB_STORE);
+            if (!db.objectStoreNames.contains(PDF_TAPE_IDB_STORE)) db.createObjectStore(PDF_TAPE_IDB_STORE);
           };
           req.onsuccess = function () { resolve(req.result); };
           req.onerror = function () { reject(req.error || new Error("Storage error")); };
         });
         return pdfIdbPromise;
+      }
+
+      async function savePageTapesLocal(key, tapes) {
+        if (!key) return false;
+        try {
+          var db = await openPdfStorageDb();
+          return await new Promise(function (resolve) {
+            var tx = db.transaction(PDF_TAPE_IDB_STORE, "readwrite");
+            var store = tx.objectStore(PDF_TAPE_IDB_STORE);
+            if (Array.isArray(tapes) && tapes.length) store.put(tapes.slice(0, 60), key);
+            else store.delete(key);
+            tx.oncomplete = function () { resolve(true); };
+            tx.onerror = function () { resolve(false); };
+          });
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function getPageTapesLocal(key) {
+        if (!key) return [];
+        try {
+          var db = await openPdfStorageDb();
+          return await new Promise(function (resolve) {
+            var tx = db.transaction(PDF_TAPE_IDB_STORE, "readonly");
+            var req = tx.objectStore(PDF_TAPE_IDB_STORE).get(key);
+            req.onsuccess = function () { resolve(Array.isArray(req.result) ? req.result : []); };
+            req.onerror = function () { resolve([]); };
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function purgePdfTapesLocal(pdfId) {
+        if (!pdfId) return;
+        try {
+          var db = await openPdfStorageDb();
+          var prefix = pdfId + "_p";
+          await new Promise(function (resolve) {
+            var tx = db.transaction(PDF_TAPE_IDB_STORE, "readwrite");
+            var store = tx.objectStore(PDF_TAPE_IDB_STORE);
+            if (typeof store.openCursor === "function") {
+              var req = store.openCursor();
+              req.onsuccess = function () {
+                var cursor = req.result;
+                if (!cursor) return;
+                if (String(cursor.key || "").indexOf(prefix) === 0) cursor.delete();
+                cursor.continue();
+              };
+            }
+            tx.oncomplete = function () { resolve(true); };
+            tx.onerror = function () { resolve(false); };
+          });
+        } catch (e) {}
       }
 
       async function savePdfBlobLocal(key, arrayBuffer) {
@@ -13358,6 +14853,7 @@
         rec.accumMs = 0;
         rec.loggedMs = 0;
         rec.startedAtMs = rec.running ? Date.now() : 0;
+        recordFsrsPassiveNudge(chId, ms);
 
         var addedHrs = 0;
         if (addToToday) {
@@ -13454,6 +14950,21 @@
 
           redrawAnnotCanvas();
           refreshMarkQuickChip();
+          // Load Tape & Peek strips from IndexedDB for this pdfId + page
+          var tapeKeyNow = activePdfEntry.id + "_p" + activePdfPageNum;
+          getPageTapesLocal(tapeKeyNow).then(function (loaded) {
+            if (!activePdfEntry || (activePdfEntry.id + "_p" + activePdfPageNum) !== tapeKeyNow) return;
+            activePdfTapes = loaded;
+            activeTapePeekedIds = {};
+            activeTapeForgotTrapShown = {};
+            renderTapeLayer();
+          });
+
+          // Clear stale active Trap Q if page changed
+          if (activeTrapMcq && activeTrapMcq.pageKey !== tapeKeyNow) {
+            stopTrapMcqTimer();
+            activeTrapMcq = null;
+          }
 
           // Persist user's own last page & total pages strictly locally
           var st = ensureRevStore();
@@ -13527,6 +15038,59 @@
         return [bx, by];
       }
 
+      function baseRectToScreenPct(tape, rot) {
+        var p1 = baseNormToScreen(tape.x, tape.y, rot);
+        var p2 = baseNormToScreen(tape.x + tape.w, tape.y + tape.h, rot);
+        var left = Math.min(p1[0], p2[0]);
+        var top = Math.min(p1[1], p2[1]);
+        var width = Math.abs(p2[0] - p1[0]);
+        var height = Math.abs(p2[1] - p1[1]);
+        return { left: left * 100, top: top * 100, width: width * 100, height: height * 100 };
+      }
+
+      function syncTapeAllButton() {
+        var btn = document.getElementById("pdfTapeAllBtn");
+        if (!btn) return;
+        if (!activePdfTapes.length) {
+          btn.hidden = true;
+          return;
+        }
+        btn.hidden = false;
+        var anyPeeked = activePdfTapes.some(function (t) { return Boolean(activeTapePeekedIds[t.id]); });
+        btn.textContent = anyPeeked ? "Hide All" : "Show All";
+      }
+
+      function renderTapeLayer() {
+        var layer = document.getElementById("pdfTapeLayer");
+        if (!layer) return;
+        if (!activePdfTapes.length) {
+          layer.innerHTML = "";
+          syncTapeAllButton();
+          return;
+        }
+        layer.innerHTML = activePdfTapes.map(function (t) {
+          var rect = baseRectToScreenPct(t, activePdfRotation);
+          var peeked = Boolean(activeTapePeekedIds[t.id]);
+          var showTrap = Boolean(peeked && activeTapeForgotTrapShown[t.id]);
+          var actPosCls = rect.top + rect.height > 78 ? " above" : "";
+          var actionsHtml = peeked
+            ? ('<div class="rev-tape-actions' + actPosCls + '" data-tape-actions="' + escapeHtml(t.id) + '">' +
+                '<button type="button" class="rev-tape-act knew" data-tape-knew="' + escapeHtml(t.id) + '">✓ Knew</button>' +
+                '<button type="button" class="rev-tape-act forgot" data-tape-forgot="' + escapeHtml(t.id) + '">✕ Forgot</button>' +
+                (showTrap ? '<button type="button" class="rev-tape-act trap" data-tape-trap="' + escapeHtml(t.id) + '">Save Trap</button>' : "") +
+              "</div>")
+            : "";
+          return (
+            '<div class="rev-tape-strip' + (peeked ? " is-peeked" : "") + '" data-tape-id="' + escapeHtml(t.id) + '" ' +
+              'style="left:' + rect.left.toFixed(2) + '%;top:' + rect.top.toFixed(2) + '%;width:' + rect.width.toFixed(2) + '%;height:' + rect.height.toFixed(2) + '%;">' +
+              '<span class="rev-tape-strip-lbl">Tap</span>' +
+              actionsHtml +
+            "</div>"
+          );
+        }).join("");
+        syncTapeAllButton();
+      }
+
       function drawSingleStroke(ctx, s, w, h, rot) {
         if (!s || !Array.isArray(s.pts) || !s.pts.length) return;
         ctx.save();
@@ -13567,9 +15131,16 @@
       }
 
       function refreshMarkQuickChip() {
+        var hasMarks = getPageStrokes().length > 0;
         var chip = document.getElementById("pdfAiMarkChip");
-        if (!chip) return;
-        chip.hidden = getPageStrokes().length === 0;
+        if (chip) chip.hidden = !hasMarks;
+        var trapChip = document.getElementById("pdfAiTrapQChip");
+        if (trapChip) trapChip.classList.toggle("has-marks", hasMarks);
+      }
+
+      function hideTapeDraftEl() {
+        var td = document.getElementById("pdfTapeDraft");
+        if (td) td.hidden = true;
       }
 
       function setDrawMode(onFlag) {
@@ -13585,8 +15156,11 @@
         if (ac) ac.classList.toggle("is-drawing", activePdfDrawOn);
         if (!activePdfDrawOn) {
           if (pdfDrawRafId) { cancelAnimationFrame(pdfDrawRafId); pdfDrawRafId = null; pdfPendingSegs.length = 0; }
+          if (pdfTapeRafId) { cancelAnimationFrame(pdfTapeRafId); pdfTapeRafId = null; }
           activeStrokeDraft = null;
+          activeTapeDraft = null;
           activePointerId = null;
+          hideTapeDraftEl();
         }
         if (window.__revReaderChrome) window.__revReaderChrome.sync();
       }
@@ -13602,8 +15176,30 @@
       }
 
       function undoLastStroke() {
+        if (activePdfDrawTool === "tape" && activePdfTapes.length) {
+          var popped = activePdfTapes.pop();
+          if (popped) {
+            delete activeTapePeekedIds[popped.id];
+            delete activeTapeForgotTrapShown[popped.id];
+          }
+          savePageTapesLocal(getStrokeKey(), activePdfTapes);
+          renderTapeLayer();
+          feedback("stepDown");
+          return;
+        }
         var list = getPageStrokes().slice();
-        if (!list.length) { showToast("No marks to undo", "warn"); return; }
+        if (!list.length) {
+          if (activePdfTapes.length) {
+            var p2 = activePdfTapes.pop();
+            if (p2) { delete activeTapePeekedIds[p2.id]; delete activeTapeForgotTrapShown[p2.id]; }
+            savePageTapesLocal(getStrokeKey(), activePdfTapes);
+            renderTapeLayer();
+            feedback("stepDown");
+            return;
+          }
+          showToast("No marks to undo", "warn");
+          return;
+        }
         list.pop();
         savePageStrokes(list);
         redrawAnnotCanvas();
@@ -13611,6 +15207,17 @@
       }
 
       function clearPageStrokes() {
+        if (activePdfDrawTool === "tape") {
+          if (!activePdfTapes.length) return;
+          activePdfTapes = [];
+          activeTapePeekedIds = {};
+          activeTapeForgotTrapShown = {};
+          savePageTapesLocal(getStrokeKey(), []);
+          renderTapeLayer();
+          feedback("stepDown");
+          showToast("Page tape strips cleared");
+          return;
+        }
         var list = getPageStrokes();
         if (!list.length) return;
         savePageStrokes([]);
@@ -13756,6 +15363,15 @@
         pauseActivePdfTimer();
         stopPdfTimerLoop();
         stopAllAssistantSpeech();
+        stopTrapMcqTimer();
+        activeTrapMcq = null;
+        activePdfTapes = [];
+        activeTapePeekedIds = {};
+        activeTapeForgotTrapShown = {};
+        var tl = document.getElementById("pdfTapeLayer");
+        if (tl) tl.innerHTML = "";
+        syncTapeAllButton();
+        hideTapeDraftEl();
         if (pdfChromeTimer) { clearTimeout(pdfChromeTimer); pdfChromeTimer = null; }
         pdfChromeVisible = false;
         pdfChromeInteracting = false;
@@ -14052,6 +15668,229 @@
         refreshAiSetupBanner();
       }
 
+      function stopTrapMcqTimer() {
+        if (trapMcqTimerId) {
+          clearInterval(trapMcqTimerId);
+          trapMcqTimerId = null;
+        }
+      }
+
+      function updateTrapTimerDOM() {
+        if (!activeTrapMcq) return;
+        var el = document.getElementById("pdfTrapTimerBadge");
+        if (!el) return;
+        var sec = Math.max(0, activeTrapMcq.remainingSec);
+        el.textContent = sec + "s";
+        el.classList.toggle("warn", sec <= 15 && sec > 5);
+        el.classList.toggle("crit", sec <= 5);
+      }
+
+      function startTrapMcqTimer() {
+        stopTrapMcqTimer();
+        if (!activeTrapMcq || activeTrapMcq.answered) return;
+        trapMcqTimerId = setInterval(function () {
+          if (!activeTrapMcq || activeTrapMcq.answered) { stopTrapMcqTimer(); return; }
+          activeTrapMcq.remainingSec = Math.max(0, activeTrapMcq.remainingSec - 1);
+          updateTrapTimerDOM();
+          if (activeTrapMcq.remainingSec <= 0) {
+            answerTrapMcq(-1, true);
+          }
+        }, 1000);
+      }
+
+      function buildTrapMcqCardHtml() {
+        var t = activeTrapMcq;
+        if (!t) return "";
+        if (t.loading) {
+          return (
+            '<div class="rev-trap-card" id="pdfTrapCard">' +
+              '<div class="rev-trap-head"><span class="rev-trap-badge">Trap Q</span><span class="rev-mini-spin"></span></div>' +
+              '<div style="font-size:12px;color:#CBD5E1;">Crafting a JEE Main trap question from this page…</div>' +
+            "</div>"
+          );
+        }
+        if (t.error) {
+          return (
+            '<div class="rev-trap-card" id="pdfTrapCard" style="border-color:rgba(248,113,113,0.5);">' +
+              '<div class="rev-trap-head"><span class="rev-trap-badge" style="color:#FDA4AF;">Trap Q</span></div>' +
+              '<div style="font-size:12px;color:#FECACA;">' + escapeHtml(t.error) + "</div>" +
+              '<div><button type="button" class="rev-speak-btn" data-trap-retry="1">↻ Retry</button></div>' +
+            "</div>"
+          );
+        }
+        var letters = ["A", "B", "C", "D"];
+        var timerSec = Math.max(0, t.remainingSec);
+        var timerCls = "rev-trap-timer" + (timerSec <= 5 ? " crit" : (timerSec <= 15 ? " warn" : ""));
+        var optsHtml = (t.options || []).map(function (opt, idx) {
+          var cls = "rev-trap-opt";
+          if (t.answered) {
+            if (idx === t.correctIndex) cls += " is-correct";
+            else if (idx === t.pickedIndex) cls += " is-wrong";
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-trap-opt="' + idx + '"' + (t.answered ? " disabled" : "") + ">" +
+              '<span class="rev-trap-opt-k">' + letters[idx] + "</span>" +
+              "<span>" + formatSafeAiText(opt) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+
+        var cbmHtml = !t.answered
+          ? ('<div class="cbm-bar" role="group" aria-label="Answer certainty">' +
+              '<span class="cbm-label">Sure?</span>' +
+              CBM_BANDS.map(function (m) {
+                var act = t.certainty === m.key;
+                return '<button type="button" class="cbm-pill band-' + m.key + (act ? " active" : "") + '" data-trap-cbm="' + m.key + '" aria-pressed="' + String(act) + '">' + m.label + "</button>";
+              }).join("") +
+            "</div>")
+          : "";
+
+        var verdictHtml = "";
+        if (t.answered) {
+          var isOk = t.pickedIndex === t.correctIndex;
+          var headTxt = t.timedOut ? "Time up!" : (isOk ? "Correct! (+4)" : "Wrong! (−1)");
+          var headCol = isOk ? "#6EE7B7" : "#FDA4AF";
+          var badgeHtml = t.savedToTraps ? '<span class="rev-saved-trap-badge">Saved to Traps</span>' : "";
+          verdictHtml =
+            '<div class="rev-trap-verdict">' +
+              '<div style="margin-bottom:4px;"><strong style="color:' + headCol + ';">' + headTxt + "</strong> · Ans " + letters[t.correctIndex] + badgeHtml + "</div>" +
+              '<div>' + formatSafeAiText(t.explanationHinglish) + "</div>" +
+              '<div style="font-size:10.5px;color:#94A3B8;margin-top:4px;">Trap: ' + escapeHtml(t.trapTag) + "</div>" +
+            "</div>";
+        }
+
+        return (
+          '<div class="rev-trap-card" id="pdfTrapCard">' +
+            '<div class="rev-trap-head">' +
+              '<span class="rev-trap-badge">Trap Q · JEE Main</span>' +
+              '<span class="' + timerCls + '" id="pdfTrapTimerBadge" aria-live="off">' + (t.answered ? (t.timedOut ? "0s" : "Done") : (timerSec + "s")) + "</span>" +
+            "</div>" +
+            '<div class="rev-trap-q">' + formatSafeAiText(t.question) + "</div>" +
+            cbmHtml +
+            '<div class="rev-trap-opts">' + optsHtml + "</div>" +
+            verdictHtml +
+          "</div>"
+        );
+      }
+
+      function answerTrapMcq(idx, timedOut) {
+        if (!activeTrapMcq || activeTrapMcq.answered || activeTrapMcq.loading || activeTrapMcq.error) return;
+        stopTrapMcqTimer();
+        activeTrapMcq.answered = true;
+        activeTrapMcq.timedOut = Boolean(timedOut);
+        activeTrapMcq.pickedIndex = timedOut ? -1 : idx;
+        var isCorrect = !timedOut && idx === activeTrapMcq.correctIndex;
+        var chId = activeTrapMcq.chapterId || (activePdfEntry && activePdfEntry.chapter) || "general";
+
+        if (isCorrect) {
+          recordFsrsActiveEvent(chId, "good");
+          feedback("pos");
+        } else {
+          if (chId && chId !== "general") {
+            var added = appendUniqueTrapToChapter(chId, activeTrapMcq.trapTag);
+            activeTrapMcq.savedToTraps = Boolean(added || true);
+            recordFsrsActiveEvent(chId, "again");
+          }
+          if (activeTrapMcq.certainty === "sure") {
+            var ltrs = ["A", "B", "C", "D"];
+            enqueueHyperItem({
+              id: "trap_" + activeTrapMcq.id,
+              source: "Trap Q",
+              title: activeTrapMcq.trapTag,
+              qText: activeTrapMcq.question,
+              ans: ltrs[activeTrapMcq.correctIndex] + ") " + (activeTrapMcq.options[activeTrapMcq.correctIndex] || ""),
+              chapterId: chId
+            });
+          }
+          feedback("neg");
+        }
+
+        if (activeTrapMcq.certainty) {
+          var singleSum = computeCbmSummary([{ certainty: activeTrapMcq.certainty, correct: isCorrect }], 1);
+          recordCbmTestLog("trap_" + activeTrapMcq.id, "Trap Q", activeTrapMcq.trapTag, singleSum);
+        }
+        renderChaptersTab();
+        renderAiThread();
+      }
+
+      async function requestTrapMcq() {
+        if (!activePdfEntry || pdfAiBusy) return;
+        stopTrapMcqTimer();
+        var panel = document.getElementById("pdfAiPanel");
+        if (panel && !panel.classList.contains("open")) {
+          var btn = document.getElementById("pdfAiToggleBtn");
+          panel.classList.add("open");
+          if ("inert" in panel) panel.inert = false;
+          if (btn) btn.setAttribute("aria-expanded", "true");
+          if (window.__revReaderChrome) window.__revReaderChrome.sync();
+        }
+        var pageKey = activePdfEntry.id + "_p" + activePdfPageNum;
+        activeTrapMcq = { id: Date.now().toString(36), pageKey: pageKey, chapterId: activePdfEntry.chapter || "general", loading: true, error: "" };
+        pdfAiBusy = true;
+        renderAiThread();
+
+        var headers = { "Content-Type": "application/json" };
+        var localKey = getLocalAiKey();
+        if (localKey) headers["X-Gemini-Key"] = localKey;
+
+        try {
+          var payload = {
+            mode: "trap_mcq",
+            message: "Generate one tricky JEE Main 2025-2027 single-correct trap MCQ from this page.",
+            // captureCurrentPageJpeg ONLY draws pdfReaderCanvas + pdfAnnotCanvas (excludes Tape strips!)
+            imageBase64: captureCurrentPageJpeg(),
+            hasUserAnnotations: getPageStrokes().length > 0,
+            pageText: activePdfPageTextCache[activePdfPageNum] || "",
+            pageNum: activePdfPageNum,
+            totalPages: activePdfTotalPages,
+            chapter: activePdfEntry.chapterLabel
+          };
+          var resp = await fetch("./api/revision-ai", {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(payload)
+          });
+          var data = {};
+          try { data = await resp.json(); } catch (e) {}
+          if (!resp.ok || !data.ok || !data.mcq) {
+            if (data && data.reason === "no_key") {
+              pdfServerKeyConfigured = false;
+              refreshAiSetupBanner();
+            }
+            var errMsg = (data && data.error === "bad_ai_format")
+              ? "Question format glitch — tap Retry."
+              : ((data && data.error) || "Could not create Trap Q. Check key/connection.");
+            activeTrapMcq = { id: Date.now().toString(36), pageKey: pageKey, chapterId: activePdfEntry.chapter || "general", loading: false, error: errMsg };
+            return;
+          }
+          var m = data.mcq;
+          activeTrapMcq = {
+            id: Date.now().toString(36),
+            pageKey: pageKey,
+            chapterId: activePdfEntry.chapter || "general",
+            loading: false,
+            error: "",
+            question: sanitizeMathPlainText(m.question),
+            options: (m.options || []).map(sanitizeMathPlainText),
+            correctIndex: m.correctIndex,
+            trapTag: String(m.trapTag || "Exam Trap").trim().slice(0, 48),
+            explanationHinglish: sanitizeMathPlainText(m.explanationHinglish),
+            certainty: "",
+            answered: false,
+            timedOut: false,
+            pickedIndex: -1,
+            remainingSec: 60,
+            savedToTraps: false
+          };
+          startTrapMcqTimer();
+        } catch (err) {
+          activeTrapMcq = { id: Date.now().toString(36), pageKey: pageKey, chapterId: activePdfEntry.chapter || "general", loading: false, error: "Internet unavailable — Trap Q needs a live connection." };
+        } finally {
+          pdfAiBusy = false;
+          renderAiThread();
+        }
+      }
+
       function renderAiThread() {
         var box = document.getElementById("pdfAiMessages");
         if (!box) return;
@@ -14065,6 +15904,9 @@
             : "";
           return '<div class="rev-ai-msg ' + cls + '">' + formatSafeAiText(m.text) + speakBtn + "</div>";
         }).join("");
+        if (activeTrapMcq && activePdfEntry && activeTrapMcq.pageKey === (activePdfEntry.id + "_p" + activePdfPageNum)) {
+          html += buildTrapMcqCardHtml();
+        }
         box.innerHTML = html;
         box.scrollTop = box.scrollHeight;
       }
@@ -14309,6 +16151,7 @@
           Object.keys(st.strokesByPdfPage || {}).forEach(function (k) {
             if (k.indexOf(prefix) === 0) delete st.strokesByPdfPage[k];
           });
+          purgePdfTapesLocal(pdfId);
         }
 
         on("pdfStudioGrid", "click", function (e) {
@@ -14472,6 +16315,7 @@
 
           scrollerEl.addEventListener("pointerdown", function (ev) {
             if (activePdfDrawOn) return;
+            if (ev.target && ev.target.closest && ev.target.closest(".rev-tape-strip, .rev-tape-actions")) return;
             stagePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
             if (stagePointers.size === 1) {
               stageHadMulti = false;
@@ -14498,6 +16342,7 @@
             var activeCountBefore = stagePointers.size;
             stagePointers.delete(ev.pointerId);
             if (!wasTracked || ev.type === "pointercancel") return;
+            if (ev.target && ev.target.closest && ev.target.closest(".rev-tape-strip, .rev-tape-actions")) return;
             var aiPanelEl = document.getElementById("pdfAiPanel");
             var aiOpen = Boolean(aiPanelEl && aiPanelEl.classList.contains("open"));
             if (stagePointers.size === 0) {
@@ -14639,8 +16484,110 @@
         on("pdfAnnotUndoBtn", "click", undoLastStroke);
         on("pdfAnnotClearBtn", "click", clearPageStrokes);
 
-        // Zero-Jank Incremental rAF Pointer Drawing (never re-renders full history on pointermove)
+        on("pdfTapeAllBtn", "click", function () {
+          if (!activePdfTapes.length) return;
+          var anyPeeked = activePdfTapes.some(function (t) { return Boolean(activeTapePeekedIds[t.id]); });
+          activeTapePeekedIds = {};
+          if (!anyPeeked) {
+            activePdfTapes.forEach(function (t) { activeTapePeekedIds[t.id] = true; });
+          } else {
+            activeTapeForgotTrapShown = {};
+          }
+          renderTapeLayer();
+          scheduleChromeHide(4000);
+          feedback("tap");
+        });
+
+        var tapeLayerEl = document.getElementById("pdfTapeLayer");
+        if (tapeLayerEl) {
+          var tapeTapDown = null;
+          tapeLayerEl.addEventListener("pointerdown", function (ev) {
+            if (activePdfDrawOn) return;
+            var strip = ev.target && ev.target.closest ? ev.target.closest(".rev-tape-strip") : null;
+            if (!strip) return;
+            if (ev.target.closest(".rev-tape-actions")) {
+              ev.stopPropagation();
+              return;
+            }
+            ev.stopPropagation();
+            tapeTapDown = { id: strip.getAttribute("data-tape-id"), x: ev.clientX, y: ev.clientY, pointerId: ev.pointerId };
+          });
+          tapeLayerEl.addEventListener("pointerup", function (ev) {
+            if (!tapeTapDown || ev.pointerId !== tapeTapDown.pointerId) return;
+            var start = tapeTapDown;
+            tapeTapDown = null;
+            ev.stopPropagation();
+            if (activePdfDrawOn) return;
+            if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) >= 8) return;
+            var tid = start.id;
+            if (!tid) return;
+            activeTapePeekedIds[tid] = !activeTapePeekedIds[tid];
+            if (!activeTapePeekedIds[tid]) delete activeTapeForgotTrapShown[tid];
+            renderTapeLayer();
+            feedback("tap");
+          });
+          tapeLayerEl.addEventListener("pointercancel", function () { tapeTapDown = null; });
+          tapeLayerEl.addEventListener("click", function (ev) {
+            var actBtn = ev.target && ev.target.closest ? ev.target.closest("[data-tape-knew], [data-tape-forgot], [data-tape-trap]") : null;
+            if (!actBtn) {
+              if (ev.target && ev.target.closest && ev.target.closest(".rev-tape-strip")) ev.stopPropagation();
+              return;
+            }
+            ev.stopPropagation();
+            var chId = (activePdfEntry && activePdfEntry.chapter) || "general";
+            var knewId = actBtn.getAttribute("data-tape-knew");
+            if (knewId) {
+              var kt = activePdfTapes.find(function (t) { return t.id === knewId; });
+              if (kt) {
+                kt.knew = (Number(kt.knew) || 0) + 1;
+                kt.updatedAt = Date.now();
+                savePageTapesLocal(getStrokeKey(), activePdfTapes);
+              }
+              recordFsrsActiveEvent(chId, "good", { tapeKnew: true });
+              delete activeTapePeekedIds[knewId];
+              delete activeTapeForgotTrapShown[knewId];
+              renderTapeLayer();
+              renderChaptersTab();
+              feedback("pos");
+              showToast("Recall logged");
+              return;
+            }
+            var forgotId = actBtn.getAttribute("data-tape-forgot");
+            if (forgotId) {
+              var ft = activePdfTapes.find(function (t) { return t.id === forgotId; });
+              if (ft) {
+                ft.forgot = (Number(ft.forgot) || 0) + 1;
+                ft.updatedAt = Date.now();
+                savePageTapesLocal(getStrokeKey(), activePdfTapes);
+              }
+              recordFsrsActiveEvent(chId, "again", { tapeForgot: true });
+              activeTapeForgotTrapShown[forgotId] = true;
+              renderTapeLayer();
+              renderChaptersTab();
+              feedback("neg");
+              showToast("Marked for review", "warn");
+              return;
+            }
+            var trapId = actBtn.getAttribute("data-tape-trap");
+            if (trapId) {
+              var lbl = (activePdfEntry ? activePdfEntry.chapterLabel.replace(/\s*★\s*/g, " ").trim().slice(0, 14) : "PDF") + " p." + activePdfPageNum + " Tape";
+              if (chId && chId !== "general") {
+                appendUniqueTrapToChapter(chId, lbl);
+                renderChaptersTab();
+                delete activeTapeForgotTrapShown[trapId];
+                renderTapeLayer();
+                feedback("done");
+                showToast("Saved to Traps");
+              } else {
+                showToast("Link PDF to a chapter for Traps", "warn");
+              }
+            }
+          });
+        }
+
+        // Zero-Jank Incremental rAF Pointer Drawing + Tape Rect Preview
         var annotCanvas = document.getElementById("pdfAnnotCanvas");
+        var tapeDraftEl = document.getElementById("pdfTapeDraft");
         if (annotCanvas) {
           var pointFromEvent = function (ev) {
             var rect = annotCanvas.getBoundingClientRect();
@@ -14649,6 +16596,20 @@
             var sx = Math.max(0, Math.min(1, (ev.clientX - rect.left) / w));
             var sy = Math.max(0, Math.min(1, (ev.clientY - rect.top) / h));
             return screenToBaseNorm(sx, sy, activePdfRotation);
+          };
+
+          var flushTapeDraftRaf = function () {
+            pdfTapeRafId = null;
+            if (!activeTapeDraft || !tapeDraftEl) return;
+            var x0 = Math.min(activeTapeDraft.sx0, activeTapeDraft.sx1);
+            var y0 = Math.min(activeTapeDraft.sy0, activeTapeDraft.sy1);
+            var w = Math.abs(activeTapeDraft.sx1 - activeTapeDraft.sx0);
+            var h = Math.abs(activeTapeDraft.sy1 - activeTapeDraft.sy0);
+            tapeDraftEl.hidden = false;
+            tapeDraftEl.style.left = (x0 * 100).toFixed(2) + "%";
+            tapeDraftEl.style.top = (y0 * 100).toFixed(2) + "%";
+            tapeDraftEl.style.width = (w * 100).toFixed(2) + "%";
+            tapeDraftEl.style.height = (h * 100).toFixed(2) + "%";
           };
 
           var flushPendingDrawSegments = function () {
@@ -14684,6 +16645,14 @@
             ev.preventDefault();
             try { annotCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
             activePointerId = ev.pointerId;
+            if (activePdfDrawTool === "tape") {
+              var rc = annotCanvas.getBoundingClientRect();
+              var sx = Math.max(0, Math.min(1, (ev.clientX - rc.left) / Math.max(1, rc.width)));
+              var sy = Math.max(0, Math.min(1, (ev.clientY - rc.top) / Math.max(1, rc.height)));
+              activeTapeDraft = { sx0: sx, sy0: sy, sx1: sx, sy1: sy };
+              if (!pdfTapeRafId) pdfTapeRafId = requestAnimationFrame(flushTapeDraftRaf);
+              return;
+            }
             var spec = PDF_DRAW_TOOLS[activePdfDrawTool] || PDF_DRAW_TOOLS["pen-red"];
             var pt = pointFromEvent(ev);
             activeStrokeDraft = {
@@ -14697,7 +16666,16 @@
             if (!pdfDrawRafId) pdfDrawRafId = requestAnimationFrame(flushPendingDrawSegments);
           });
           annotCanvas.addEventListener("pointermove", function (ev) {
-            if (!activePdfDrawOn || ev.pointerId !== activePointerId || !activeStrokeDraft) return;
+            if (!activePdfDrawOn || ev.pointerId !== activePointerId) return;
+            if (activeTapeDraft) {
+              ev.preventDefault();
+              var rc = annotCanvas.getBoundingClientRect();
+              activeTapeDraft.sx1 = Math.max(0, Math.min(1, (ev.clientX - rc.left) / Math.max(1, rc.width)));
+              activeTapeDraft.sy1 = Math.max(0, Math.min(1, (ev.clientY - rc.top) / Math.max(1, rc.height)));
+              if (!pdfTapeRafId) pdfTapeRafId = requestAnimationFrame(flushTapeDraftRaf);
+              return;
+            }
+            if (!activeStrokeDraft) return;
             ev.preventDefault();
             var pt = pointFromEvent(ev);
             var pts = activeStrokeDraft.pts;
@@ -14713,6 +16691,36 @@
           var finishPointerStroke = function (ev) {
             if (ev.pointerId !== activePointerId) return;
             try { annotCanvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+            if (activeTapeDraft) {
+              if (pdfTapeRafId) { cancelAnimationFrame(pdfTapeRafId); pdfTapeRafId = null; }
+              var td = activeTapeDraft;
+              activeTapeDraft = null;
+              activePointerId = null;
+              hideTapeDraftEl();
+              var b0 = screenToBaseNorm(td.sx0, td.sy0, activePdfRotation);
+              var b1 = screenToBaseNorm(td.sx1, td.sy1, activePdfRotation);
+              var bx = Math.min(b0[0], b1[0]);
+              var by = Math.min(b0[1], b1[1]);
+              var bw = Math.abs(b1[0] - b0[0]);
+              var bh = Math.abs(b1[1] - b0[1]);
+              if (bw >= 0.025 && bh >= 0.014) {
+                var tapeObj = {
+                  id: "tp_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                  x: Math.round(bx * 10000) / 10000,
+                  y: Math.round(by * 10000) / 10000,
+                  w: Math.round(bw * 10000) / 10000,
+                  h: Math.round(bh * 10000) / 10000,
+                  knew: 0,
+                  forgot: 0,
+                  updatedAt: Date.now()
+                };
+                activePdfTapes.push(tapeObj);
+                savePageTapesLocal(getStrokeKey(), activePdfTapes);
+                renderTapeLayer();
+                feedback("done");
+              }
+              return;
+            }
             if (pdfDrawRafId) { cancelAnimationFrame(pdfDrawRafId); flushPendingDrawSegments(); }
             var finished = activeStrokeDraft;
             activeStrokeDraft = null;
@@ -14766,10 +16774,16 @@
         });
         on("pdfAiClearBtn", "click", function () {
           stopAllAssistantSpeech();
+          stopTrapMcqTimer();
+          activeTrapMcq = null;
           saveAiThread([]);
           renderAiThread();
           feedback("stepDown");
           showToast("Chat cleared for this page");
+        });
+        on("pdfAiTrapQChip", "click", function () {
+          feedback("tap");
+          requestTrapMcq();
         });
         on("pdfAiQuickChips", "click", function (e) {
           var chip = e.target.closest("[data-ai-chip]");
@@ -14798,6 +16812,25 @@
           el.style.height = Math.min(92, Math.max(40, el.scrollHeight)) + "px";
         });
         on("pdfAiMessages", "click", function (e) {
+          var retryBtn = e.target.closest("[data-trap-retry]");
+          if (retryBtn) {
+            feedback("tap");
+            requestTrapMcq();
+            return;
+          }
+          var cbmBtn = e.target.closest("[data-trap-cbm]");
+          if (cbmBtn && activeTrapMcq && !activeTrapMcq.answered) {
+            var val = cbmBtn.getAttribute("data-trap-cbm");
+            activeTrapMcq.certainty = (activeTrapMcq.certainty === val) ? "" : val;
+            feedback("tap");
+            renderAiThread();
+            return;
+          }
+          var optBtn = e.target.closest("[data-trap-opt]");
+          if (optBtn) {
+            answerTrapMcq(parseInt(optBtn.getAttribute("data-trap-opt"), 10), false);
+            return;
+          }
           var sb = e.target.closest("[data-ai-speak]");
           if (!sb) return;
           var idx = parseInt(sb.getAttribute("data-ai-speak"), 10);

@@ -182,6 +182,61 @@ function buildRevisionSystemPrompt(hasUserAnnotations) {
   return lines.join("\n");
 }
 
+function buildTrapMcqSystemPrompt(hasUserAnnotations) {
+  const lines = [
+    "You are a JEE Main 2025-2027 question designer creating ONE tricky single-correct exam-trap MCQ from a student's PDF revision page.",
+    "STRICT DIFFICULTY & TARGETING:",
+    "- Create exactly ONE JEE Main 2025-2027 difficulty single-correct MCQ (4 plausible options, 1 unambiguously correct).",
+    "- Design distractors around realistic negative-marking traps (unit mismatch nm vs Å, sign flip, missing factor of 2, wrong boundary condition, or misread NOT).",
+    hasUserAnnotations
+      ? "- PRIORITY: The student circled, underlined, or highlighted an area in red, yellow, or cyan. Target THAT exact marked line or formula FIRST."
+      : "- Target the highest-trap formula, exception, or condition visibly present on this page.",
+    "STRICT NO-LATEX RULE (CRITICAL):",
+    "- NEVER use $, $$, \\frac, \\lambda, \\phi, \\ge, \\le, \\text{}, \\times, \\sqrt, \\cdot, \\vec, or ANY LaTeX backslash syntax.",
+    "- Write ALL math ONLY in clean plain Unicode: E = 1240 / λ (nm), E ≥ φ, V₀, ×, ², ³, 10⁻¹⁹, √2, Δx, →.",
+    "STRICT JSON OUTPUT ONLY:",
+    "Return ONLY valid JSON with these exact keys:",
+    '{ "question": "...", "options": ["...", "...", "...", "..."], "correctIndex": 0, "trapTag": "short 2-4 word trap label", "explanationHinglish": "2-3 short lines in simple Romanized Hinglish" }',
+    "- correctIndex must be an integer 0, 1, 2, or 3.",
+    "- options must have exactly 4 non-empty strings (do not prefix with A/B/C/D).",
+    "- trapTag must be 2 to 4 concise words.",
+    "- explanationHinglish must be 2-3 short, friendly, calm lines with zero slang."
+  ];
+  return lines.join("\n");
+}
+
+function parseStrictTrapMcq(rawReply) {
+  let cleaned = String(rawReply || "").trim();
+  cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  let obj;
+  try {
+    obj = JSON.parse(cleaned);
+  } catch (e) {
+    return null;
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+  const question = typeof obj.question === "string" ? obj.question.trim() : "";
+  if (!question) return null;
+  if (!Array.isArray(obj.options) || obj.options.length !== 4) return null;
+  const options = [];
+  for (let i = 0; i < 4; i++) {
+    if (typeof obj.options[i] !== "string" || !obj.options[i].trim()) return null;
+    options.push(obj.options[i].trim().slice(0, 320));
+  }
+  if (!Number.isInteger(obj.correctIndex) || obj.correctIndex < 0 || obj.correctIndex > 3) return null;
+  const trapTag = typeof obj.trapTag === "string" ? obj.trapTag.replace(/\s+/g, " ").trim().slice(0, 48) : "";
+  if (!trapTag) return null;
+  const explanationHinglish = typeof obj.explanationHinglish === "string" ? obj.explanationHinglish.trim().slice(0, 900) : "";
+  if (!explanationHinglish) return null;
+  return {
+    question: question.slice(0, 900),
+    options,
+    correctIndex: obj.correctIndex,
+    trapTag,
+    explanationHinglish
+  };
+}
+
 function cleanTextForSpeech(raw) {
   let s = String(raw || "");
   s = s.replace(/\$\$/g, " ").replace(/\$/g, " ");
@@ -282,16 +337,6 @@ async function handleRevisionAi(req, res) {
     return;
   }
 
-  const apiKey = resolveApiKey(req);
-  if (!apiKey) {
-    sendJson(res, 503, {
-      ok: false,
-      reason: "no_key",
-      error: "AI Helper Key missing. Add one in Settings > AI Helper Key."
-    });
-    return;
-  }
-
   let body;
   try {
     body = await readJsonBody(req, MAX_AI_BODY_BYTES);
@@ -304,7 +349,27 @@ async function handleRevisionAi(req, res) {
     return;
   }
 
-  const message = String(body && body.message || "").trim().slice(0, 1200);
+  const rawMode = (body && body.mode !== undefined && body.mode !== null) ? String(body.mode).trim() : "";
+  if (rawMode && rawMode !== "explain" && rawMode !== "trap_mcq") {
+    sendJson(res, 400, { ok: false, reason: "bad_mode", error: "Unsupported AI mode." });
+    return;
+  }
+  const isTrapMcq = rawMode === "trap_mcq";
+
+  const apiKey = resolveApiKey(req);
+  if (!apiKey) {
+    sendJson(res, 503, {
+      ok: false,
+      reason: "no_key",
+      error: "AI Helper Key missing. Add one in Settings > AI Helper Key."
+    });
+    return;
+  }
+
+  const rawMessage = String(body && body.message || "").trim().slice(0, 1200);
+  const message = isTrapMcq
+    ? (rawMessage || "Generate one tricky JEE Main 2025-2027 single-correct trap MCQ from this page.")
+    : rawMessage;
   if (!message) {
     sendJson(res, 400, { ok: false, reason: "empty_message", error: "Type or speak a doubt first." });
     return;
@@ -317,7 +382,7 @@ async function handleRevisionAi(req, res) {
   const hasUserAnnotations = Boolean(body && body.hasUserAnnotations);
 
   let contextNote = "";
-  if (body && body.contextJson && typeof body.contextJson === "object") {
+  if (!isTrapMcq && body && body.contextJson && typeof body.contextJson === "object") {
     try {
       const serialized = JSON.stringify(body.contextJson);
       if (Buffer.byteLength(serialized, "utf8") <= MAX_CONTEXT_BYTES) {
@@ -335,11 +400,13 @@ async function handleRevisionAi(req, res) {
   }
 
   const contents = [];
-  const rawHistory = Array.isArray(body && body.history) ? body.history.slice(-4) : [];
-  for (const turn of rawHistory) {
-    if (!turn || (turn.role !== "user" && turn.role !== "model")) continue;
-    const t = String(turn.text || "").trim().slice(0, 1200);
-    if (t) contents.push({ role: turn.role, parts: [{ text: t }] });
+  if (!isTrapMcq) {
+    const rawHistory = Array.isArray(body && body.history) ? body.history.slice(-4) : [];
+    for (const turn of rawHistory) {
+      if (!turn || (turn.role !== "user" && turn.role !== "model")) continue;
+      const t = String(turn.text || "").trim().slice(0, 1200);
+      if (t) contents.push({ role: turn.role, parts: [{ text: t }] });
+    }
   }
 
   const userParts = [];
@@ -355,10 +422,14 @@ async function handleRevisionAi(req, res) {
     `Chapter: ${chapter}`,
     `Current PDF Page: ${pageNum} / ${totalPages}`
   ];
-  if (hasUserAnnotations) metaLines.push("Student drew pencil/highlighter marks on this page snapshot — inspect and explain the marked part FIRST.");
+  if (hasUserAnnotations) {
+    metaLines.push(isTrapMcq
+      ? "Student circled/underlined/highlighted an area on this page snapshot — build the trap MCQ on THAT exact marked line/formula FIRST."
+      : "Student drew pencil/highlighter marks on this page snapshot — inspect and explain the marked part FIRST.");
+  }
   if (contextNote) metaLines.push(`Student Sprint OS context (private): ${contextNote}`);
   if (pageText) metaLines.push(`Extracted page text (secondary reference):\n${pageText}`);
-  metaLines.push(`Student question: ${message}`);
+  metaLines.push(isTrapMcq ? `Task: ${message}` : `Student question: ${message}`);
   userParts.push({ text: metaLines.join("\n\n") });
   contents.push({ role: "user", parts: userParts });
 
@@ -366,6 +437,10 @@ async function handleRevisionAi(req, res) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 25000);
+
+  const generationConfig = isTrapMcq
+    ? { temperature: 0.35, maxOutputTokens: 650, responseMimeType: "application/json" }
+    : { temperature: 0.35, maxOutputTokens: 700 };
 
   try {
     const upstream = await fetch(endpoint, {
@@ -376,13 +451,10 @@ async function handleRevisionAi(req, res) {
       },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: buildRevisionSystemPrompt(hasUserAnnotations) }]
+          parts: [{ text: isTrapMcq ? buildTrapMcqSystemPrompt(hasUserAnnotations) : buildRevisionSystemPrompt(hasUserAnnotations) }]
         },
         contents,
-        generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 700
-        }
+        generationConfig
       }),
       signal: controller.signal
     });
@@ -410,7 +482,20 @@ async function handleRevisionAi(req, res) {
       : [];
     const reply = parts.map((p) => (p && typeof p.text === "string" ? p.text : "")).join("").trim();
     if (!reply) {
-      sendJson(res, 502, { ok: false, reason: "empty_reply", error: "AI returned an empty answer. Try rephrasing." });
+      sendJson(res, 502, {
+        ok: false,
+        reason: isTrapMcq ? "bad_ai_format" : "empty_reply",
+        error: isTrapMcq ? "bad_ai_format" : "AI returned an empty answer. Try rephrasing."
+      });
+      return;
+    }
+    if (isTrapMcq) {
+      const mcq = parseStrictTrapMcq(reply);
+      if (!mcq) {
+        sendJson(res, 502, { ok: false, error: "bad_ai_format" });
+        return;
+      }
+      sendJson(res, 200, { ok: true, mode: "trap_mcq", mcq, model });
       return;
     }
     sendJson(res, 200, { ok: true, reply, model });
