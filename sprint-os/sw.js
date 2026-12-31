@@ -1,9 +1,10 @@
-const CACHE_NAME = "sprint-os-v2-cache-19";
+const CACHE_NAME = "sprint-os-v2-cache-20";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./assets/ai-orb.webp",
   "./firebase-bundle.js",
   "./firebase-applet-config.json",
   "./vendor/pdf.min.mjs",

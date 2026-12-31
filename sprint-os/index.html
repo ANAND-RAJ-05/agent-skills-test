@@ -4296,104 +4296,28 @@
     }
     [data-theme="ice"] .rev-warn-box { color: #78350F; }
 
-    /* Fullscreen PDF Reader Overlay */
+    /* Edge-to-Edge Fullscreen PDF Reader Overlay (100dvw x 100dvh, zero permanent bars) */
     .rev-reader {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      width: 100dvw;
+      height: 100dvh;
       z-index: 120;
       display: none;
-      flex-direction: column;
-      background: var(--bg-base);
-      color: var(--text-main);
+      flex-direction: row;
+      background: #05080F;
+      color: #F1F5F9;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    [data-theme="ice"] .rev-reader {
+      background: #DCE3EC;
+      color: #0F172A;
     }
     .rev-reader.open { display: flex; }
-    .rev-reader-header {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
-      background: var(--glass-drawer);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-bottom: 1px solid var(--border-subtle);
-      z-index: 5;
-    }
-    .rev-rh-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      flex: 1;
-    }
-    .rev-rh-info {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .rev-rh-chap {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--accent-1);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 112px;
-    }
-    .rev-rh-timer {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-main);
-      line-height: 1.1;
-    }
-    .rev-rh-timer.is-paused { color: #FCD34D; }
-    .rev-rh-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .rev-rh-btn {
-      min-height: 34px;
-      padding: 0 9px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--glass-bg);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-    .rev-rh-btn.primary {
-      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
-      border-color: transparent;
-      color: #fff;
-    }
-    .rev-rh-btn.ai-on {
-      background: linear-gradient(135deg, #8B5CF6, #EF4444);
-      border-color: transparent;
-      color: #fff;
-    }
-    .rev-rh-btn.draw-on {
-      background: linear-gradient(135deg, #EF4444, #F59E0B);
-      border-color: transparent;
-      color: #fff;
-    }
-    @media (max-width: 430px) {
-      .rev-reader-header { padding-left: 7px; padding-right: 7px; gap: 4px; }
-      .rev-rh-chap { max-width: 78px; }
-      .rev-rh-timer { font-size: 11.5px; }
-      .rev-rh-actions { gap: 4px; }
-      .rev-rh-btn { min-height: 32px; padding: 0 7px; font-size: 10.5px; }
-    }
+
     .rev-studio-dialog.is-drag-over .sheet-inner {
       outline: 2px dashed rgba(96, 165, 250, 0.9);
       outline-offset: -6px;
@@ -4413,87 +4337,59 @@
     @media (min-width: 1024px) {
       .rev-drop-hint { display: block; }
     }
-    .rev-draw-toolbar {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 6px 10px;
-      background: rgba(15, 23, 42, 0.92);
-      border-bottom: 1px solid rgba(239, 68, 68, 0.35);
-      z-index: 6;
-    }
-    [data-theme="ice"] .rev-draw-toolbar {
-      background: rgba(241, 245, 249, 0.96);
-    }
-    .rev-tool-btn {
-      min-height: 30px;
-      padding: 0 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      touch-action: manipulation;
-    }
-    [data-theme="ice"] .rev-tool-btn { background: rgba(15, 23, 42, 0.06); }
-    .rev-tool-btn.active {
-      border-color: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
-    }
-    .rev-swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+
     .rev-reader-body {
       position: relative;
       flex: 1;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
       min-height: 0;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       overflow: hidden;
     }
     .rev-canvas-pane {
       flex: 1;
-      min-height: 0;
       min-width: 0;
+      min-height: 0;
+      height: 100%;
       display: flex;
       flex-direction: column;
       position: relative;
+      overflow: hidden;
     }
     .rev-canvas-scroll {
       flex: 1;
       min-height: 0;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 10px 18px;
-      background: rgba(5, 8, 15, 0.55);
+      padding: 4px 2px;
+      background: #05080F;
+      touch-action: pan-x pan-y pinch-zoom;
     }
-    [data-theme="ice"] .rev-canvas-scroll { background: rgba(203, 213, 225, 0.55); }
+    [data-theme="ice"] .rev-canvas-scroll { background: #DCE3EC; }
     .rev-canvas-frame {
       position: relative;
       display: inline-block;
       line-height: 0;
       flex-shrink: 0;
-      border-radius: 6px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+      margin: auto 0;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       background: #FFFFFF;
     }
     #pdfReaderCanvas {
       display: block;
       background: #FFFFFF;
-      border-radius: 6px;
+      border-radius: 4px;
       max-width: none;
     }
     #pdfAnnotCanvas {
@@ -4501,7 +4397,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 4px;
       pointer-events: none;
       touch-action: auto;
     }
@@ -4511,158 +4407,433 @@
       cursor: crosshair;
     }
     .rev-reader-status {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      padding: 28px 16px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(11, 16, 28, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12px;
+      font-weight: 700;
+      color: #E2E8F0;
       text-align: center;
+      pointer-events: none;
+      z-index: 8;
     }
-    .rev-reader-footer {
+
+    /* Auto-Hide Floating Chrome (GPU opacity + transform only, zero layout shift, no blur) */
+    .rev-float-chrome {
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .rev-reader.chrome-visible:not(.draw-mode):not(.ai-open) .rev-float-chrome {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rev-float-chrome {
+        transform: none !important;
+        transition: opacity 120ms ease;
+      }
+    }
+
+    /* Top-Right Circular Floating Icons (42x42, cutout-safe) */
+    .rev-float-topright {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      z-index: 22;
+      transform: translate3d(0, -6px, 0);
+    }
+    .rev-reader.chrome-visible:not(.draw-mode):not(.ai-open) .rev-float-topright {
+      transform: translate3d(0, 0, 0);
+    }
+    .rev-fab-circle {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease;
+    }
+    .rev-fab-circle::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+    }
+    .rev-fab-circle:active { transform: scale(0.92); }
+    .rev-fab-circle:focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }
+    .rev-fab-pencil {
+      background: radial-gradient(circle at 32% 28%, #28354D 0%, #0E1525 65%, #070B14 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.42);
+      color: #F1F5F9;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .rev-fab-pencil.draw-on {
+      border-color: rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0, 0, 0, 0.56);
+    }
+    .rev-fab-ai {
+      background: #060912;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28), 0 8px 20px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+    }
+    .rev-fab-ai img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Top-Left Compact Floating Pill */
+    .rev-float-topleft {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      max-width: calc(100% - 126px - env(safe-area-inset-left) - env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(10, 15, 26, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+      z-index: 21;
+      transform: translate3d(0, -6px, 0);
+      min-height: 40px;
+    }
+    .rev-reader.chrome-visible:not(.draw-mode):not(.ai-open) .rev-float-topleft {
+      transform: translate3d(0, 0, 0);
+    }
+    .rev-pill-back {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
-      background: var(--glass-drawer);
-      border-top: 1px solid var(--border-subtle);
     }
-    .rev-nav-grp {
+    .rev-pill-info {
       display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: nowrap;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.05;
+      padding: 0 2px;
     }
-    .rev-pg-pill {
+    .rev-rh-chap {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #38BDF8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 78px;
+    }
+    .rev-rh-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      min-width: 50px;
-      text-align: center;
-      color: var(--text-main);
-    }
-    .rev-ctrl-btn {
-      min-width: 32px;
-      min-height: 32px;
-      padding: 0 8px;
-      border-radius: 10px;
-      background: var(--glass-bg);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-size: 11.5px;
-      font-weight: 800;
+      color: #F8FAFC;
       white-space: nowrap;
+    }
+    .rev-rh-timer.is-paused { color: #FCD34D; }
+    .rev-pill-btn {
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F1F5F9;
+      white-space: nowrap;
+      cursor: pointer;
       touch-action: manipulation;
-    }
-    .rev-ctrl-btn:disabled { opacity: 0.36; cursor: not-allowed; }
-    .rev-ctrl-btn.active {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(96, 165, 250, 0.55);
-      color: #93C5FD;
-    }
-    [data-theme="ice"] .rev-ctrl-btn.active { color: #1D4ED8; }
-
-    /* Desktop-only Shortcuts ? hover tooltip */
-    .rev-shortcut-wrap {
-      display: none;
-      position: relative;
       flex-shrink: 0;
     }
-    @media (min-width: 1024px) {
-      .rev-shortcut-wrap { display: inline-flex; }
+    .rev-pill-btn.primary {
+      background: linear-gradient(135deg, #2563EB, #0284C7);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #FFFFFF;
     }
-    .rev-shortcut-tip {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 228px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(10, 15, 28, 0.97);
-      border: 1px solid rgba(96, 165, 250, 0.4);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      font-size: 11px;
-      line-height: 1.55;
-      color: #E2E8F0;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-4px);
-      transition: opacity 0.14s ease, transform 0.14s ease;
-      z-index: 30;
+    @media (max-width: 370px) {
+      .rev-rh-chap { display: none; }
+      .rev-pill-btn { padding: 0 7px; font-size: 10.5px; }
+      .rev-float-topleft { gap: 4px; padding: 4px 5px; }
     }
-    .rev-shortcut-wrap:hover .rev-shortcut-tip,
-    .rev-shortcut-wrap:focus-within .rev-shortcut-tip {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .rev-shortcut-tip kbd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #93C5FD;
+    @media (min-width: 768px) {
+      .rev-rh-chap { max-width: 150px; }
     }
 
-    /* In-Reader Hinglish AI Helper: bottom-sheet mobile, side panel desktop */
-    .rev-ai-panel {
+    /* Bottom Compact Floating Pill */
+    .rev-float-bottom {
       position: absolute;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      max-width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 3px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(10, 15, 26, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      overflow-x: auto;
+      scrollbar-width: none;
+      z-index: 21;
+      transform: translate3d(-50%, 8px, 0);
+    }
+    .rev-float-bottom::-webkit-scrollbar { display: none; }
+    .rev-reader.chrome-visible:not(.draw-mode):not(.ai-open) .rev-float-bottom {
+      transform: translate3d(-50%, 0, 0);
+    }
+    .rev-pg-pill {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 36px;
+      text-align: center;
+      color: #F8FAFC;
+      padding: 0 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rev-ctrl-btn {
+      min-width: 28px;
+      min-height: 29px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .rev-ctrl-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+    .rev-ctrl-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7DD3FC;
+    }
+    .rev-float-div {
+      width: 1px;
+      height: 16px;
+      background: rgba(148, 163, 184, 0.25);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 395px) {
+      .rev-float-bottom { gap: 2px; padding: 4px 5px; }
+      .rev-ctrl-btn { padding: 0 5.5px; font-size: 10.5px; min-width: 25px; }
+      .rev-pg-pill { font-size: 10.5px; min-width: 31px; }
+    }
+
+    /* Minimal Floating Top-Center Draw Strip (~36px height) */
+    .rev-draw-toolbar {
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      max-width: calc(100% - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));
+      height: 36px;
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(10, 15, 26, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+      overflow-x: auto;
+      scrollbar-width: none;
+      z-index: 26;
+      will-change: transform, opacity;
+    }
+    .rev-draw-toolbar::-webkit-scrollbar { display: none; }
+    .rev-tool-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F1F5F9;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .rev-tool-btn.active {
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.65);
+    }
+    .rev-tool-btn.done-btn {
+      background: linear-gradient(135deg, #059669, #10B981);
+      border-color: rgba(110, 231, 183, 0.5);
+      color: #FFFFFF;
+    }
+    .rev-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Premium Eye-Catching AI Chat Box (Zero-Lag: NO backdrop-filter over PDF canvas) */
+    .rev-ai-panel {
+      position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 55%;
-      max-height: 560px;
-      display: none;
+      height: 58dvh;
+      max-height: 620px;
+      display: flex;
       flex-direction: column;
-      background: rgba(10, 15, 28, 0.96);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border-top: 1px solid rgba(139, 92, 246, 0.52);
+      background: linear-gradient(180deg, rgba(11, 16, 28, 0.97), rgba(7, 10, 18, 0.98));
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 20px 20px 0 0;
-      box-shadow: 0 -16px 42px rgba(0, 0, 0, 0.62);
-      z-index: 15;
+      box-shadow: 0 -18px 46px rgba(0, 0, 0, 0.68);
+      color: #F1F5F9;
+      z-index: 35;
       overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 102%, 0);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+      will-change: transform, opacity;
     }
-    [data-theme="ice"] .rev-ai-panel {
-      background: rgba(248, 250, 252, 0.97);
+    .rev-ai-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), rgba(37, 99, 235, 0.65), transparent);
+      pointer-events: none;
     }
-    .rev-ai-panel.open { display: flex; }
-    @media (min-width: 1024px) {
-      .rev-reader-body { flex-direction: row; }
+    .rev-ai-panel.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+    /* Right-Side Sidebar: laptops (>=1024px) OR landscape phones (>=560px) */
+    @media (min-width: 1024px), (orientation: landscape) and (min-width: 560px) {
       .rev-ai-panel {
-        position: static;
-        width: 390px;
-        flex-shrink: 0;
-        height: 100%;
+        top: 0;
+        left: auto;
+        right: 0;
+        bottom: 0;
+        width: clamp(275px, 42vw, 390px);
+        height: 100dvh;
         max-height: none;
         border-radius: 0;
         border-top: none;
-        border-left: 1px solid rgba(139, 92, 246, 0.40);
-        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28);
+        border-left: 1px solid rgba(56, 189, 248, 0.28);
+        box-shadow: -14px 0 38px rgba(0, 0, 0, 0.56);
+        transform: translate3d(102%, 0, 0);
       }
-      .rev-rh-chap { max-width: 240px; }
+      .rev-ai-panel.open {
+        transform: translate3d(0, 0, 0);
+      }
+      .rev-reader.ai-open .rev-canvas-pane {
+        margin-right: clamp(275px, 42vw, 390px);
+      }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .rev-ai-panel {
+        transition: opacity 120ms ease;
+        transform: none !important;
+      }
+      .rev-ai-panel:not(.open) {
+        display: none;
+      }
+    }
+
     .rev-ai-head {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: max(9px, env(safe-area-inset-top)) 12px 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    @media (orientation: portrait) and (max-width: 1023px) {
+      .rev-ai-head { padding-top: 10px; }
     }
     .rev-ai-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
+      color: #F8FAFC;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      min-width: 0;
+    }
+    .rev-ai-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
     }
     .rev-ai-head-btns {
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
     .rev-ai-setup-banner {
       flex-shrink: 0;
@@ -4670,20 +4841,25 @@
       padding: 8px 10px;
       border-radius: 12px;
       background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.34);
+      border: 1px solid rgba(251, 191, 36, 0.36);
       font-size: 11.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      color: var(--text-main);
+      color: #FEF3C7;
     }
-    /* Explicit [hidden] override so display:flex rules never pin banners visible */
     .rev-ai-setup-banner[hidden],
     .rev-ai-mic-btn[hidden],
     .rev-ai-chip[hidden],
     .rev-draw-toolbar[hidden],
-    .rev-reader-status[hidden] {
+    .rev-reader-status[hidden],
+    .rev-ai-recbar[hidden],
+    .rev-ai-composer-row[hidden],
+    .rev-mini-spin[hidden],
+    .rev-rec-dot[hidden],
+    .rev-rec-waves[hidden],
+    .rev-rec-act[hidden] {
       display: none !important;
     }
     .rev-ai-ctx-row {
@@ -4695,8 +4871,8 @@
       padding: 6px 12px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
+      color: #94A3B8;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
     .rev-ai-ctx-row label {
       display: inline-flex;
@@ -4711,142 +4887,315 @@
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     .rev-ai-msg {
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 14px;
-      font-size: 12.5px;
-      line-height: 1.48;
+      font-size: 12.8px;
+      line-height: 1.5;
       max-width: 94%;
-      word-break: break-word;
+      overflow-wrap: break-word;
     }
     .rev-ai-msg.assistant {
       align-self: flex-start;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.25);
-      color: var(--text-main);
+      background: #121A2B;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-left: 2.5px solid #38BDF8;
+      color: #E2E8F0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
     .rev-ai-msg.user {
       align-self: flex-end;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(139, 92, 246, 0.28));
-      border: 1px solid rgba(167, 139, 250, 0.36);
-      color: var(--text-main);
+      background: linear-gradient(135deg, #2563EB, #0284C7);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
     }
     .rev-ai-msg.error {
       align-self: flex-start;
-      background: rgba(239, 68, 68, 0.13);
-      border: 1px solid rgba(248, 113, 113, 0.34);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.36);
       color: #FCA5A5;
     }
     .rev-speak-btn {
-      margin-top: 6px;
-      min-height: 24px;
-      padding: 0 9px;
+      margin-top: 7px;
+      min-height: 25px;
+      padding: 0 10px;
       border-radius: 999px;
       font-size: 10.5px;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7DD3FC;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      cursor: pointer;
       touch-action: manipulation;
     }
     .rev-speak-btn.is-playing {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(96, 165, 250, 0.5);
-      color: #93C5FD;
+      background: rgba(37, 99, 235, 0.32);
+      border-color: rgba(125, 211, 252, 0.65);
+      color: #FFFFFF;
     }
     @keyframes revSpin {
       to { transform: rotate(360deg); }
     }
     .rev-mini-spin {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      border: 1.8px solid rgba(148, 163, 184, 0.35);
-      border-top-color: #93C5FD;
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-top-color: #38BDF8;
       animation: revSpin 0.7s linear infinite;
       display: inline-block;
+      flex-shrink: 0;
     }
+    @keyframes revPulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.55; }
+    }
+    @keyframes revWaveBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* Horizontal-Scrollable Glossy Quick-Chips */
     .rev-ai-chips {
       flex-shrink: 0;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
       gap: 6px;
       padding: 6px 10px 4px;
     }
+    .rev-ai-chips::-webkit-scrollbar { display: none; }
     .rev-ai-chip {
       flex-shrink: 0;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(139, 92, 246, 0.14);
-      border: 1px solid rgba(167, 139, 250, 0.30);
-      color: var(--text-main);
+      background: linear-gradient(180deg, rgba(30, 41, 69, 0.92), rgba(17, 25, 44, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: #E0F2FE;
       white-space: nowrap;
+      cursor: pointer;
       touch-action: manipulation;
     }
     .rev-ai-chip.is-mark-chip {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: #FCA5A5;
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.55), rgba(69, 10, 10, 0.65));
+      border-color: rgba(248, 113, 113, 0.52);
+      color: #FECACA;
     }
-    [data-theme="ice"] .rev-ai-chip.is-mark-chip { color: #B91C1C; }
+
+    /* Sticky Bottom Composer inside flex column */
     .rev-ai-composer {
       flex-shrink: 0;
+      padding: 7px 10px max(9px, env(safe-area-inset-bottom));
+      padding-right: max(10px, env(safe-area-inset-right));
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(8, 12, 22, 0.98);
+    }
+    .rev-ai-composer-row {
       display: flex;
       align-items: flex-end;
-      gap: 6px;
-      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border-subtle);
+      gap: 7px;
     }
     .rev-ai-input {
       flex: 1;
-      min-height: 38px;
-      max-height: 84px;
+      min-width: 0;
+      min-height: 40px;
+      max-height: 92px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      field-sizing: content;
       resize: none;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      padding: 9px 13px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #F8FAFC;
       font-family: inherit;
       font-size: 13px;
+      line-height: 1.38;
       outline: none;
     }
-    [data-theme="ice"] .rev-ai-input { background: rgba(255, 255, 255, 0.85); }
-    .rev-ai-mic-btn, .rev-ai-send-btn {
-      min-width: 38px;
-      height: 38px;
-      border-radius: 12px;
+    .rev-ai-input:focus {
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+    .rev-ai-mic-btn {
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: #7DD3FC;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+      flex-shrink: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .rev-ai-mic-btn.is-listening {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: rgba(248, 113, 113, 0.75);
+      color: #FECACA;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+    }
+    .rev-ai-send-btn {
+      min-width: 58px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 13px;
       font-weight: 800;
-      border: 1px solid var(--border-subtle);
-      background: var(--glass-bg);
-      color: var(--text-main);
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
       flex-shrink: 0;
+      cursor: pointer;
       touch-action: manipulation;
     }
-    .rev-ai-mic-btn.is-listening {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(248, 113, 113, 0.6);
-      color: #FCA5A5;
-    }
-    .rev-ai-send-btn {
-      padding: 0 12px;
-      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
-      border-color: transparent;
-      color: #fff;
-    }
     .rev-ai-send-btn:disabled { opacity: 0.45; }
+
+    /* Pulsing Voice Recording / Transcribing Bar */
+    .rev-ai-recbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 4px 8px 4px 12px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(14, 116, 144, 0.18));
+      border: 1px solid rgba(248, 113, 113, 0.5);
+    }
+    .rev-ai-recbar.is-transcribing {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.2), rgba(14, 165, 233, 0.2));
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .rev-rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #EF4444;
+      flex-shrink: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .rev-rec-dot { animation: revPulseDot 1.1s ease-in-out infinite; }
+    }
+    .rev-rec-waves {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .rev-rec-waves span {
+      width: 2.5px;
+      height: 14px;
+      border-radius: 99px;
+      background: #38BDF8;
+      display: block;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .rev-rec-waves span { animation: revWaveBar 0.9s ease-in-out infinite; }
+      .rev-rec-waves span:nth-child(2) { animation-delay: 0.15s; background: #F87171; }
+      .rev-rec-waves span:nth-child(3) { animation-delay: 0.3s; }
+      .rev-rec-waves span:nth-child(4) { animation-delay: 0.45s; background: #F87171; }
+    }
+    .rev-rec-status {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rev-rec-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #FCA5A5;
+      flex-shrink: 0;
+    }
+    .rev-rec-act {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #F8FAFC;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .rev-rec-act.ok {
+      background: linear-gradient(135deg, #059669, #10B981);
+      border-color: rgba(110, 231, 183, 0.55);
+      color: #FFFFFF;
+    }
+
+    /* Compact Copy for Gemini Sync Pill (Today tab & Settings) */
+    .gemini-sync-pill-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .gemini-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      max-width: 100%;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #7DD3FC;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    [data-theme="ice"] .gemini-sync-pill {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(37, 99, 235, 0.14));
+      color: #0369A1;
+      border-color: rgba(2, 132, 199, 0.36);
+    }
+    .gemini-sync-pill:active { transform: scale(0.96); }
+    .gemini-sync-pill img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -4979,6 +5328,13 @@
             <button type="button" class="seg-btn tabular" data-step="0.5">+0.5h</button>
             <button type="button" class="seg-btn tabular" data-step="1.0">+1.0h</button>
             <button type="button" class="seg-btn" id="heroDoneBtn" aria-pressed="false">Done</button>
+          </div>
+
+          <div class="gemini-sync-pill-row">
+            <button type="button" class="gemini-sync-pill" id="todayCopyGeminiBtn">
+              <img src="./assets/ai-orb.webp" alt="" width="16" height="16" decoding="async">
+              <span>Copy for Gemini</span>
+            </button>
           </div>
         </div>
 
@@ -5635,6 +5991,24 @@
             <button type="button" class="seg-btn" data-voice-mode="device">Instant Male</button>
           </div>
           <div class="setting-desc" style="margin-top:5px;">Natural Male uses cloud voice with device male fallback if offline.</div>
+          <label for="voiceAutoSendToggle" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle);cursor:pointer;">
+            <div>
+              <div class="setting-name" style="margin:0;">Auto-send voice</div>
+              <div class="setting-desc" style="margin:2px 0 0;">Send transcript right after stopping mic (default off).</div>
+            </div>
+            <input type="checkbox" id="voiceAutoSendToggle" style="width:18px;height:18px;accent-color:#38BDF8;flex-shrink:0;">
+          </label>
+        </div>
+        <div class="setting-row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <div class="setting-row-top" style="margin-bottom:6px;">
+            <div class="card-kicker" style="margin:0;">Gemini Sync</div>
+            <span class="card-stat" style="color:#38BDF8;">Key-safe log</span>
+          </div>
+          <div class="setting-desc" style="margin:0 0 9px;">Copies your study summary, active chapters, DPPs, and last 5 AI doubts (never includes API keys).</div>
+          <button type="button" class="gemini-sync-pill" id="settingsCopyGeminiBtn" style="width:100%;">
+            <img src="./assets/ai-orb.webp" alt="" width="16" height="16" decoding="async">
+            <span>Copy for Gemini</span>
+          </button>
         </div>
       </div>
 
@@ -6165,48 +6539,47 @@
     </div>
   </dialog>
 
-  <!-- FULLSCREEN PDF READER + DRIFT-PROOF TIMER + HINGLISH AI HELPER -->
+  <!-- FULLSCREEN EDGE-TO-EDGE PDF READER + AUTO-HIDE CHROME + AI SIDEBAR -->
   <div id="pdfReaderView" class="rev-reader" role="region" aria-label="PDF Revision Reader">
-    <header class="rev-reader-header">
-      <div class="rev-rh-left">
-        <button type="button" class="icon-btn" id="pdfReaderBackBtn" aria-label="Close reader" style="width:32px;height:32px;flex-shrink:0;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
-        </button>
-        <div class="rev-rh-info">
-          <span class="rev-rh-chap" id="pdfReaderChapTag">General</span>
-          <span class="rev-rh-timer" id="pdfReaderTimer">00:00:00</span>
-        </div>
-      </div>
-      <div class="rev-rh-actions">
-        <button type="button" class="rev-rh-btn" id="pdfTimerToggleBtn" aria-label="Pause or resume revision timer">Pause</button>
-        <button type="button" class="rev-rh-btn primary" id="pdfLogTimeBtn">Log</button>
-        <button type="button" class="rev-rh-btn" id="pdfDrawToggleBtn" aria-label="Toggle Draw Mode" aria-pressed="false" title="Draw (d)">✏️ Draw</button>
-        <button type="button" class="rev-rh-btn" id="pdfAiToggleBtn" aria-expanded="false" aria-controls="pdfAiPanel">AI Helper</button>
-        <div class="rev-shortcut-wrap">
-          <button type="button" class="rev-rh-btn" id="pdfShortcutsHintBtn" aria-label="Keyboard Shortcuts" style="min-width:30px;padding:0 8px;">?</button>
-          <div class="rev-shortcut-tip" role="tooltip">
-            <div style="font-weight:800;margin-bottom:4px;color:#fff;">Shortcuts</div>
-            <div><kbd>←</kbd> <kbd>→</kbd> Prev / Next page</div>
-            <div><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> Zoom / Fit Width</div>
-            <div><kbd>Space</kbd> Pause / Resume timer</div>
-            <div><kbd>D</kbd> Draw · <kbd>R</kbd> Rotate · <kbd>F</kbd> Fullscreen</div>
-            <div><kbd>Ctrl+Z</kbd> Undo mark (Draw ON)</div>
-            <div><kbd>Esc</kbd> Close Draw / Fullscreen</div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <div class="rev-draw-toolbar" id="pdfDrawToolbar" role="toolbar" aria-label="Drawing tools" hidden>
-      <button type="button" class="rev-tool-btn active" data-draw-tool="pen-red" aria-pressed="true"><span class="rev-swatch" style="background:#EF4444;"></span>Red Pen</button>
-      <button type="button" class="rev-tool-btn" data-draw-tool="hl-yellow" aria-pressed="false"><span class="rev-swatch" style="background:#FACC15;"></span>Highlighter</button>
-      <button type="button" class="rev-tool-btn" data-draw-tool="pen-cyan" aria-pressed="false"><span class="rev-swatch" style="background:#06B6D4;"></span>Cyan Pen</button>
-      <button type="button" class="rev-tool-btn" id="pdfAnnotUndoBtn">Undo</button>
-      <button type="button" class="rev-tool-btn" id="pdfAnnotClearBtn" style="color:#FCA5A5;">Clear</button>
-    </div>
-
     <div class="rev-reader-body">
       <div class="rev-canvas-pane">
+        <!-- Top-Left Compact Floating Pill -->
+        <div class="rev-float-topleft rev-float-chrome" id="pdfFloatTopLeft" role="toolbar" aria-label="Reader session controls">
+          <button type="button" class="rev-pill-back" id="pdfReaderBackBtn" aria-label="Close reader">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <div class="rev-pill-info">
+            <span class="rev-rh-chap" id="pdfReaderChapTag">General</span>
+            <span class="rev-rh-timer" id="pdfReaderTimer">00:00:00</span>
+          </div>
+          <button type="button" class="rev-pill-btn" id="pdfTimerToggleBtn" aria-label="Pause or resume revision timer">Pause</button>
+          <button type="button" class="rev-pill-btn primary" id="pdfLogTimeBtn">Log</button>
+        </div>
+
+        <!-- Top-Right Circular Floating Icons (Pencil + AI Orb, 42x42) -->
+        <div class="rev-float-topright rev-float-chrome" id="pdfFloatTopRight">
+          <button type="button" class="rev-fab-circle rev-fab-pencil" id="pdfDrawToggleBtn" aria-label="Toggle Draw Mode" aria-pressed="false" title="Draw (D)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </button>
+          <button type="button" class="rev-fab-circle rev-fab-ai" id="pdfAiToggleBtn" aria-label="Open AI Doubt Helper" aria-expanded="false" aria-controls="pdfAiPanel" title="AI Doubt Helper">
+            <img src="./assets/ai-orb.webp" alt="" width="42" height="42" decoding="async">
+          </button>
+        </div>
+
+        <!-- Minimal Floating Top-Center Draw Mode Strip (~36px) -->
+        <div class="rev-draw-toolbar" id="pdfDrawToolbar" role="toolbar" aria-label="Drawing tools" hidden>
+          <button type="button" class="rev-tool-btn active" data-draw-tool="pen-red" aria-pressed="true"><span class="rev-swatch" style="background:#EF4444;"></span>Red</button>
+          <button type="button" class="rev-tool-btn" data-draw-tool="hl-yellow" aria-pressed="false"><span class="rev-swatch" style="background:#FACC15;"></span>Yellow</button>
+          <button type="button" class="rev-tool-btn" data-draw-tool="pen-cyan" aria-pressed="false"><span class="rev-swatch" style="background:#06B6D4;"></span>Cyan</button>
+          <button type="button" class="rev-tool-btn" id="pdfAnnotUndoBtn">Undo</button>
+          <button type="button" class="rev-tool-btn" id="pdfAnnotClearBtn" style="color:#FCA5A5;">Clear</button>
+          <button type="button" class="rev-tool-btn done-btn" id="pdfDrawDoneBtn">✓ Done</button>
+        </div>
+
+        <!-- Full-Bleed PDF Stage -->
         <div class="rev-canvas-scroll" id="pdfCanvasScroll">
           <div class="rev-reader-status" id="pdfReaderStatus" hidden>Loading sheet…</div>
           <div class="rev-canvas-frame" id="pdfCanvasFrame">
@@ -6214,39 +6587,38 @@
             <canvas id="pdfAnnotCanvas" aria-label="Drawing overlay"></canvas>
           </div>
         </div>
-        <footer class="rev-reader-footer">
-          <div class="rev-nav-grp">
-            <button type="button" class="rev-ctrl-btn" id="pdfPrevPageBtn" aria-label="Previous page">Prev</button>
-            <span class="rev-pg-pill" id="pdfPageIndicator">1 / 1</span>
-            <button type="button" class="rev-ctrl-btn" id="pdfNextPageBtn" aria-label="Next page">Next</button>
-            <button type="button" class="rev-ctrl-btn" id="pdfRotateBtn" aria-label="Rotate 90 degrees" title="Rotate (r)">↻</button>
-            <button type="button" class="rev-ctrl-btn" id="pdfFullscreenBtn" aria-label="Fullscreen or Tilt" title="Fullscreen (f)">⛶</button>
-          </div>
-          <div class="rev-nav-grp">
-            <button type="button" class="rev-ctrl-btn" id="pdfZoomOutBtn" aria-label="Zoom out">−</button>
-            <button type="button" class="rev-ctrl-btn active" id="pdfZoomFitBtn" aria-label="Fit Width">Fit W</button>
-            <button type="button" class="rev-ctrl-btn" id="pdfZoomFitPageBtn" aria-label="Fit Page">Fit P</button>
-            <button type="button" class="rev-ctrl-btn" id="pdfZoomInBtn" aria-label="Zoom in">+</button>
-          </div>
-        </footer>
+
+        <!-- Bottom Compact Floating Pill -->
+        <div class="rev-float-bottom rev-float-chrome" id="pdfFloatBottom" role="toolbar" aria-label="Page and zoom controls">
+          <button type="button" class="rev-ctrl-btn" id="pdfPrevPageBtn" aria-label="Previous page">Prev</button>
+          <span class="rev-pg-pill" id="pdfPageIndicator">1/1</span>
+          <button type="button" class="rev-ctrl-btn" id="pdfNextPageBtn" aria-label="Next page">Next</button>
+          <span class="rev-float-div" aria-hidden="true"></span>
+          <button type="button" class="rev-ctrl-btn" id="pdfRotateBtn" aria-label="Rotate 90 degrees" title="Rotate (R)">↻ 90°</button>
+          <button type="button" class="rev-ctrl-btn" id="pdfFullscreenBtn" aria-label="Fullscreen or Tilt" title="Fullscreen (F)">⛶</button>
+          <span class="rev-float-div" aria-hidden="true"></span>
+          <button type="button" class="rev-ctrl-btn" id="pdfZoomOutBtn" aria-label="Zoom out">−</button>
+          <button type="button" class="rev-ctrl-btn active" id="pdfZoomFitBtn" aria-label="Fit Width or Page">Fit</button>
+          <button type="button" class="rev-ctrl-btn" id="pdfZoomInBtn" aria-label="Zoom in">+</button>
+        </div>
       </div>
 
-      <!-- In-Reader Hinglish AI Doubt Helper (Bottom-Sheet Mobile / Side Panel Desktop) -->
-      <aside id="pdfAiPanel" class="rev-ai-panel" aria-label="Hinglish AI Doubt Helper">
+      <!-- Premium AI Doubt Helper (Portrait Bottom Sheet / Landscape & Laptop Right Sidebar) -->
+      <aside id="pdfAiPanel" class="rev-ai-panel" aria-label="AI Doubt Helper" inert>
         <div class="rev-ai-head">
           <div class="rev-ai-title">
-            <span style="color:#A78BFA;">✦</span>
-            <span>Hinglish AI Helper</span>
+            <img class="rev-ai-avatar" src="./assets/ai-orb.webp" alt="" width="26" height="26" decoding="async">
+            <span>AI Doubt Helper</span>
           </div>
           <div class="rev-ai-head-btns">
-            <button type="button" class="rev-ctrl-btn" id="pdfAiClearBtn" style="min-height:28px;font-size:10.5px;padding:0 8px;">Clear Chat</button>
+            <button type="button" class="rev-ctrl-btn" id="pdfAiClearBtn" style="min-height:28px;font-size:10.5px;padding:0 9px;">Clear</button>
             <button type="button" class="rev-ctrl-btn" id="pdfAiCloseBtn" aria-label="Close AI Helper" style="min-width:28px;min-height:28px;padding:0;">×</button>
           </div>
         </div>
 
         <div class="rev-ai-setup-banner" id="pdfAiSetupBanner" hidden>
           <span>Add an <strong>AI Helper Key</strong> in Settings to ask page doubts.</span>
-          <button type="button" class="rev-rh-btn primary" id="pdfAiOpenSettingsBtn" style="min-height:28px;padding:0 9px;font-size:10.5px;">Settings</button>
+          <button type="button" class="rev-pill-btn primary" id="pdfAiOpenSettingsBtn" style="min-height:28px;padding:0 10px;font-size:10.5px;">Settings</button>
         </div>
 
         <div class="rev-ai-ctx-row">
@@ -6254,7 +6626,7 @@
             <input type="checkbox" id="pdfAiContextToggle" checked>
             <span>Use my Sprint OS data</span>
           </label>
-          <span id="pdfAiPageBadge">HD View · Page 1</span>
+          <span id="pdfAiPageBadge">Page 1</span>
         </div>
 
         <div class="rev-ai-messages" id="pdfAiMessages"></div>
@@ -6267,11 +6639,22 @@
         </div>
 
         <div class="rev-ai-composer">
-          <button type="button" class="rev-ai-mic-btn" id="pdfAiMicBtn" aria-label="Speak doubt" title="Speak doubt (en-IN)" hidden>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-          </button>
-          <textarea id="pdfAiInput" class="rev-ai-input" rows="1" maxlength="1200" placeholder="Kaunsi line ya formula samjhna hai?"></textarea>
-          <button type="button" class="rev-ai-send-btn" id="pdfAiSendBtn">Send</button>
+          <div class="rev-ai-recbar" id="pdfAiRecBar" hidden>
+            <span class="rev-rec-dot" id="pdfAiRecDot" aria-hidden="true"></span>
+            <span class="rev-mini-spin" id="pdfAiRecSpin" hidden aria-hidden="true"></span>
+            <span class="rev-rec-waves" id="pdfAiRecWaves" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span class="rev-rec-status" id="pdfAiRecStatus">Listening…</span>
+            <span class="rev-rec-timer" id="pdfAiRecTimer">0:00</span>
+            <button type="button" class="rev-rec-act" id="pdfAiRecCancelBtn" aria-label="Cancel voice recording">✕</button>
+            <button type="button" class="rev-rec-act ok" id="pdfAiRecDoneBtn" aria-label="Stop and transcribe voice recording">✓</button>
+          </div>
+          <div class="rev-ai-composer-row" id="pdfAiComposerRow">
+            <textarea id="pdfAiInput" class="rev-ai-input" rows="1" maxlength="1200" placeholder="Kaunsi line ya formula samjhna hai?"></textarea>
+            <button type="button" class="rev-ai-mic-btn" id="pdfAiMicBtn" aria-label="Speak doubt" title="Speak doubt (Hinglish)" hidden>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            </button>
+            <button type="button" class="rev-ai-send-btn" id="pdfAiSendBtn">Send</button>
+          </div>
         </div>
       </aside>
     </div>
@@ -12174,8 +12557,27 @@
       var pdfActiveAudio = null;
       var pdfTtsAudioCache = new Map();
       var pdfResizeTimer = null;
+      var pdfChromeTimer = null;
+      var pdfChromeVisible = false;
+      var pdfChromeInteracting = false;
+      var pdfLastRenderTs = 0;
+      var pdfLastScrollTop = 0;
+      var pdfLastScrollLeft = 0;
+      var pdfDrawRafId = null;
+      var pdfPendingSegs = [];
+      var pdfVoiceRecorder = null;
+      var pdfVoiceStream = null;
+      var pdfVoiceChunks = [];
+      var pdfVoiceTimerId = null;
+      var pdfVoiceStartedAt = 0;
+      var pdfVoiceCancelRequested = false;
+      var pdfVoiceMode = "";
+      var pdfVoiceSrTranscript = "";
+      var pdfSttNoKeyFallback = false;
 
       var PDF_VOICE_MODE_STORAGE = "sprint_os_assistant_voice_mode";
+      var PDF_VOICE_AUTOSEND_STORAGE = "sprint_os_voice_autosend";
+      var PDF_VOICE_MAX_SEC = 45;
       var PDF_DRAW_TOOLS = {
         "pen-red":   { tool: "pen", color: "#EF4444", width: 0.0048, alpha: 0.95 },
         "hl-yellow": { tool: "hl",  color: "#FACC15", width: 0.026,  alpha: 0.36 },
@@ -12195,6 +12597,7 @@
         return {
           privatePdfs: [],
           lastPageByPdf: {},
+          totalPagesByPdf: {},
           chapterRevMs: {},
           pdfRevMs: {},
           dayRemainderMs: {},
@@ -12214,6 +12617,7 @@
           return {
             privatePdfs: Array.isArray(p.privatePdfs) ? p.privatePdfs : [],
             lastPageByPdf: p.lastPageByPdf && typeof p.lastPageByPdf === "object" ? p.lastPageByPdf : {},
+            totalPagesByPdf: p.totalPagesByPdf && typeof p.totalPagesByPdf === "object" ? p.totalPagesByPdf : {},
             chapterRevMs: p.chapterRevMs && typeof p.chapterRevMs === "object" ? p.chapterRevMs : {},
             pdfRevMs: p.pdfRevMs && typeof p.pdfRevMs === "object" ? p.pdfRevMs : {},
             dayRemainderMs: p.dayRemainderMs && typeof p.dayRemainderMs === "object" ? p.dayRemainderMs : {},
@@ -12265,6 +12669,125 @@
         try {
           localStorage.setItem(PDF_VOICE_MODE_STORAGE, mode === "device" ? "device" : "neural");
         } catch (e) {}
+      }
+
+      function getVoiceAutoSend() {
+        try { return localStorage.getItem(PDF_VOICE_AUTOSEND_STORAGE) === "1"; } catch (e) { return false; }
+      }
+
+      function setVoiceAutoSend(onFlag) {
+        try { localStorage.setItem(PDF_VOICE_AUTOSEND_STORAGE, onFlag ? "1" : "0"); } catch (e) {}
+      }
+
+      function buildGeminiSyncCode() {
+        var ist = getISTNow();
+        var dateStr = ist.year + "-" +
+          String(ist.month + 1).padStart(2, "0") + "-" +
+          String(ist.day).padStart(2, "0") + " " +
+          String(ist.hours).padStart(2, "0") + ":" +
+          String(ist.minutes).padStart(2, "0") + " IST";
+
+        var metrics = computeLocalProfileMetrics();
+        var proj = computeProjectedScore();
+        var revSt = ensureRevStore();
+        var studioEntries = getAllStudioEntries();
+
+        var lines = [
+          "Update my JEE study skills using this Sprint OS sync code:",
+          "[SPRINT_OS_SYNC_v1 | Date: " + dateStr + "]",
+          "SUMMARY: Today=" + metrics.todayHours.toFixed(1) + "h | Total=" + metrics.totalHours.toFixed(1) + "h | Streak=" + metrics.streakDays + "d | XP=" + metrics.xpTotal + " | Projected=" + proj.projected + "/300",
+          "CHAPTERS_ACTIVE:"
+        ];
+
+        var chLines = [];
+        CHAPTERS_DATA.forEach(function (ch) {
+          var raw = state.chapters && state.chapters[ch.id];
+          var cs = getChapterState(ch);
+          var revMs = getChapterRevisedMs(ch.id);
+          var hasUserCbt = Boolean(raw && raw.cbt !== undefined && raw.cbt !== "");
+          var hasSteps = cs.notes || cs.bridge || cs.cbtDone || cs.audit;
+          if (!hasSteps && revMs <= 0 && !cs.traps.length && !hasUserCbt) return;
+
+          var steps = [];
+          if (cs.notes) steps.push("Notes");
+          if (cs.bridge) steps.push("Bridge");
+          if (cs.cbtDone) steps.push("CBT");
+          if (cs.audit) steps.push("Audit");
+
+          var revMin = Math.round(revMs / 60000);
+          var chPdfs = studioEntries.filter(function (e) { return e.chapter === ch.id; });
+          var pgInfo = "";
+          if (chPdfs.length) {
+            var ref = chPdfs[0];
+            var lp = parseInt(revSt.lastPageByPdf[ref.id], 10) || 1;
+            var tp = parseInt(revSt.totalPagesByPdf && revSt.totalPagesByPdf[ref.id], 10) || 0;
+            pgInfo = " (p." + lp + "/" + (tp > 0 ? tp : "?") + ")";
+          }
+
+          var cbtVal = parseFloat(cs.cbt);
+          var cbtText = (!isNaN(cbtVal) && cs.cbt !== "")
+            ? (Math.round(cbtVal) + "/120 (" + Math.round((Math.max(0, Math.min(120, cbtVal)) / 120) * 100) + "%)")
+            : "—";
+          var trapsText = cs.traps.length ? cs.traps.slice(0, 6).join(", ") : "none";
+
+          chLines.push(
+            "- " + ch.name +
+            ": Steps=[" + (steps.length ? steps.join("/") : "None") + "]" +
+            " | PDF_Revised=" + revMin + "m" + pgInfo +
+            " | CBT=" + cbtText +
+            " | Traps=[" + trapsText + "]"
+          );
+        });
+        if (chLines.length) lines.push.apply(lines, chLines);
+        else lines.push("- None logged yet");
+
+        lines.push("RECENT_DPPS:");
+        var attemptedDpps = (state.dpps || []).filter(function (d) { return computeDppStats(d).att > 0; });
+        var dppPick = attemptedDpps.slice(0, 5);
+        if (dppPick.length) {
+          dppPick.forEach(function (d) {
+            var st = computeDppStats(d);
+            var totQ = (d.questions || []).length;
+            var sec = Number(d.totalElapsedSec) || st.totalQSec || 0;
+            var timeLabel = sec >= 60 ? (Math.round(sec / 60) + "m") : (sec > 0 ? "<1m" : "0m");
+            lines.push("- " + String(d.title || "DPP").slice(0, 50) + ": " + st.att + "/" + totQ + " Qs (" + st.acc + "%) | Time=" + timeLabel);
+          });
+        } else {
+          lines.push("- None attempted yet");
+        }
+
+        lines.push("RECENT_AI_DOUBTS (last 5 questions):");
+        var entryById = {};
+        studioEntries.forEach(function (e) { entryById[e.id] = e; });
+        var doubts = [];
+        Object.keys(revSt.aiChats || {}).forEach(function (k) {
+          var m = k.match(/^(.+)_p(\d+)$/);
+          var pdfId = m ? m[1] : k;
+          var pg = m ? parseInt(m[2], 10) : 1;
+          var chLbl = entryById[pdfId] ? entryById[pdfId].chapterLabel : "PDF";
+          var arr = Array.isArray(revSt.aiChats[k]) ? revSt.aiChats[k] : [];
+          arr.forEach(function (turn) {
+            if (!turn || turn.role !== "user" || !turn.text) return;
+            doubts.push({
+              ts: Number(turn.ts) || 0,
+              chapter: chLbl,
+              page: pg,
+              q: String(turn.text).replace(/\s+/g, " ").replace(/"/g, "'").trim().slice(0, 90)
+            });
+          });
+        });
+        doubts.sort(function (a, b) { return b.ts - a.ts; });
+        var topDoubts = doubts.slice(0, 5);
+        if (topDoubts.length) {
+          topDoubts.forEach(function (d) {
+            lines.push("- " + d.chapter + " p." + d.page + ': "' + d.q + '"');
+          });
+        } else {
+          lines.push("- None asked yet");
+        }
+
+        lines.push("[/SPRINT_OS_SYNC_v1]");
+        return lines.join("\n");
       }
 
       function getChapterLabelById(id) {
@@ -12888,19 +13411,21 @@
         try {
           var page = await activePdfDoc.getPage(activePdfPageNum);
           var baseVp = page.getViewport({ scale: 1, rotation: activePdfRotation });
-          var availW = Math.max(240, (scroller.clientWidth || window.innerWidth) - 24);
-          var availH = Math.max(240, (scroller.clientHeight || window.innerHeight * 0.72) - 28);
+          var availW = Math.max(200, (scroller.clientWidth || window.innerWidth) - 4);
+          var availH = Math.max(200, (scroller.clientHeight || window.innerHeight) - 8);
           var fitWidthScale = availW / Math.max(1, baseVp.width);
           var fitPageScale = Math.min(availW / Math.max(1, baseVp.width), availH / Math.max(1, baseVp.height));
           var scale = fitWidthScale;
           if (activePdfZoomMode === "fit-page") scale = fitPageScale;
           else if (activePdfZoomMode === "custom") scale = Math.max(0.4, Math.min(4.0, fitWidthScale * activePdfZoomScale));
           var vp = page.getViewport({ scale: scale, rotation: activePdfRotation });
-          // Guarantee >= 2x HD backing resolution on both high-DPI phones and 1x laptops
-          var renderScale = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+          // Zero-lag HD backing scale: 1.5x..2.25x clamped so max canvas edge <= 2048px
+          var baseRenderScale = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.25);
+          var rawMaxEdge = Math.max(vp.width * baseRenderScale, vp.height * baseRenderScale);
+          var renderScale = rawMaxEdge > 2048 ? (baseRenderScale * (2048 / rawMaxEdge)) : baseRenderScale;
 
-          canvas.width = Math.floor(vp.width * renderScale);
-          canvas.height = Math.floor(vp.height * renderScale);
+          canvas.width = Math.max(1, Math.floor(vp.width * renderScale));
+          canvas.height = Math.max(1, Math.floor(vp.height * renderScale));
           canvas.style.width = Math.floor(vp.width) + "px";
           canvas.style.height = Math.floor(vp.height) + "px";
 
@@ -12916,6 +13441,7 @@
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+          pdfLastRenderTs = Date.now();
           activePdfRenderTask = page.render({
             canvasContext: ctx,
             viewport: vp,
@@ -12923,21 +13449,26 @@
           });
           await activePdfRenderTask.promise;
           activePdfRenderTask = null;
+          pdfLastRenderTs = Date.now();
           if (status) status.hidden = true;
 
           redrawAnnotCanvas();
           refreshMarkQuickChip();
 
-          // Persist user's own last page strictly locally
+          // Persist user's own last page & total pages strictly locally
           var st = ensureRevStore();
           st.lastPageByPdf[activePdfEntry.id] = activePdfPageNum;
+          st.totalPagesByPdf[activePdfEntry.id] = activePdfTotalPages;
           saveRevStore();
 
-          if (pgEl) pgEl.textContent = activePdfPageNum + " / " + activePdfTotalPages;
+          if (pgEl) pgEl.textContent = activePdfPageNum + "/" + activePdfTotalPages;
           if (prevBtn) prevBtn.disabled = activePdfPageNum <= 1;
           if (nextBtn) nextBtn.disabled = activePdfPageNum >= activePdfTotalPages;
-          if (aiBadge) aiBadge.textContent = "HD View · Page " + activePdfPageNum;
-          if (fitWBtn) fitWBtn.classList.toggle("active", activePdfZoomMode === "fit-width");
+          if (aiBadge) aiBadge.textContent = "Page " + activePdfPageNum;
+          if (fitWBtn) {
+            fitWBtn.classList.toggle("active", activePdfZoomMode === "fit-width" || activePdfZoomMode === "fit-page");
+            fitWBtn.textContent = activePdfZoomMode === "fit-page" ? "FitP" : "Fit";
+          }
           if (fitPBtn) fitPBtn.classList.toggle("active", activePdfZoomMode === "fit-page");
 
           // Extract text lazily as secondary AI reference
@@ -13053,9 +13584,11 @@
         if (bar) bar.hidden = !activePdfDrawOn;
         if (ac) ac.classList.toggle("is-drawing", activePdfDrawOn);
         if (!activePdfDrawOn) {
+          if (pdfDrawRafId) { cancelAnimationFrame(pdfDrawRafId); pdfDrawRafId = null; pdfPendingSegs.length = 0; }
           activeStrokeDraft = null;
           activePointerId = null;
         }
+        if (window.__revReaderChrome) window.__revReaderChrome.sync();
       }
 
       function setDrawTool(toolId) {
@@ -13171,6 +13704,19 @@
         activePdfZoomScale = 1.0;
         activePdfRotation = 0;
         setDrawMode(false);
+        var aiPanelOnOpen = document.getElementById("pdfAiPanel");
+        var aiBtnOnOpen = document.getElementById("pdfAiToggleBtn");
+        if (aiPanelOnOpen) {
+          aiPanelOnOpen.classList.remove("open");
+          if ("inert" in aiPanelOnOpen) aiPanelOnOpen.inert = true;
+          aiPanelOnOpen.style.bottom = "";
+          aiPanelOnOpen.style.height = "";
+        }
+        if (aiBtnOnOpen) aiBtnOnOpen.setAttribute("aria-expanded", "false");
+        if (window.__revReaderChrome) {
+          window.__revReaderChrome.sync();
+          window.__revReaderChrome.reveal(2000);
+        }
 
         // Auto-start drift-proof timer
         startActivePdfTimer();
@@ -13182,6 +13728,7 @@
           activePdfDoc = await loadingTask.promise;
           activePdfTotalPages = Math.max(1, activePdfDoc.numPages || 1);
           var st = ensureRevStore();
+          st.totalPagesByPdf[entry.id] = activePdfTotalPages;
           var savedPg = Math.max(1, Math.min(activePdfTotalPages, parseInt(st.lastPageByPdf[entry.id], 10) || 1));
           activePdfPageNum = savedPg;
           await renderActivePdfPage();
@@ -13209,6 +13756,21 @@
         pauseActivePdfTimer();
         stopPdfTimerLoop();
         stopAllAssistantSpeech();
+        if (pdfChromeTimer) { clearTimeout(pdfChromeTimer); pdfChromeTimer = null; }
+        pdfChromeVisible = false;
+        pdfChromeInteracting = false;
+        if (pdfDrawRafId) { cancelAnimationFrame(pdfDrawRafId); pdfDrawRafId = null; pdfPendingSegs.length = 0; }
+        if (pdfVoiceTimerId) { clearInterval(pdfVoiceTimerId); pdfVoiceTimerId = null; }
+        pdfVoiceCancelRequested = true;
+        if (pdfVoiceRecorder && pdfVoiceRecorder.state !== "inactive") {
+          try { pdfVoiceRecorder.stop(); } catch (e) {}
+        }
+        pdfVoiceRecorder = null;
+        pdfVoiceChunks = [];
+        if (pdfVoiceStream) {
+          try { pdfVoiceStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+          pdfVoiceStream = null;
+        }
         setDrawMode(false);
         try {
           if (document.fullscreenElement || document.webkitFullscreenElement) {
@@ -13218,13 +13780,24 @@
         } catch (e) {}
         if (activePdfRenderTask) { try { activePdfRenderTask.cancel(); } catch (e) {} activePdfRenderTask = null; }
         if (activePdfDoc) { try { activePdfDoc.destroy(); } catch (e) {} activePdfDoc = null; }
-        if (pdfSpeechRec) { try { pdfSpeechRec.stop(); } catch (e) {} }
+        if (pdfSpeechRec) { try { pdfSpeechRec.abort ? pdfSpeechRec.abort() : pdfSpeechRec.stop(); } catch (e) {} pdfSpeechRec = null; }
+        var recBarEl = document.getElementById("pdfAiRecBar");
+        var compRowEl = document.getElementById("pdfAiComposerRow");
+        if (recBarEl) recBarEl.hidden = true;
+        if (compRowEl) compRowEl.hidden = false;
+        pdfVoiceMode = "";
         var aiPanel = document.getElementById("pdfAiPanel");
         var aiBtn = document.getElementById("pdfAiToggleBtn");
-        if (aiPanel) aiPanel.classList.remove("open");
-        if (aiBtn) { aiBtn.classList.remove("ai-on"); aiBtn.setAttribute("aria-expanded", "false"); }
+        if (aiPanel) {
+          aiPanel.classList.remove("open");
+          if ("inert" in aiPanel) aiPanel.inert = true;
+          aiPanel.style.bottom = "";
+          aiPanel.style.height = "";
+        }
+        if (aiBtn) aiBtn.setAttribute("aria-expanded", "false");
+        if (window.__revReaderChrome) window.__revReaderChrome.sync();
         var reader = document.getElementById("pdfReaderView");
-        if (reader) reader.classList.remove("open");
+        if (reader) reader.classList.remove("open", "chrome-visible", "draw-mode", "ai-open");
         activePdfEntry = null;
         renderChaptersTab();
         refreshPdfStudioBanner();
@@ -13473,6 +14046,7 @@
           if (resp && resp.ok) {
             var data = await resp.json();
             pdfServerKeyConfigured = Boolean(data && data.serverKeyConfigured);
+            if (pdfServerKeyConfigured) pdfSttNoKeyFallback = false;
           }
         } catch (e) {}
         refreshAiSetupBanner();
@@ -13823,13 +14397,145 @@
         on("pdfShareToggle", "change", updateUploadShareUI);
         on("confirmPdfUploadBtn", "click", handleConfirmPdfUpload);
 
-        // Reader header & footer controls
+        // Reader floating chrome, page, zoom & draw controls
+        var readerEl = document.getElementById("pdfReaderView");
+        var scrollerEl = document.getElementById("pdfCanvasScroll");
+        var floatNodes = document.querySelectorAll("#pdfReaderView .rev-float-chrome");
+
+        function syncReaderUiMode() {
+          if (!readerEl) return;
+          var aiPanelEl = document.getElementById("pdfAiPanel");
+          var aiOpen = Boolean(aiPanelEl && aiPanelEl.classList.contains("open"));
+          readerEl.classList.toggle("draw-mode", Boolean(activePdfDrawOn));
+          readerEl.classList.toggle("ai-open", aiOpen);
+          readerEl.classList.toggle("chrome-visible", Boolean(pdfChromeVisible && !activePdfDrawOn && !aiOpen));
+        }
+
+        function clearChromeTimer() {
+          if (pdfChromeTimer) { clearTimeout(pdfChromeTimer); pdfChromeTimer = null; }
+        }
+
+        function hideReaderChrome() {
+          clearChromeTimer();
+          pdfChromeVisible = false;
+          syncReaderUiMode();
+        }
+
+        function scheduleChromeHide(delayMs) {
+          clearChromeTimer();
+          if (pdfChromeInteracting) return;
+          pdfChromeTimer = setTimeout(function () {
+            if (!pdfChromeInteracting) hideReaderChrome();
+          }, delayMs);
+        }
+
+        function revealReaderChrome(durationMs) {
+          var aiPanelEl = document.getElementById("pdfAiPanel");
+          if (activePdfDrawOn || (aiPanelEl && aiPanelEl.classList.contains("open"))) return;
+          pdfChromeVisible = true;
+          syncReaderUiMode();
+          if (durationMs > 0) scheduleChromeHide(durationMs);
+        }
+
+        // Expose helpers to open/close/draw functions cleanly
+        window.__revReaderChrome = {
+          reveal: revealReaderChrome,
+          hide: hideReaderChrome,
+          sync: syncReaderUiMode
+        };
+
+        floatNodes.forEach(function (node) {
+          node.addEventListener("pointerenter", function () { pdfChromeInteracting = true; clearChromeTimer(); });
+          node.addEventListener("pointerdown", function () { pdfChromeInteracting = true; clearChromeTimer(); });
+          node.addEventListener("pointerleave", function () {
+            pdfChromeInteracting = false;
+            if (pdfChromeVisible) scheduleChromeHide(4000);
+          });
+          node.addEventListener("pointerup", function () {
+            pdfChromeInteracting = false;
+            if (pdfChromeVisible) scheduleChromeHide(4000);
+          });
+          node.addEventListener("focusin", function () { pdfChromeInteracting = true; clearChromeTimer(); });
+          node.addEventListener("focusout", function () {
+            pdfChromeInteracting = false;
+            if (pdfChromeVisible) scheduleChromeHide(4000);
+          });
+        });
+
+        // Pinch-safe single-finger tap-to-reveal + passive scroll-to-hide on bare PDF stage
+        if (scrollerEl) {
+          var stagePointers = new Map();
+          var stageHadMulti = false;
+          var stageDownTs = 0;
+          var stageMaxDist = 0;
+          var stageDownOrigin = null;
+
+          scrollerEl.addEventListener("pointerdown", function (ev) {
+            if (activePdfDrawOn) return;
+            stagePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+            if (stagePointers.size === 1) {
+              stageHadMulti = false;
+              stageDownTs = Date.now();
+              stageMaxDist = 0;
+              stageDownOrigin = { x: ev.clientX, y: ev.clientY };
+            } else {
+              stageHadMulti = true;
+            }
+          }, { passive: true });
+
+          scrollerEl.addEventListener("pointermove", function (ev) {
+            if (!stagePointers.has(ev.pointerId)) return;
+            if (stagePointers.size === 1 && stageDownOrigin && !stageHadMulti) {
+              var dx = ev.clientX - stageDownOrigin.x;
+              var dy = ev.clientY - stageDownOrigin.y;
+              var d = Math.hypot(dx, dy);
+              if (d > stageMaxDist) stageMaxDist = d;
+            }
+          }, { passive: true });
+
+          var onStagePointerEnd = function (ev) {
+            var wasTracked = stagePointers.has(ev.pointerId);
+            var activeCountBefore = stagePointers.size;
+            stagePointers.delete(ev.pointerId);
+            if (!wasTracked || ev.type === "pointercancel") return;
+            var aiPanelEl = document.getElementById("pdfAiPanel");
+            var aiOpen = Boolean(aiPanelEl && aiPanelEl.classList.contains("open"));
+            if (stagePointers.size === 0) {
+              var elapsed = Date.now() - stageDownTs;
+              var isCleanTap = activeCountBefore === 1 && !stageHadMulti && !activePdfDrawOn && !aiOpen && stageMaxDist < 8 && elapsed < 260;
+              stageHadMulti = false;
+              stageDownOrigin = null;
+              if (isCleanTap) {
+                if (pdfChromeVisible) hideReaderChrome();
+                else revealReaderChrome(4000);
+              }
+            }
+          };
+          scrollerEl.addEventListener("pointerup", onStagePointerEnd, { passive: true });
+          scrollerEl.addEventListener("pointercancel", function (ev) {
+            stagePointers.delete(ev.pointerId);
+            stageHadMulti = true;
+          }, { passive: true });
+
+          scrollerEl.addEventListener("scroll", function () {
+            var st = scrollerEl.scrollTop;
+            var sl = scrollerEl.scrollLeft;
+            var moved = Math.abs(st - pdfLastScrollTop) > 4 || Math.abs(sl - pdfLastScrollLeft) > 4;
+            pdfLastScrollTop = st;
+            pdfLastScrollLeft = sl;
+            if (moved && pdfChromeVisible && !pdfChromeInteracting && (Date.now() - pdfLastRenderTs > 250)) {
+              hideReaderChrome();
+            }
+          }, { passive: true });
+        }
+
         on("pdfReaderBackBtn", "click", function () { feedback("tap"); requestClosePdfReader(); });
         on("pdfTimerToggleBtn", "click", function () {
           if (!activePdfEntry) return;
           var rec = getPdfTimerRec(activePdfEntry.id, activePdfEntry.chapter);
           if (rec.running) pauseActivePdfTimer();
           else startActivePdfTimer();
+          scheduleChromeHide(4000);
           feedback("toggle");
         });
         on("pdfLogTimeBtn", "click", function () { feedback("tap"); openPdfLogDialog(false); });
@@ -13854,22 +14560,26 @@
         on("pdfPrevPageBtn", "click", function () {
           if (!activePdfDoc || activePdfPageNum <= 1) return;
           activePdfPageNum--;
+          scheduleChromeHide(4000);
           feedback("tap");
           renderActivePdfPage();
         });
         on("pdfNextPageBtn", "click", function () {
           if (!activePdfDoc || activePdfPageNum >= activePdfTotalPages) return;
           activePdfPageNum++;
+          scheduleChromeHide(4000);
           feedback("tap");
           renderActivePdfPage();
         });
         on("pdfRotateBtn", "click", function () {
           if (!activePdfDoc) return;
           activePdfRotation = (activePdfRotation + 90) % 360;
+          scheduleChromeHide(4000);
           feedback("tap");
           renderActivePdfPage();
         });
         on("pdfFullscreenBtn", "click", function () {
+          scheduleChromeHide(4000);
           feedback("tap");
           toggleReaderFullscreen();
         });
@@ -13879,7 +14589,8 @@
           if (fsBtn) fsBtn.classList.toggle("active", isFs);
           if (!isFs) tryOrientationLock(false);
           if (activePdfDoc && activePdfZoomMode !== "custom") {
-            setTimeout(renderActivePdfPage, 160);
+            clearTimeout(pdfResizeTimer);
+            pdfResizeTimer = setTimeout(renderActivePdfPage, 150);
           }
         }
         document.addEventListener("fullscreenchange", syncFullscreenUI);
@@ -13888,29 +14599,36 @@
         on("pdfZoomOutBtn", "click", function () {
           activePdfZoomMode = "custom";
           activePdfZoomScale = Math.max(0.6, Math.round((activePdfZoomScale - 0.2) * 10) / 10);
+          scheduleChromeHide(4000);
           renderActivePdfPage();
         });
         on("pdfZoomFitBtn", "click", function () {
-          activePdfZoomMode = "fit-width";
+          if (activePdfZoomMode === "fit-width") {
+            activePdfZoomMode = "fit-page";
+          } else {
+            activePdfZoomMode = "fit-width";
+          }
           activePdfZoomScale = 1.0;
-          renderActivePdfPage();
-        });
-        on("pdfZoomFitPageBtn", "click", function () {
-          activePdfZoomMode = "fit-page";
-          activePdfZoomScale = 1.0;
+          scheduleChromeHide(4000);
           renderActivePdfPage();
         });
         on("pdfZoomInBtn", "click", function () {
           activePdfZoomMode = "custom";
           activePdfZoomScale = Math.min(2.6, Math.round((activePdfZoomScale + 0.2) * 10) / 10);
+          scheduleChromeHide(4000);
           renderActivePdfPage();
         });
 
-        // Draw mode & toolbar controls
+        // Draw mode & minimal top-center toolbar controls
         on("pdfDrawToggleBtn", "click", function () {
           if (!activePdfDoc) return;
           setDrawMode(!activePdfDrawOn);
           feedback("toggle");
+        });
+        on("pdfDrawDoneBtn", "click", function () {
+          setDrawMode(false);
+          revealReaderChrome(4000);
+          feedback("done");
         });
         on("pdfDrawToolbar", "click", function (e) {
           var tb = e.target.closest("[data-draw-tool]");
@@ -13921,7 +14639,7 @@
         on("pdfAnnotUndoBtn", "click", undoLastStroke);
         on("pdfAnnotClearBtn", "click", clearPageStrokes);
 
-        // Unified Pointer Events on transparent annotation canvas (Touch + Mouse + Trackpad + Stylus)
+        // Zero-Jank Incremental rAF Pointer Drawing (never re-renders full history on pointermove)
         var annotCanvas = document.getElementById("pdfAnnotCanvas");
         if (annotCanvas) {
           var pointFromEvent = function (ev) {
@@ -13932,6 +14650,34 @@
             var sy = Math.max(0, Math.min(1, (ev.clientY - rect.top) / h));
             return screenToBaseNorm(sx, sy, activePdfRotation);
           };
+
+          var flushPendingDrawSegments = function () {
+            pdfDrawRafId = null;
+            if (!pdfPendingSegs.length || !activeStrokeDraft) return;
+            var ctx = annotCanvas.getContext("2d");
+            var w = annotCanvas.width;
+            var h = annotCanvas.height;
+            if (!ctx || !w || !h) { pdfPendingSegs.length = 0; return; }
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.strokeStyle = activeStrokeDraft.color || "#EF4444";
+            ctx.globalAlpha = activeStrokeDraft.tool === "hl" ? 0.36 : (typeof activeStrokeDraft.alpha === "number" ? activeStrokeDraft.alpha : 0.95);
+            ctx.lineWidth = Math.max(2, (Number(activeStrokeDraft.width) || 0.0048) * Math.min(w, h));
+            for (var i = 0; i < pdfPendingSegs.length; i++) {
+              var seg = pdfPendingSegs[i];
+              var p0 = baseNormToScreen(seg[0][0], seg[0][1], activePdfRotation);
+              var p1 = baseNormToScreen(seg[1][0], seg[1][1], activePdfRotation);
+              ctx.beginPath();
+              ctx.moveTo(p0[0] * w, p0[1] * h);
+              ctx.lineTo(p1[0] * w, p1[1] * h);
+              ctx.stroke();
+            }
+            ctx.restore();
+            pdfPendingSegs.length = 0;
+          };
+
           annotCanvas.addEventListener("pointerdown", function (ev) {
             if (!activePdfDrawOn || activePointerId !== null) return;
             if (ev.pointerType === "mouse" && ev.button !== 0) return;
@@ -13947,7 +14693,8 @@
               alpha: spec.alpha,
               pts: [pt]
             };
-            redrawAnnotCanvas();
+            pdfPendingSegs.push([pt, [pt[0] + 0.0002, pt[1] + 0.0002]]);
+            if (!pdfDrawRafId) pdfDrawRafId = requestAnimationFrame(flushPendingDrawSegments);
           });
           annotCanvas.addEventListener("pointermove", function (ev) {
             if (!activePdfDrawOn || ev.pointerId !== activePointerId || !activeStrokeDraft) return;
@@ -13959,47 +14706,59 @@
             var dy = pt[1] - prev[1];
             if (pts.length < 800 && (dx * dx + dy * dy) >= 0.00000225) {
               pts.push(pt);
-              redrawAnnotCanvas();
+              pdfPendingSegs.push([prev, pt]);
+              if (!pdfDrawRafId) pdfDrawRafId = requestAnimationFrame(flushPendingDrawSegments);
             }
           });
           var finishPointerStroke = function (ev) {
             if (ev.pointerId !== activePointerId) return;
             try { annotCanvas.releasePointerCapture(ev.pointerId); } catch (e) {}
+            if (pdfDrawRafId) { cancelAnimationFrame(pdfDrawRafId); flushPendingDrawSegments(); }
             var finished = activeStrokeDraft;
             activeStrokeDraft = null;
             activePointerId = null;
             if (finished && finished.pts && finished.pts.length) {
               savePageStrokes(getPageStrokes().concat([finished]));
+              // Redraw highlighter strokes once cleanly on pointerup for uniform translucent alpha
+              if (finished.tool === "hl") redrawAnnotCanvas();
             }
-            redrawAnnotCanvas();
           };
           annotCanvas.addEventListener("pointerup", finishPointerStroke);
           annotCanvas.addEventListener("pointercancel", finishPointerStroke);
         }
 
-        // AI Helper drawer (bottom-sheet mobile / collapsible side panel desktop)
-        on("pdfAiToggleBtn", "click", function () {
+        // AI Doubt Helper drawer (portrait bottom sheet / landscape & desktop right sidebar)
+        function setAiPanelOpen(wantOpen) {
           var panel = document.getElementById("pdfAiPanel");
           var btn = document.getElementById("pdfAiToggleBtn");
           if (!panel || !btn) return;
-          var open = panel.classList.toggle("open");
-          btn.classList.toggle("ai-on", open);
-          btn.setAttribute("aria-expanded", String(open));
-          feedback("tap");
-          if (open) {
+          panel.classList.toggle("open", wantOpen);
+          if ("inert" in panel) panel.inert = !wantOpen;
+          btn.setAttribute("aria-expanded", String(wantOpen));
+          syncReaderUiMode();
+          if (wantOpen) {
+            hideReaderChrome();
             renderAiThread();
             checkAiServerStatus();
+          } else {
+            revealReaderChrome(4000);
+            if (pdfVoiceMode) cancelVoiceInput();
           }
           if (activePdfDoc && activePdfZoomMode !== "custom") {
-            setTimeout(renderActivePdfPage, 60);
+            clearTimeout(pdfResizeTimer);
+            pdfResizeTimer = setTimeout(renderActivePdfPage, 220);
           }
+        }
+
+        on("pdfAiToggleBtn", "click", function () {
+          var panel = document.getElementById("pdfAiPanel");
+          var nextOpen = !(panel && panel.classList.contains("open"));
+          feedback("tap");
+          setAiPanelOpen(nextOpen);
         });
         on("pdfAiCloseBtn", "click", function () {
-          var panel = document.getElementById("pdfAiPanel");
-          var btn = document.getElementById("pdfAiToggleBtn");
-          if (panel) panel.classList.remove("open");
-          if (btn) { btn.classList.remove("ai-on"); btn.setAttribute("aria-expanded", "false"); }
-          if (activePdfDoc && activePdfZoomMode !== "custom") setTimeout(renderActivePdfPage, 60);
+          feedback("tap");
+          setAiPanelOpen(false);
         });
         on("pdfAiOpenSettingsBtn", "click", function () {
           openDialog("settingsDialog");
@@ -14033,6 +14792,11 @@
             sendAiDoubt(e.target.value);
           }
         });
+        on("pdfAiInput", "input", function (e) {
+          var el = e.target;
+          el.style.height = "auto";
+          el.style.height = Math.min(92, Math.max(40, el.scrollHeight)) + "px";
+        });
         on("pdfAiMessages", "click", function (e) {
           var sb = e.target.closest("[data-ai-speak]");
           if (!sb) return;
@@ -14040,45 +14804,365 @@
           playAssistantVoice(idx, sb);
         });
 
-        // Voice Mic (hide cleanly if browser lacks SpeechRecognition)
-        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        var micBtn = document.getElementById("pdfAiMicBtn");
-        if (SR && micBtn) {
-          micBtn.hidden = false;
-          micBtn.addEventListener("click", function () {
-            if (pdfSpeechRec) {
-              try { pdfSpeechRec.stop(); } catch (e) {}
-              pdfSpeechRec = null;
-              micBtn.classList.remove("is-listening");
+        // Keep Android software keyboard from hiding composer inside portrait bottom sheet
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", function () {
+            var panel = document.getElementById("pdfAiPanel");
+            if (!panel || !panel.classList.contains("open")) return;
+            var isSidebar = window.matchMedia("(min-width: 1024px), (orientation: landscape) and (min-width: 560px)").matches;
+            if (isSidebar) {
+              panel.style.bottom = "";
+              panel.style.height = "";
               return;
             }
-            try {
-              var rec = new SR();
-              rec.lang = "en-IN";
-              rec.interimResults = false;
-              rec.maxAlternatives = 1;
-              pdfSpeechRec = rec;
-              micBtn.classList.add("is-listening");
-              rec.onresult = function (ev) {
-                var t = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-                var inp = document.getElementById("pdfAiInput");
-                if (inp && t) { inp.value = (inp.value ? inp.value + " " : "") + t; inp.focus(); }
-              };
-              rec.onend = function () { pdfSpeechRec = null; micBtn.classList.remove("is-listening"); };
-              rec.onerror = function () { pdfSpeechRec = null; micBtn.classList.remove("is-listening"); showToast("Voice input unavailable", "warn"); };
-              rec.start();
-            } catch (e) {
-              micBtn.classList.remove("is-listening");
-            }
-          });
+            var vv = window.visualViewport;
+            var kbOffset = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+            panel.style.bottom = kbOffset > 60 ? (kbOffset + "px") : "";
+            panel.style.height = kbOffset > 60 ? Math.min(vv.height * 0.85, 520) + "px" : "";
+          }, { passive: true });
         }
 
-        // Settings > AI Helper Key & Assistant Voice (device-local only, never synced)
+        // Gemini-Quality Hinglish Voice Receiver (MediaRecorder -> 16 kHz mono WAV -> /api/revision-stt)
+        // with automatic fallback to SpeechRecognition (continuous + interimResults, en-IN)
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var hasMediaRecorder = Boolean(typeof window.MediaRecorder !== "undefined" && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === "function");
+        var micBtn = document.getElementById("pdfAiMicBtn");
+        var recBar = document.getElementById("pdfAiRecBar");
+        var recDot = document.getElementById("pdfAiRecDot");
+        var recSpin = document.getElementById("pdfAiRecSpin");
+        var recWaves = document.getElementById("pdfAiRecWaves");
+        var recStatus = document.getElementById("pdfAiRecStatus");
+        var recTimerEl = document.getElementById("pdfAiRecTimer");
+        var recCancelBtn = document.getElementById("pdfAiRecCancelBtn");
+        var recDoneBtn = document.getElementById("pdfAiRecDoneBtn");
+        var composerRow = document.getElementById("pdfAiComposerRow");
+
+        function formatRecTime(sec) {
+          var s = Math.max(0, Math.floor(sec));
+          return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+        }
+
+        function setVoiceBarState(mode, statusText) {
+          pdfVoiceMode = mode;
+          var active = Boolean(mode);
+          if (composerRow) composerRow.hidden = active;
+          if (recBar) {
+            recBar.hidden = !active;
+            recBar.classList.toggle("is-transcribing", mode === "transcribing");
+          }
+          if (micBtn) micBtn.classList.toggle("is-listening", mode === "recorder" || mode === "sr");
+          if (recDot) recDot.hidden = mode === "transcribing";
+          if (recWaves) recWaves.hidden = mode === "transcribing";
+          if (recSpin) recSpin.hidden = mode !== "transcribing";
+          if (recDoneBtn) recDoneBtn.hidden = mode === "transcribing";
+          if (recCancelBtn) recCancelBtn.disabled = mode === "transcribing";
+          if (recStatus && statusText) recStatus.textContent = statusText;
+        }
+
+        function stopVoiceTimer() {
+          if (pdfVoiceTimerId) { clearInterval(pdfVoiceTimerId); pdfVoiceTimerId = null; }
+        }
+
+        function releaseVoiceStream() {
+          if (pdfVoiceStream) {
+            try { pdfVoiceStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+            pdfVoiceStream = null;
+          }
+        }
+
+        function applyTranscriptToComposer(transcript) {
+          var clean = String(transcript || "").trim();
+          var inp = document.getElementById("pdfAiInput");
+          if (!inp || !clean) return;
+          inp.value = (inp.value.trim() ? inp.value.trim() + " " : "") + clean;
+          inp.style.height = "auto";
+          inp.style.height = Math.min(92, Math.max(40, inp.scrollHeight)) + "px";
+          if (getVoiceAutoSend()) {
+            sendAiDoubt(inp.value);
+          } else {
+            inp.focus();
+          }
+        }
+
+        function arrayBufferToBase64(buf) {
+          var bytes = new Uint8Array(buf);
+          var chunkSize = 0x8000;
+          var parts = [];
+          for (var i = 0; i < bytes.length; i += chunkSize) {
+            parts.push(String.fromCharCode.apply(null, bytes.subarray(i, Math.min(bytes.length, i + chunkSize))));
+          }
+          return btoa(parts.join(""));
+        }
+
+        function encodeMonoFloatToWavBuffer(float32, sampleRate) {
+          var len = float32.length;
+          var buf = new ArrayBuffer(44 + len * 2);
+          var view = new DataView(buf);
+          var writeStr = function (off, str) {
+            for (var i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+          };
+          writeStr(0, "RIFF");
+          view.setUint32(4, 36 + len * 2, true);
+          writeStr(8, "WAVE");
+          writeStr(12, "fmt ");
+          view.setUint32(16, 16, true);
+          view.setUint16(20, 1, true);
+          view.setUint16(22, 1, true);
+          view.setUint32(24, sampleRate, true);
+          view.setUint32(28, sampleRate * 2, true);
+          view.setUint16(32, 2, true);
+          view.setUint16(34, 16, true);
+          writeStr(36, "data");
+          view.setUint32(40, len * 2, true);
+          var off = 44;
+          for (var s = 0; s < len; s++) {
+            var v = Math.max(-1, Math.min(1, float32[s]));
+            view.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7FFF, true);
+            off += 2;
+          }
+          return buf;
+        }
+
+        async function encodeBlobTo16kWavBase64(blob) {
+          var rawBuf = await blob.arrayBuffer();
+          var AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
+          var OfflineCtxCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          if (!AudioCtxCtor || !OfflineCtxCtor) throw new Error("No AudioContext");
+          var decCtx = new AudioCtxCtor();
+          try {
+            var decoded = await decCtx.decodeAudioData(rawBuf.slice(0));
+            var targetSr = 16000;
+            var outLen = Math.max(1, Math.ceil(decoded.duration * targetSr));
+            var offCtx = new OfflineCtxCtor(1, outLen, targetSr);
+            var srcNode = offCtx.createBufferSource();
+            srcNode.buffer = decoded;
+            srcNode.connect(offCtx.destination);
+            srcNode.start(0);
+            var rendered = await offCtx.startRendering();
+            var mono = rendered.getChannelData(0);
+            var wavBuf = encodeMonoFloatToWavBuffer(mono, targetSr);
+            return { audioBase64: arrayBufferToBase64(wavBuf), mimeType: "audio/wav" };
+          } finally {
+            try { await decCtx.close(); } catch (e) {}
+          }
+        }
+
+        async function blobToAudioPayload(blob) {
+          try {
+            return await encodeBlobTo16kWavBase64(blob);
+          } catch (e) {
+            var rawBuf = await blob.arrayBuffer();
+            var cleanMime = String(blob.type || "audio/webm").split(";")[0].trim().toLowerCase() || "audio/webm";
+            return { audioBase64: arrayBufferToBase64(rawBuf), mimeType: cleanMime };
+          }
+        }
+
+        function cancelVoiceInput() {
+          pdfVoiceCancelRequested = true;
+          stopVoiceTimer();
+          if (pdfVoiceRecorder && pdfVoiceRecorder.state !== "inactive") {
+            try { pdfVoiceRecorder.stop(); } catch (e) {}
+          }
+          pdfVoiceRecorder = null;
+          pdfVoiceChunks = [];
+          releaseVoiceStream();
+          if (pdfSpeechRec) {
+            try { pdfSpeechRec.abort ? pdfSpeechRec.abort() : pdfSpeechRec.stop(); } catch (e) {}
+            pdfSpeechRec = null;
+          }
+          pdfVoiceSrTranscript = "";
+          setVoiceBarState("", "");
+        }
+
+        async function transcribeRecordedBlob(blob) {
+          setVoiceBarState("transcribing", "Transcribing…");
+          try {
+            var payload = await blobToAudioPayload(blob);
+            var headers = { "Content-Type": "application/json" };
+            var localKey = getLocalAiKey();
+            if (localKey) headers["X-Gemini-Key"] = localKey;
+            var resp = await fetch("./api/revision-stt", {
+              method: "POST",
+              headers: headers,
+              body: JSON.stringify(payload)
+            });
+            var data = {};
+            try { data = await resp.json(); } catch (e) {}
+            if (resp.status === 503 && data && data.reason === "no_key") {
+              pdfSttNoKeyFallback = true;
+              pdfServerKeyConfigured = false;
+              refreshAiSetupBanner();
+              setVoiceBarState("", "");
+              showToast(SR ? "No AI key — switched to device voice. Tap Mic to speak." : "Add an AI Helper Key in Settings for voice", "warn");
+              return;
+            }
+            if (!resp.ok || !data.ok) {
+              setVoiceBarState("", "");
+              showToast((data && data.error) || "Could not transcribe audio", "error");
+              return;
+            }
+            setVoiceBarState("", "");
+            applyTranscriptToComposer(data.transcript);
+          } catch (err) {
+            setVoiceBarState("", "");
+            showToast("Voice transcription needs internet", "error");
+          }
+        }
+
+        function startFallbackSpeechRec() {
+          if (!SR) { showToast("Voice input unavailable on this browser", "warn"); return; }
+          try {
+            var rec = new SR();
+            rec.lang = "en-IN";
+            rec.continuous = true;
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+            pdfSpeechRec = rec;
+            pdfVoiceSrTranscript = "";
+            pdfVoiceCancelRequested = false;
+            pdfVoiceStartedAt = Date.now();
+            if (recTimerEl) recTimerEl.textContent = "0:00";
+            setVoiceBarState("sr", "Listening…");
+            stopVoiceTimer();
+            pdfVoiceTimerId = setInterval(function () {
+              var elapsed = (Date.now() - pdfVoiceStartedAt) / 1000;
+              if (recTimerEl) recTimerEl.textContent = formatRecTime(elapsed);
+              if (elapsed >= PDF_VOICE_MAX_SEC && pdfSpeechRec) {
+                try { pdfSpeechRec.stop(); } catch (e) {}
+              }
+            }, 250);
+
+            var finalText = "";
+            rec.onresult = function (ev) {
+              var interim = "";
+              for (var i = ev.resultIndex; i < ev.results.length; i++) {
+                var r = ev.results[i];
+                var t = (r && r[0] && r[0].transcript) ? r[0].transcript : "";
+                if (r.isFinal) finalText += (finalText ? " " : "") + t.trim();
+                else interim += t;
+              }
+              pdfVoiceSrTranscript = (finalText + (interim ? " " + interim.trim() : "")).trim();
+              if (recStatus && pdfVoiceSrTranscript) recStatus.textContent = pdfVoiceSrTranscript.slice(-42);
+            };
+            rec.onend = function () {
+              stopVoiceTimer();
+              var out = pdfVoiceSrTranscript;
+              var wasCanceled = pdfVoiceCancelRequested;
+              pdfSpeechRec = null;
+              pdfVoiceSrTranscript = "";
+              setVoiceBarState("", "");
+              if (!wasCanceled && out) applyTranscriptToComposer(out);
+            };
+            rec.onerror = function () {
+              stopVoiceTimer();
+              pdfSpeechRec = null;
+              setVoiceBarState("", "");
+              if (!pdfVoiceCancelRequested) showToast("Device voice input unavailable", "warn");
+            };
+            rec.start();
+          } catch (e) {
+            stopVoiceTimer();
+            setVoiceBarState("", "");
+            showToast("Could not start microphone", "warn");
+          }
+        }
+
+        async function startVoiceRecording() {
+          if (pdfVoiceMode) return;
+          stopAllAssistantSpeech();
+          var shouldUseFallback = !hasMediaRecorder || pdfSttNoKeyFallback || (pdfServerKeyConfigured === false && !getLocalAiKey());
+          if (shouldUseFallback) {
+            startFallbackSpeechRec();
+            return;
+          }
+          try {
+            var stream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+            pdfVoiceStream = stream;
+            pdfVoiceChunks = [];
+            pdfVoiceCancelRequested = false;
+
+            var preferredMimes = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
+            var chosenMime = "";
+            if (typeof window.MediaRecorder.isTypeSupported === "function") {
+              for (var m = 0; m < preferredMimes.length; m++) {
+                if (window.MediaRecorder.isTypeSupported(preferredMimes[m])) { chosenMime = preferredMimes[m]; break; }
+              }
+            }
+            var recOpts = { audioBitsPerSecond: 32000 };
+            if (chosenMime) recOpts.mimeType = chosenMime;
+            var mr = new window.MediaRecorder(stream, recOpts);
+            pdfVoiceRecorder = mr;
+
+            mr.ondataavailable = function (ev) {
+              if (ev.data && ev.data.size > 0) pdfVoiceChunks.push(ev.data);
+            };
+            mr.onstop = function () {
+              stopVoiceTimer();
+              var chunks = pdfVoiceChunks.slice();
+              var mime = mr.mimeType || chosenMime || "audio/webm";
+              var canceled = pdfVoiceCancelRequested;
+              pdfVoiceRecorder = null;
+              pdfVoiceChunks = [];
+              releaseVoiceStream();
+              if (canceled || !chunks.length) {
+                setVoiceBarState("", "");
+                return;
+              }
+              var blob = new Blob(chunks, { type: mime });
+              transcribeRecordedBlob(blob);
+            };
+
+            pdfVoiceStartedAt = Date.now();
+            if (recTimerEl) recTimerEl.textContent = "0:00";
+            setVoiceBarState("recorder", "Listening…");
+            mr.start(250);
+            stopVoiceTimer();
+            pdfVoiceTimerId = setInterval(function () {
+              var elapsed = (Date.now() - pdfVoiceStartedAt) / 1000;
+              if (recTimerEl) recTimerEl.textContent = formatRecTime(elapsed);
+              if (elapsed >= PDF_VOICE_MAX_SEC && pdfVoiceRecorder && pdfVoiceRecorder.state === "recording") {
+                try { pdfVoiceRecorder.stop(); } catch (e) {}
+              }
+            }, 250);
+          } catch (err) {
+            releaseVoiceStream();
+            if (SR && err && err.name !== "NotAllowedError") {
+              startFallbackSpeechRec();
+            } else {
+              showToast(err && err.name === "NotAllowedError" ? "Microphone permission denied" : "Could not access microphone", "warn");
+            }
+          }
+        }
+
+        if (micBtn && (hasMediaRecorder || SR)) {
+          micBtn.hidden = false;
+          micBtn.addEventListener("click", function () {
+            feedback("tap");
+            startVoiceRecording();
+          });
+        }
+        on("pdfAiRecCancelBtn", "click", function () {
+          feedback("stepDown");
+          cancelVoiceInput();
+        });
+        on("pdfAiRecDoneBtn", "click", function () {
+          feedback("done");
+          if (pdfVoiceRecorder && pdfVoiceRecorder.state === "recording") {
+            try { pdfVoiceRecorder.stop(); } catch (e) {}
+          } else if (pdfSpeechRec) {
+            try { pdfSpeechRec.stop(); } catch (e) {}
+          }
+        });
+
+        // Settings > AI Helper Key, Assistant Voice, Auto-send Voice & Gemini Sync (key-safe!)
         var keyInp = document.getElementById("aiHelperKeyInput");
         if (keyInp) keyInp.value = getLocalAiKey();
         on("saveAiKeyBtn", "click", function () {
           var v = document.getElementById("aiHelperKeyInput") ? document.getElementById("aiHelperKeyInput").value.trim() : "";
           setLocalAiKey(v);
+          if (v) pdfSttNoKeyFallback = false;
           refreshAiSetupBanner();
           feedback("done");
           showToast(v ? "AI Helper Key saved on device" : "AI Helper Key cleared");
@@ -14099,7 +15183,25 @@
           syncAssistantVoiceUI();
           feedback("toggle");
         });
-        on("openSettingsBtn", "click", function () { checkAiServerStatus(); syncAssistantVoiceUI(); });
+        var autoSendChk = document.getElementById("voiceAutoSendToggle");
+        if (autoSendChk) {
+          autoSendChk.checked = getVoiceAutoSend();
+          autoSendChk.addEventListener("change", function () {
+            setVoiceAutoSend(autoSendChk.checked);
+            feedback("toggle");
+          });
+        }
+        function handleCopyGeminiSync() {
+          copyTextOffline(buildGeminiSyncCode(), "Gemini sync code copied");
+        }
+        on("settingsCopyGeminiBtn", "click", handleCopyGeminiSync);
+        on("todayCopyGeminiBtn", "click", handleCopyGeminiSync);
+        on("openSettingsBtn", "click", function () {
+          checkAiServerStatus();
+          syncAssistantVoiceUI();
+          var asc = document.getElementById("voiceAutoSendToggle");
+          if (asc) asc.checked = getVoiceAutoSend();
+        });
 
         // Guarded Laptop Keyboard Shortcuts (inactive inside inputs/textareas/selects/contentEditable or dialogs)
         document.addEventListener("keydown", function (e) {
@@ -14116,6 +15218,7 @@
             if (activePdfDrawOn) {
               e.preventDefault();
               setDrawMode(false);
+              revealReaderChrome(4000);
               feedback("tap");
               return;
             }
@@ -14125,12 +15228,9 @@
               return;
             }
             var ap = document.getElementById("pdfAiPanel");
-            var ab = document.getElementById("pdfAiToggleBtn");
             if (ap && ap.classList.contains("open")) {
               e.preventDefault();
-              ap.classList.remove("open");
-              if (ab) { ab.classList.remove("ai-on"); ab.setAttribute("aria-expanded", "false"); }
-              if (activePdfDoc && activePdfZoomMode !== "custom") setTimeout(renderActivePdfPage, 60);
+              setAiPanelOpen(false);
             }
             return;
           }
@@ -14207,11 +15307,13 @@
         });
         window.addEventListener("pagehide", persistPdfTimer);
         window.addEventListener("beforeunload", persistPdfTimer);
-        window.addEventListener("resize", function () {
+        var scheduleReaderReflow = function () {
           if (!activePdfDoc || activePdfZoomMode === "custom") return;
           clearTimeout(pdfResizeTimer);
-          pdfResizeTimer = setTimeout(renderActivePdfPage, 180);
-        });
+          pdfResizeTimer = setTimeout(renderActivePdfPage, 150);
+        };
+        window.addEventListener("resize", scheduleReaderReflow, { passive: true });
+        window.addEventListener("orientationchange", scheduleReaderReflow, { passive: true });
       }
 
       function init() {

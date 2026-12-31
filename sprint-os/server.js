@@ -17,6 +17,7 @@ const MIME = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".ico": "image/x-icon"
 };
 
@@ -25,6 +26,7 @@ const PUBLIC_FILES = new Set([
   "/sw.js",
   "/manifest.webmanifest",
   "/icon.svg",
+  "/assets/ai-orb.webp",
   "/firebase-bundle.js",
   "/firebase-applet-config.json",
   "/vendor/pdf.min.mjs",
@@ -36,8 +38,10 @@ const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const DEFAULT_GEMINI_TTS_MODEL = "gemini-3.8-flash-lite-tts";
 const DEFAULT_GEMINI_TTS_VOICE = "Charon";
 const ALLOWED_TTS_VOICES = new Set(["Charon", "Orus"]);
+const ALLOWED_STT_MIMES = new Set(["audio/wav", "audio/webm", "audio/ogg", "audio/mp4", "audio/mpeg", "audio/opus"]);
 const MODEL_NAME_RE = /^[a-zA-Z0-9._-]{3,64}$/;
-const MAX_AI_BODY_BYTES = 2621440; // 2.5 MB cap (supports 1440px Q=0.85 annotated JPEG)
+const MAX_AI_BODY_BYTES = 2621440; // 2.5 MB cap (kept intact for 1440px Q=0.85 annotated JPEGs)
+const MAX_STT_BODY_BYTES = 2621440; // 2.5 MB cap specifically for /api/revision-stt
 const MAX_TTS_BODY_BYTES = 8192;
 const MAX_TTS_TEXT_CHARS = 1000;
 const MAX_CONTEXT_BYTES = 2048;
@@ -549,6 +553,147 @@ async function handleRevisionTts(req, res) {
   }
 }
 
+async function handleRevisionStt(req, res) {
+  if (req.method !== "POST") {
+    sendJson(res, 405, { ok: false, error: "Method not allowed" }, { Allow: "POST" });
+    return;
+  }
+
+  const ip = getClientIp(req);
+  const rl = checkRateLimit(ip);
+  if (!rl.allowed) {
+    sendJson(res, 429, {
+      ok: false,
+      reason: "rate_limit",
+      error: `Bahut fast requests! Wait ${rl.retrySec}s and try again.`
+    }, { "Retry-After": String(rl.retrySec) });
+    return;
+  }
+
+  const apiKey = resolveApiKey(req);
+  if (!apiKey) {
+    sendJson(res, 503, {
+      ok: false,
+      reason: "no_key",
+      error: "AI Helper Key missing. Falling back to device voice."
+    });
+    return;
+  }
+
+  let body;
+  try {
+    body = await readJsonBody(req, MAX_STT_BODY_BYTES);
+  } catch (err) {
+    if (err && err.code === "TOO_LARGE") {
+      sendJson(res, 413, { ok: false, reason: "too_large", error: "Recording too large (max 2.5 MB). Keep doubts under 45s." });
+      return;
+    }
+    sendJson(res, 400, { ok: false, reason: "bad_request", error: "Invalid audio request payload." });
+    return;
+  }
+
+  const rawMime = String(body && body.mimeType || "");
+  const cleanMime = rawMime.split(";")[0].trim().toLowerCase();
+  if (!ALLOWED_STT_MIMES.has(cleanMime)) {
+    sendJson(res, 400, {
+      ok: false,
+      reason: "unsupported_mime",
+      error: "Unsupported audio format."
+    });
+    return;
+  }
+
+  let cleanAudioB64 = "";
+  if (typeof (body && body.audioBase64) === "string" && body.audioBase64.trim()) {
+    const stripped = body.audioBase64.trim().replace(/^data:audio\/[^;]+(?:;[^;,]+)*;base64,/i, "");
+    if (/^[A-Za-z0-9+/=\s]+$/.test(stripped)) {
+      cleanAudioB64 = stripped.replace(/\s+/g, "");
+    }
+  }
+  if (!cleanAudioB64) {
+    sendJson(res, 400, { ok: false, reason: "empty_audio", error: "No audio captured. Please try speaking again." });
+    return;
+  }
+
+  const model = getActiveModel();
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+
+  try {
+    const upstream = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({
+        contents: [{
+          role: "user",
+          parts: [
+            {
+              inlineData: {
+                mimeType: cleanMime,
+                data: cleanAudioB64
+              }
+            },
+            {
+              text: "Transcribe this Indian student's spoken doubt accurately in natural Romanized Hinglish with exact English JEE Physics, Chemistry, and Maths terms (e.g., Bohr, Balmer, lambda, de Broglie, photoelectric, enthalpy). Output ONLY the clean transcript text—no quotes, no preamble, no translation."
+            }
+          ]
+        }],
+        generationConfig: {
+          temperature: 0.1,
+          maxOutputTokens: 400
+        }
+      }),
+      signal: controller.signal
+    });
+
+    const rawText = await upstream.text();
+    let parsed = {};
+    try { parsed = rawText ? JSON.parse(rawText) : {}; } catch (e) {}
+
+    if (!upstream.ok) {
+      const msg = (parsed && parsed.error && parsed.error.message)
+        ? String(parsed.error.message).slice(0, 180)
+        : `Voice transcription error (${upstream.status})`;
+      const status = upstream.status === 429 ? 429 : (upstream.status === 401 || upstream.status === 403 ? 401 : 502);
+      sendJson(res, status, {
+        ok: false,
+        reason: status === 401 ? "invalid_key" : (status === 429 ? "upstream_rate_limit" : "upstream_error"),
+        error: msg
+      });
+      return;
+    }
+
+    const candidates = Array.isArray(parsed.candidates) ? parsed.candidates : [];
+    const parts = (candidates[0] && candidates[0].content && Array.isArray(candidates[0].content.parts))
+      ? candidates[0].content.parts
+      : [];
+    const transcript = parts
+      .map((p) => (p && typeof p.text === "string" ? p.text : ""))
+      .join("")
+      .trim()
+      .replace(/^["']|["']$/g, "")
+      .trim();
+
+    if (!transcript) {
+      sendJson(res, 502, { ok: false, reason: "empty_transcript", error: "Could not hear a clear doubt. Try again." });
+      return;
+    }
+    sendJson(res, 200, { ok: true, transcript, model });
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      sendJson(res, 504, { ok: false, reason: "timeout", error: "Transcription took too long. Try again." });
+      return;
+    }
+    sendJson(res, 502, { ok: false, reason: "network_error", error: "Could not reach voice transcription service." });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
 
@@ -570,6 +715,13 @@ const server = http.createServer((req, res) => {
 
   if (urlPath === "/api/revision-ai") {
     handleRevisionAi(req, res).catch(() => {
+      if (!res.headersSent) sendJson(res, 500, { ok: false, reason: "server_error", error: "Unexpected error." });
+    });
+    return;
+  }
+
+  if (urlPath === "/api/revision-stt") {
+    handleRevisionStt(req, res).catch(() => {
       if (!res.headersSent) sendJson(res, 500, { ok: false, reason: "server_error", error: "Unexpected error." });
     });
     return;
