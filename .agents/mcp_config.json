@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "generative-icons": {
+      "url": "https://generativeicons.com/mcp"
+    },
+    "generative-icons-docs": {
+      "url": "https://generativeicons.com/mcp/docs"
+    }
+  }
+}
